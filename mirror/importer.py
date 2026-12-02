@@ -4,7 +4,7 @@ from copy import deepcopy
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from functools import cmp_to_key
-from urllib.parse import quote
+from urllib.parse import unquote, urlsplit
 
 from .contract import (
     MANIFEST, MAX_MANIFEST_BYTES, Binary, Invalid, Source, compare_versions, inspect_binary,
@@ -54,6 +54,7 @@ def discover(api, source, directory):
                 asset = assets.get(binary.asset)
                 if not asset or asset.get("state") != "uploaded" or asset.get("size") != binary.size:
                     raise Invalid(f"Missing, incomplete or size-mismatched release asset {binary.asset}")
+                destination_href(asset, source.name, tag)
                 digest = asset.get("digest")
                 if digest and digest != f"sha256:{binary.sha256}":
                     raise Invalid(f"GitHub digest disagrees for {binary.asset}")
@@ -182,13 +183,15 @@ def plan(api, policy, state, directory, project, report):
 
 
 def destination_href(asset, repository, tag):
-    expected = f"https://github.com/{repository}/releases/download/{quote(tag, safe='')}/{quote(asset['name'], safe='')}"
-    url = asset.get("browser_download_url")
-    if not isinstance(url, str) or url.lower() != expected.lower():
+    url = asset.get("browser_download_url", "")
+    relative = urlsplit(url)
+    prefix = f"/{repository}/releases/download/"
+    path = unquote(relative.path)
+    if (relative.scheme != "https" or relative.netloc.lower() != "github.com"
+            or relative.query or relative.fragment or path[:len(prefix)].lower() != prefix.lower()
+            or path[len(prefix):] != f"{tag}/{asset['name']}"):
         raise Invalid(f"Unexpected published asset URL for {tag}/{asset['name']}")
-    # Build from known target and name to preserve exact path case and escaping.
-    return expected
-
+    return url
 
 def preflight(api, destination, items, directory, apt_assets=(), apt_targets=()):
     by_target = {tag: {} for tag in apt_targets}

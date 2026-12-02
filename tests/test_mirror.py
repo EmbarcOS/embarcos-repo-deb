@@ -5,6 +5,7 @@ from dataclasses import asdict, replace
 import json
 import os
 from pathlib import Path
+from unittest.mock import patch
 import subprocess
 from tempfile import TemporaryDirectory
 import unittest
@@ -264,6 +265,22 @@ class MirrorTests(unittest.TestCase):
             replace(self.packages[0], sha256="1" * 64), *self.packages[1:]))
         with self.assertRaisesRegex(Invalid, "Different bytes"):
             select([current, conflicting], self.empty, self.policy)
+
+    def test_equivalent_version_spellings_are_rejected_before_first_import(self):
+        current = Release(SOURCE, 1, "first", COMMIT,
+                          tuple(replace(binary, version="1.0") for binary in self.packages), {})
+        equivalent = Release(SOURCE, 2, "second", COMMIT,
+                             tuple(replace(binary, version="1.0-0") for binary in self.packages), {})
+        with self.assertRaisesRegex(Invalid, "Debian-equivalent"):
+            select([current, equivalent], self.empty, self.policy)
+
+    def test_capacity_is_checked_before_creating_or_uploading_releases(self):
+        self.api.add_release(self.packages)
+        with patch("mirror.importer.MAX_RELEASE_ASSETS", 1):
+            with self.assertRaisesRegex(Invalid, "capacity"):
+                self.sync()
+        self.assertFalse(self.api.collections)
+        self.assertEqual(self.api.uploads, 0)
 
     def test_removal_retains_entries_and_explicit_withdrawal_only_changes_activity(self):
         self.api.add_release(self.packages)

@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 from . import apt, catalog
 from .contract import Invalid, ROOT, TARGETS, inspect_binary, load_policy, validate_manifest
-from .github import GitHub, GitHubError
+from .github import GitHub, GitHubError, MAX_RELEASE_ASSETS
 from .importer import synchronize
 
 DESTINATION = "EmbarcOS/embarcos-repo-deb"
@@ -60,6 +60,8 @@ def publish_apt(api, state, config, maximum, directory):
             assets = api.assets(DESTINATION, release["id"])
             if not rows and not apt.APT_ASSETS.intersection(assets):
                 continue
+            if len(assets) + len(apt.APT_ASSETS - assets.keys()) > MAX_RELEASE_ASSETS:
+                raise Invalid(f"Insufficient release capacity for signed metadata in {tag}")
             if sum(row["binary"]["size"] for row in rows) > maximum:
                 raise Invalid(f"APT staging exceeds the byte limit for {tag}")
             packages = []
@@ -67,7 +69,8 @@ def publish_apt(api, state, config, maximum, directory):
                 binary = row["binary"]
                 destination = row["destinations"][tag]
                 asset = assets.get(destination["name"])
-                if not asset or asset.get("id") != destination["asset_id"]:
+                if (binary["suite"] != tag.split("-", 1)[0] or destination["release_id"] != release["id"]
+                        or not asset or asset.get("id") != destination["asset_id"]):
                     raise Invalid(f"Catalog asset is missing or changed in {tag}: {destination['name']}")
                 path = target_path / f"{number}.deb"
                 api.download(DESTINATION, asset, path, max_bytes=binary["size"], sha256=binary["sha256"])
