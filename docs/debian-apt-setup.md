@@ -91,4 +91,6 @@ sudo apt-get install onboard-cpp
 
 Run `apt-cache policy onboard-cpp` to check the candidate version and its
 repository. The install commands also accept `openbox-budgie`,
-`openbox-budgie-session`, `openbox-budgie-src`, and `onboard-cpp-src`.
+`openbox-budgie-session`, `twofing`, and `evdev-rce`. The corresponding
+source packages are `openbox-budgie-src`, `onboard-cpp-src`, `twofing-src`,
+and `evdev-rce-src`.
