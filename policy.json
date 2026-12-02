@@ -9,6 +9,14 @@
     "https://github.com/bareboat-necessities/onboard-cpp": {
       "id": 1475070780,
       "packages": ["onboard-cpp", "onboard-cpp-src"]
+    },
+    "https://github.com/bareboat-necessities/twofing": {
+      "id": 401524335,
+      "packages": ["twofing", "twofing-src"]
+    },
+    "https://github.com/bareboat-necessities/evdev-right-click-emulation": {
+      "id": 303191244,
+      "packages": ["evdev-rce", "evdev-rce-src"]
     }
   },
   "ownership_transfers": {},

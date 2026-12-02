@@ -1,3 +1,5 @@
 # One canonical public GitHub repository URL per line.
 https://github.com/bareboat-necessities/openbox-budgie
 https://github.com/bareboat-necessities/onboard-cpp
+https://github.com/bareboat-necessities/twofing
+https://github.com/bareboat-necessities/evdev-right-click-emulation

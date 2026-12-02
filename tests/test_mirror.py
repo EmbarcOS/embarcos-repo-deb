@@ -186,7 +186,12 @@ class MirrorTests(unittest.TestCase):
 
     def test_registry_validation_and_policy_ids(self):
         policy = load_policy(ROOT / "repositories.txt", ROOT / "policy.json")
-        self.assertEqual({source.id for source in policy.sources.values()}, {1478584703, 1475070780})
+        self.assertEqual({source.name: source.id for source in policy.sources.values()}, {
+            "bareboat-necessities/openbox-budgie": 1478584703,
+            "bareboat-necessities/onboard-cpp": 1475070780,
+            "bareboat-necessities/twofing": 401524335,
+            "bareboat-necessities/evdev-right-click-emulation": 303191244,
+        })
         scratch = self.root / "repositories.txt"
         for text in ("https://evil.example/acme/boat\n", "https://github.com/acme/boat?x=y\n",
                      f"{SOURCE.url}\n{SOURCE.url}\n", "https://github.com/acme/boat/\n"):
