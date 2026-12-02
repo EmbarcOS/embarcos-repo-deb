@@ -26,8 +26,8 @@ for dependencies when installing a downloaded package with
 
 [catalog branch]: https://github.com/EmbarcOS/embarcos-repo-deb/tree/catalog
 
-Both releases contain `Packages` and `Packages.gz`. See the [APT setup](docs/apt.md)
-for authenticated repository access once a maintainer activates signing.
+Both releases contain signed APT metadata. See the [APT setup](docs/apt.md)
+for the archive key fingerprint and client configuration.
 
 ## Admit an upstream project
 
@@ -38,9 +38,9 @@ for authenticated repository access once a maintainer activates signing.
    and generates `debian-packages.json` and checksums.
 2. Add the lower-case canonical public GitHub URL to `repositories.txt`. Leave
    one URL per line. Blank lines and `#` comments are allowed.
-3. Add the immutable numeric GitHub repository ID and required runtime binary
-   package names to `policy.json`. The ID comes from the API resource
-   `https://api.github.com/repos/OWNER/REPO`. Include companion packages.
+3. Add the immutable numeric GitHub repository ID and the required runtime
+   and companion package names to `policy.json`. The ID comes from the API
+   resource `https://api.github.com/repos/OWNER/REPO`.
 4. Open a registry PR. The read-only check requires a valid marker and
    reports verified target coverage or a pending upstream release.
 5. Merge the reviewed PR into the default branch. This admits the source.
@@ -100,6 +100,11 @@ accepted versions using `dpkg --compare-versions`.
 New packages with conventional Debian filenames use the same name upstream
 and in the suite release, such as `onboard-cpp_0.4.3+deb13u1+202612021830_arm64.deb`.
 Previously accepted binaries keep their catalog download URLs.
+
+Install `openbox-budgie-src` or `onboard-cpp-src` to get the Debian source
+files for your suite. They install under `/usr/src/openbox-budgie/` and
+`/usr/src/onboard-cpp/`, respectively. Run `dpkg-source -x` on the installed
+`.dsc` in a writable working directory to unpack the source tree.
 
 `catalog.json` on the separate `catalog` branch has schema 1 and records the
 registry revision, owners, and package history. Each entry records the

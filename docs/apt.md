@@ -9,24 +9,23 @@ filenames and downloads the same release assets.
 
 ## Client setup
 
-Once a maintainer has activated APT, choose the collection that matches the
-`VERSION_CODENAME` in `/etc/os-release`. Use the output of
-`dpkg --print-architecture` in your APT source entry.
+Choose the collection that matches `VERSION_CODENAME` in `/etc/os-release`.
+Use the output of `dpkg --print-architecture` in your APT source entry.
 
 | Debian suite | Release URI |
 | --- | --- |
 | bookworm | `https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/` |
 | trixie | `https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/` |
 
-Obtain the expected primary fingerprint from the maintainers' trusted
-announcement. Each suite publishes `embarcos-archive-key.asc` and
-`embarcos-archive-key.fingerprint` for discovery. Compare the downloaded key
-with the independently obtained fingerprint before installing it. In this
-example the target is Trixie arm64.
+The EmbarcOS archive signing key has primary fingerprint
+`90D0B6A4AAF028C7CD121BF2757FB2F3D4B76BA5`. Each suite publishes
+`embarcos-archive-key.asc` and `embarcos-archive-key.fingerprint`. Compare the
+downloaded key with the expected fingerprint before installing it. This
+example uses Trixie arm64.
 
 ```sh
 set -eu
-expected='REPLACE_WITH_THE_ANNOUNCED_40_HEX_FINGERPRINT'
+expected='90D0B6A4AAF028C7CD121BF2757FB2F3D4B76BA5'
 base='https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie'
 key=$(mktemp)
 trap 'rm -f "$key"' EXIT

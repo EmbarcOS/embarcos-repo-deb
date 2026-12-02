@@ -76,7 +76,8 @@ Use the actual asset names returned by GitHub. GitHub may normalize parts of
 filenames. Stage intended filenames and validate all artifacts before
 creating the release, then validate the manifest against the names and
 identities returned by the API. Use `<package>_<version>_<architecture>.deb`
-for the asset filename and display label. Keep names unique with ASCII
+for the downloadable asset filename and manifest entry. Upstream releases may
+set a separate display label for the asset. Keep filenames unique with ASCII
 letters, digits and `._+-` and the `.deb` suffix. The mirror uses the same
 conventional filename for new packages when it fits those characters and
 the length limit. Provide `SHA256SUMS` for humans. Preserve relevant source
@@ -85,6 +86,12 @@ tag must resolve to the exact source commit recorded in the manifest,
 using the repository's full 40- or 64-character Git object ID. Attach
 optional `-dbgsym` binaries for upstream debugging outside the manifest.
 Central collections contain the runtime and companion package set.
+An admitted `-src` companion is an `Architecture: all` binary package for
+each suite. Use the same suite version as the runtime package and put the
+`.dsc` and its referenced archives under `/usr/src/<source-package>/`.
+Upstream CI should verify that the installed files can be extracted with
+`dpkg-source -x`. List the `-src` `.deb` in `debian-packages.json` and keep
+the ordinary Debian source files available as separate upstream assets.
 
 A package identity consists of suite, Package, Version and Architecture. Use
 distinct suite-specific revisions such as `1.2.3-1+deb12u1+202612021830` and
