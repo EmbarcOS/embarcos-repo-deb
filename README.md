@@ -68,6 +68,7 @@ Install `git`, `python3-jsonschema` and the standard Debian dpkg tools. Install
 | `python3 -m mirror sync --dry-run` | Read-only planning, download and binary validation |
 | `python3 -m mirror sync --dry-run --require-source-specs` | Run the registry PR's marker and release checks |
 | `python3 -m mirror sync --dry-run --project bareboat-necessities/onboard-cpp` | Validate one admitted project |
+| `python3 -m mirror sign-apt` | Require signing and publish both suites from the accepted catalog |
 | `python3 -m unittest discover -v` | Run mirror, GitHub API and real signed APT fixture tests |
 
 Use the default-branch Synchronize Debian releases workflow for production
