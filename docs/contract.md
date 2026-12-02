@@ -49,19 +49,19 @@ source commit are illustrative.
   "source_commit": "1111111111111111111111111111111111111111",
   "packages": [
     {
-      "asset": "common-data_1.2.3-1.deb12u1_all.deb",
+      "asset": "common-data_1.2.3-1+deb12u1+202612021830_all.deb",
       "suite": "bookworm",
       "package": "common-data",
-      "version": "1.2.3-1.deb12u1",
+      "version": "1.2.3-1+deb12u1+202612021830",
       "architecture": "all",
       "size": 123456,
       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     },
     {
-      "asset": "common-data_1.2.3-1.deb13u1_all.deb",
+      "asset": "common-data_1.2.3-1+deb13u1+202612021830_all.deb",
       "suite": "trixie",
       "package": "common-data",
-      "version": "1.2.3-1.deb13u1",
+      "version": "1.2.3-1+deb13u1+202612021830",
       "architecture": "all",
       "size": 123789,
       "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
@@ -75,9 +75,11 @@ binaries with `dpkg-deb`. Compute the exact byte sizes and SHA-256 hashes.
 Use the actual asset names returned by GitHub. GitHub may normalize parts of
 filenames. Stage intended filenames and validate all artifacts before
 creating the release, then validate the manifest against the names and
-identities returned by the API. Assets are resolved inside the upstream
-release. Keep names unique with ASCII letters, digits and `._+-` and the
-`.deb` suffix. Provide `SHA256SUMS` for humans. Preserve relevant source
+identities returned by the API. Use `<package>_<version>_<architecture>.deb`
+for the asset filename and display label. Keep names unique with ASCII
+letters, digits and `._+-` and the `.deb` suffix. The mirror uses the same
+conventional filename for new packages when it fits those characters and
+the length limit. Provide `SHA256SUMS` for humans. Preserve relevant source
 archives, control and changelog inputs, and packaging/build provenance. The
 tag must resolve to the exact source commit recorded in the manifest,
 using the repository's full 40- or 64-character Git object ID. Attach
@@ -85,10 +87,13 @@ optional `-dbgsym` binaries for upstream debugging outside the manifest.
 Central collections contain the runtime and companion package set.
 
 A package identity consists of suite, Package, Version and Architecture. Use
-distinct suite-specific revisions, for example `1.2.3-1.deb12u1` and
-`1.2.3-1.deb13u1`. For native packaging, a suite marker can follow the
-upstream version, as in `0.4.2+deb12u1`. Check upgrades against the actual
-prior controls with `dpkg --compare-versions NEW gt OLD`. A tilde sorts
+distinct suite-specific revisions such as `1.2.3-1+deb12u1+202612021830` and
+`1.2.3-1+deb13u1+202612021830`. Append `+yyyyMMddHHmm` in UTC to the Debian
+`Version` field. Use the tagged source commit's timestamp so every suite,
+architecture and retry uses the same minute. For native packaging, the suite
+marker and timestamp can follow the upstream version, as in
+`0.4.3+deb12u1+202612021830`. Check upgrades against the actual prior controls
+with `dpkg --compare-versions NEW gt OLD`. A tilde sorts
 before the corresponding unsuffixed version. If a build's bytes differ,
 advance its revision. When multiple versions are present, the mirror
 selects by Debian ordering and requires a complete, coherent source release.

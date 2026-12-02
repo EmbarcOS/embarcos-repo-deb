@@ -97,6 +97,10 @@ assets, SHA-256 and size, and binary control fields. The advertised release
 advances only if it provides a coherent set at least as new as the
 accepted versions using `dpkg --compare-versions`.
 
+New packages with conventional Debian filenames use the same name upstream
+and in the suite release, such as `onboard-cpp_0.4.3+deb13u1+202612021830_arm64.deb`.
+Previously accepted binaries keep their catalog download URLs.
+
 `catalog.json` on the separate `catalog` branch has schema 1 and records the
 registry revision, owners, and package history. Each entry records the
 package identity, digest and size, source repository/release/tag/commit/asset

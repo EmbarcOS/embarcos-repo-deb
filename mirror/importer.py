@@ -7,7 +7,7 @@ from functools import cmp_to_key
 from urllib.parse import unquote, urlsplit
 
 from .contract import (
-    MANIFEST, MAX_MANIFEST_BYTES, MAX_SPEC_BYTES, SOURCE_SPEC, Binary, Invalid, Source,
+    ASSET, MANIFEST, MAX_MANIFEST_BYTES, MAX_SPEC_BYTES, SOURCE_SPEC, Binary, Invalid, Source,
     compare_versions, inspect_binary, validate_manifest, validate_source_spec,
 )
 from .github import MAX_RELEASE_ASSETS
@@ -147,6 +147,7 @@ def select(releases, catalog, policy):
 class Item:
     release: Release
     binary: Binary
+    destination_name: str
 
     @property
     def asset(self):
@@ -165,6 +166,10 @@ def plan(api, policy, state, directory, project, report, *, require_source_specs
         if not sources:
             raise Invalid(f"Requested project is not admitted: {project!r}")
     owners = dict(state["owners"])
+    accepted_names = {
+        Binary(**row["binary"]).identity: row["destinations"][row["binary"]["suite"]]["name"]
+        for row in state["entries"] if row["binary"]["suite"] in row["destinations"]
+    }
     planned = []
     for source in sources:
         discovered = discover(api, source, directory, report, require_source_specs=require_source_specs)
@@ -186,17 +191,20 @@ def plan(api, policy, state, directory, project, report, *, require_source_specs
                     raise Invalid(f"Ownership conflict for {binary.package}: {previous} vs {source.id}")
             owners[binary.package] = source.id
             if binary.package not in policy.withdrawn:
-                planned.append(Item(release, binary))
+                name = accepted_names.get(binary.identity, binary.filename)
+                if len(name) > 200 or ".." in name or not ASSET.fullmatch(name):
+                    raise Invalid(f"Invalid catalog asset name for {binary.identity!r}")
+                planned.append(Item(release, binary, name))
     # Exercise the same destination collision and capacity logic for dry-runs.
     if sum(item.binary.size for item in planned) > policy.max_stage_bytes:
         raise Invalid("Selected binaries exceed the configured staging limit")
     claims = {}
     for item in planned:
         binary = item.binary
-        key = binary.suite, binary.filename.lower()
+        key = binary.suite, item.destination_name.lower()
         previous = claims.setdefault(key, binary.identity)
         if previous != binary.identity:
-            raise Invalid(f"Destination name collision for {binary.suite}/{binary.filename}")
+            raise Invalid(f"Destination name collision for {binary.suite}/{item.destination_name}")
     return planned, owners
 
 
@@ -215,7 +223,7 @@ def preflight(api, destination, items, directory, apt_assets=(), apt_suites=()):
     by_suite = {suite: {} for suite in apt_suites}
     for item in items:
         binary = item.binary
-        by_suite.setdefault(binary.suite, {})[binary.filename] = binary
+        by_suite.setdefault(binary.suite, {})[item.destination_name] = binary
     releases = {}
     for tag, binaries in by_suite.items():
         release = api.find_release(destination, tag)
@@ -271,9 +279,9 @@ def synchronize(api, policy, state, directory, destination, branch, revision,
 
     if dry_run:
         for tag, (_, assets) in releases.items():
-            binaries = [item.binary for item in items if item.binary.suite == tag]
-            uploads = sum(assets.get(binary.filename, {}).get("state") != "uploaded" for binary in binaries)
-            report(f"Dry run {tag}: {uploads} to upload, {len(binaries) - uploads} already verified")
+            names = [item.destination_name for item in items if item.binary.suite == tag]
+            uploads = sum(assets.get(name, {}).get("state") != "uploaded" for name in names)
+            report(f"Dry run {tag}: {uploads} to upload, {len(names) - uploads} already verified")
         return state
 
     updated = deepcopy(state)
@@ -305,13 +313,14 @@ def synchronize(api, policy, state, directory, destination, branch, revision,
             history[binary.identity] = row
         tag = binary.suite
         release, existing = releases[tag]
-        if existing.get(binary.filename, {}).get("state") == "uploaded":
-            asset = existing[binary.filename]
-            report(f"Skipped {tag}/{binary.filename}: identical")
+        name = item.destination_name
+        if existing.get(name, {}).get("state") == "uploaded":
+            asset = existing[name]
+            report(f"Skipped {tag}/{name}: identical")
         else:
             asset = api.ensure_asset(destination, release["id"], path,
-                                     name=binary.filename, sha256=binary.sha256)
-            report(f"Imported {tag}/{binary.filename}")
+                                     name=name, sha256=binary.sha256)
+            report(f"Imported {tag}/{name}")
         row["destinations"][tag] = {
             "release_id": release["id"], "asset_id": asset["id"],
             "tag": tag, "name": asset["name"], "url": destination_href(asset, destination, tag),

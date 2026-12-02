@@ -217,10 +217,9 @@ class Binary:
 
     @property
     def filename(self):
-        if re.fullmatch(r"[a-z0-9.-]+", self.package) and re.fullmatch(r"[A-Za-z0-9.-]+", self.version):
-            plain = f"{self.package}_{self.version}_{self.architecture}.deb"
-            if len(plain) <= 180 and ".." not in plain:
-                return plain
+        plain = f"{self.package}_{self.version}_{self.architecture}.deb"
+        if len(plain) <= 180 and ".." not in plain and ASSET.fullmatch(plain):
+            return plain
         package = re.sub(r"[^a-z0-9-]+", ".", self.package)[:55]
         version = re.sub(r"[^A-Za-z0-9-]+", ".", self.version)[:55]
         token = sha256(f"{self.package}\0{self.version}".encode()).hexdigest()
