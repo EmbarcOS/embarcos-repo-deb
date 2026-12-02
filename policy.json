@@ -4,11 +4,11 @@
   "sources": {
     "https://github.com/bareboat-necessities/openbox-budgie": {
       "id": 1478584703,
-      "packages": ["openbox-budgie", "openbox-budgie-session"]
+      "packages": ["openbox-budgie", "openbox-budgie-session", "openbox-budgie-src"]
     },
     "https://github.com/bareboat-necessities/onboard-cpp": {
       "id": 1475070780,
-      "packages": ["onboard-cpp"]
+      "packages": ["onboard-cpp", "onboard-cpp-src"]
     }
   },
   "ownership_transfers": {},
