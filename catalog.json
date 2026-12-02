@@ -257,7 +257,7 @@
       }
     },
     {
-      "active": true,
+      "active": false,
       "binary": {
         "architecture": "amd64",
         "asset": "onboard-cpp_0.4.2+deb12u1_amd64.deb",
@@ -289,7 +289,7 @@
       }
     },
     {
-      "active": true,
+      "active": false,
       "binary": {
         "architecture": "arm64",
         "asset": "onboard-cpp_0.4.2+deb12u1_arm64.deb",
@@ -321,7 +321,7 @@
       }
     },
     {
-      "active": true,
+      "active": false,
       "binary": {
         "architecture": "armhf",
         "asset": "onboard-cpp_0.4.2+deb12u1_armhf.deb",
@@ -353,7 +353,7 @@
       }
     },
     {
-      "active": true,
+      "active": false,
       "binary": {
         "architecture": "amd64",
         "asset": "onboard-cpp_0.4.2+deb13u1_amd64.deb",
@@ -385,7 +385,7 @@
       }
     },
     {
-      "active": true,
+      "active": false,
       "binary": {
         "architecture": "arm64",
         "asset": "onboard-cpp_0.4.2+deb13u1_arm64.deb",
@@ -417,7 +417,7 @@
       }
     },
     {
-      "active": true,
+      "active": false,
       "binary": {
         "architecture": "armhf",
         "asset": "onboard-cpp_0.4.2+deb13u1_armhf.deb",
@@ -447,10 +447,267 @@
         "repository_id": 1475070780,
         "tag": "v0.4.2"
       }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "onboard-cpp-src_0.4.3+deb12u1+202612022012_all.deb",
+        "package": "onboard-cpp-src",
+        "sha256": "50dc1d00ca5b5d6eb1c2e868ba0f5fe440286e7dc6afbe9341bdbc68f61c7024",
+        "size": 5050352,
+        "suite": "bookworm",
+        "version": "0.4.3+deb12u1+202612022012"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 823997946,
+          "name": "onboard-cpp-src_0.4.3+deb12u1+202612022012_all.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/onboard-cpp-src_0.4.3%2Bdeb12u1%2B202612022012_all.deb"
+        }
+      },
+      "imported_at": "2026-12-02T20:38:02+00:00",
+      "registry_revision": "2b73d2e5c6e6c42484c8d76ea14b34061697f94257958ee5e06498f4ebe27162",
+      "source": {
+        "asset_id": 823992338,
+        "asset_url": "https://github.com/bareboat-necessities/onboard-cpp/releases/download/v0.4.3/onboard-cpp-src_0.4.3%2Bdeb12u1%2B202612022012_all.deb",
+        "commit": "61cf40db859ac663a2e1827bb288d1dbc90ff352",
+        "release_id": 466859602,
+        "repository": "https://github.com/bareboat-necessities/onboard-cpp",
+        "repository_id": 1475070780,
+        "tag": "v0.4.3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "onboard-cpp-src_0.4.3+deb13u1+202612022012_all.deb",
+        "package": "onboard-cpp-src",
+        "sha256": "de744b1f1ca341d44079ceb1ab1a87de826a45217442caf430ea05c919e88c2e",
+        "size": 5050408,
+        "suite": "trixie",
+        "version": "0.4.3+deb13u1+202612022012"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 823998084,
+          "name": "onboard-cpp-src_0.4.3+deb13u1+202612022012_all.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/onboard-cpp-src_0.4.3%2Bdeb13u1%2B202612022012_all.deb"
+        }
+      },
+      "imported_at": "2026-12-02T20:38:02+00:00",
+      "registry_revision": "2b73d2e5c6e6c42484c8d76ea14b34061697f94257958ee5e06498f4ebe27162",
+      "source": {
+        "asset_id": 823992409,
+        "asset_url": "https://github.com/bareboat-necessities/onboard-cpp/releases/download/v0.4.3/onboard-cpp-src_0.4.3%2Bdeb13u1%2B202612022012_all.deb",
+        "commit": "61cf40db859ac663a2e1827bb288d1dbc90ff352",
+        "release_id": 466859602,
+        "repository": "https://github.com/bareboat-necessities/onboard-cpp",
+        "repository_id": 1475070780,
+        "tag": "v0.4.3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "onboard-cpp_0.4.3+deb12u1+202612022012_amd64.deb",
+        "package": "onboard-cpp",
+        "sha256": "208963a4cc0705a4d64356ee7b1052111ce9ec28bb036bc390fda3ff2f1ce2b0",
+        "size": 5570944,
+        "suite": "bookworm",
+        "version": "0.4.3+deb12u1+202612022012"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 823998202,
+          "name": "onboard-cpp_0.4.3+deb12u1+202612022012_amd64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/onboard-cpp_0.4.3%2Bdeb12u1%2B202612022012_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-02T20:38:02+00:00",
+      "registry_revision": "2b73d2e5c6e6c42484c8d76ea14b34061697f94257958ee5e06498f4ebe27162",
+      "source": {
+        "asset_id": 823992772,
+        "asset_url": "https://github.com/bareboat-necessities/onboard-cpp/releases/download/v0.4.3/onboard-cpp_0.4.3%2Bdeb12u1%2B202612022012_amd64.deb",
+        "commit": "61cf40db859ac663a2e1827bb288d1dbc90ff352",
+        "release_id": 466859602,
+        "repository": "https://github.com/bareboat-necessities/onboard-cpp",
+        "repository_id": 1475070780,
+        "tag": "v0.4.3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "onboard-cpp_0.4.3+deb12u1+202612022012_arm64.deb",
+        "package": "onboard-cpp",
+        "sha256": "c8f50f721d39384d6a79d9b048328ab132789c11b0f965dfb6bc3fb58ae84a34",
+        "size": 5527696,
+        "suite": "bookworm",
+        "version": "0.4.3+deb12u1+202612022012"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 823998331,
+          "name": "onboard-cpp_0.4.3+deb12u1+202612022012_arm64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/onboard-cpp_0.4.3%2Bdeb12u1%2B202612022012_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-02T20:38:02+00:00",
+      "registry_revision": "2b73d2e5c6e6c42484c8d76ea14b34061697f94257958ee5e06498f4ebe27162",
+      "source": {
+        "asset_id": 823992941,
+        "asset_url": "https://github.com/bareboat-necessities/onboard-cpp/releases/download/v0.4.3/onboard-cpp_0.4.3%2Bdeb12u1%2B202612022012_arm64.deb",
+        "commit": "61cf40db859ac663a2e1827bb288d1dbc90ff352",
+        "release_id": 466859602,
+        "repository": "https://github.com/bareboat-necessities/onboard-cpp",
+        "repository_id": 1475070780,
+        "tag": "v0.4.3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "onboard-cpp_0.4.3+deb12u1+202612022012_armhf.deb",
+        "package": "onboard-cpp",
+        "sha256": "bc551af5d97444c742689f09373625a1561adb1d303a18682e00634b15ecc003",
+        "size": 5416100,
+        "suite": "bookworm",
+        "version": "0.4.3+deb12u1+202612022012"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 823998451,
+          "name": "onboard-cpp_0.4.3+deb12u1+202612022012_armhf.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/onboard-cpp_0.4.3%2Bdeb12u1%2B202612022012_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-02T20:38:02+00:00",
+      "registry_revision": "2b73d2e5c6e6c42484c8d76ea14b34061697f94257958ee5e06498f4ebe27162",
+      "source": {
+        "asset_id": 823993122,
+        "asset_url": "https://github.com/bareboat-necessities/onboard-cpp/releases/download/v0.4.3/onboard-cpp_0.4.3%2Bdeb12u1%2B202612022012_armhf.deb",
+        "commit": "61cf40db859ac663a2e1827bb288d1dbc90ff352",
+        "release_id": 466859602,
+        "repository": "https://github.com/bareboat-necessities/onboard-cpp",
+        "repository_id": 1475070780,
+        "tag": "v0.4.3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "onboard-cpp_0.4.3+deb13u1+202612022012_amd64.deb",
+        "package": "onboard-cpp",
+        "sha256": "4c6300e88e634888814ee4fc8e71ce7f72dd83cb63c00742f8989319214e65b9",
+        "size": 5579996,
+        "suite": "trixie",
+        "version": "0.4.3+deb13u1+202612022012"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 823998602,
+          "name": "onboard-cpp_0.4.3+deb13u1+202612022012_amd64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/onboard-cpp_0.4.3%2Bdeb13u1%2B202612022012_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-02T20:38:02+00:00",
+      "registry_revision": "2b73d2e5c6e6c42484c8d76ea14b34061697f94257958ee5e06498f4ebe27162",
+      "source": {
+        "asset_id": 823993428,
+        "asset_url": "https://github.com/bareboat-necessities/onboard-cpp/releases/download/v0.4.3/onboard-cpp_0.4.3%2Bdeb13u1%2B202612022012_amd64.deb",
+        "commit": "61cf40db859ac663a2e1827bb288d1dbc90ff352",
+        "release_id": 466859602,
+        "repository": "https://github.com/bareboat-necessities/onboard-cpp",
+        "repository_id": 1475070780,
+        "tag": "v0.4.3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "onboard-cpp_0.4.3+deb13u1+202612022012_arm64.deb",
+        "package": "onboard-cpp",
+        "sha256": "6f96099710da21690eec8f7bb7a67bc157ea75685ed53fbd0e2ea6f423c196d0",
+        "size": 5510792,
+        "suite": "trixie",
+        "version": "0.4.3+deb13u1+202612022012"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 823998717,
+          "name": "onboard-cpp_0.4.3+deb13u1+202612022012_arm64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/onboard-cpp_0.4.3%2Bdeb13u1%2B202612022012_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-02T20:38:02+00:00",
+      "registry_revision": "2b73d2e5c6e6c42484c8d76ea14b34061697f94257958ee5e06498f4ebe27162",
+      "source": {
+        "asset_id": 823993643,
+        "asset_url": "https://github.com/bareboat-necessities/onboard-cpp/releases/download/v0.4.3/onboard-cpp_0.4.3%2Bdeb13u1%2B202612022012_arm64.deb",
+        "commit": "61cf40db859ac663a2e1827bb288d1dbc90ff352",
+        "release_id": 466859602,
+        "repository": "https://github.com/bareboat-necessities/onboard-cpp",
+        "repository_id": 1475070780,
+        "tag": "v0.4.3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "onboard-cpp_0.4.3+deb13u1+202612022012_armhf.deb",
+        "package": "onboard-cpp",
+        "sha256": "5f45203fb1a7221b0d4722397daead2ab8e65e05122cc1e40c78fd50f488cd40",
+        "size": 5488280,
+        "suite": "trixie",
+        "version": "0.4.3+deb13u1+202612022012"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 823998819,
+          "name": "onboard-cpp_0.4.3+deb13u1+202612022012_armhf.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/onboard-cpp_0.4.3%2Bdeb13u1%2B202612022012_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-02T20:38:02+00:00",
+      "registry_revision": "2b73d2e5c6e6c42484c8d76ea14b34061697f94257958ee5e06498f4ebe27162",
+      "source": {
+        "asset_id": 823993805,
+        "asset_url": "https://github.com/bareboat-necessities/onboard-cpp/releases/download/v0.4.3/onboard-cpp_0.4.3%2Bdeb13u1%2B202612022012_armhf.deb",
+        "commit": "61cf40db859ac663a2e1827bb288d1dbc90ff352",
+        "release_id": 466859602,
+        "repository": "https://github.com/bareboat-necessities/onboard-cpp",
+        "repository_id": 1475070780,
+        "tag": "v0.4.3"
+      }
     }
   ],
   "owners": {
     "onboard-cpp": 1475070780,
+    "onboard-cpp-src": 1475070780,
     "openbox-budgie": 1478584703,
     "openbox-budgie-session": 1478584703
   },
