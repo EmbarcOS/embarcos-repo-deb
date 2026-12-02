@@ -50,9 +50,9 @@ and the release conventions are the upstream integration points.
    `.deb` for each suite at the corresponding runtime package's Debian version.
    Install the `.dsc` and all referenced archives under
    `/usr/src/<source-package>/`. Install-test it and extract the installed
-   source with `dpkg-source -x`. Publish those same Debian source files as
-   separate upstream release assets and include the `-src` `.deb` in the
-   package manifest.
+   source with `dpkg-source -x`. Keep those same Debian source files in the
+   upstream release as individual assets or in a build provenance archive.
+   Include the `-src` `.deb` in the package manifest.
 
 ### Prepare and publish the upstream release
 

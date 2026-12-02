@@ -91,7 +91,8 @@ each suite. Use the same suite version as the runtime package and put the
 `.dsc` and its referenced archives under `/usr/src/<source-package>/`.
 Upstream CI should verify that the installed files can be extracted with
 `dpkg-source -x`. List the `-src` `.deb` in `debian-packages.json` and keep
-the ordinary Debian source files available as separate upstream assets.
+the ordinary Debian source files available as upstream release assets or
+inside a published build provenance archive.
 
 A package identity consists of suite, Package, Version and Architecture. Use
 distinct suite-specific revisions such as `1.2.3-1+deb12u1+202612021830` and
