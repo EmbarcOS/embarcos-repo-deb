@@ -114,6 +114,8 @@ def run(args):
         report(f"Validated {len(policy.sources)} admitted repositories")
         return
 
+    refresh = args.command == "refresh-apt"
+    dry_run = not refresh and args.dry_run
     token = os.environ.get("GITHUB_TOKEN")
     api = GitHub(token)
     repository = api.repository(DESTINATION)
@@ -122,7 +124,7 @@ def run(args):
     revision = catalog.git("rev-parse", "HEAD")
     branch = repository["default_branch"]
     config = None
-    if not args.dry_run:
+    if not dry_run:
         if not token:
             raise Invalid("Publication requires a write-enabled GITHUB_TOKEN")
         if args.registry != ROOT / "repositories.txt" or args.policy != ROOT / "policy.json":
@@ -133,6 +135,14 @@ def run(args):
     expected, previous = catalog.load()
     with TemporaryDirectory(prefix="embarcos-mirror-") as temporary:
         directory = Path(temporary)
+        if refresh:
+            if config is None:
+                report("Signed APT is inactive")
+            elif catalog.head() != expected:
+                raise Invalid("Catalog changed before APT refresh; retry synchronization")
+            else:
+                publish_apt(api, previous, config, policy.max_stage_bytes, directory)
+            return
         state = synchronize(
             api, policy, previous, directory, DESTINATION, branch, revision,
             project=args.project, dry_run=args.dry_run, report=report,
@@ -169,6 +179,7 @@ def main():
     sync = sub.add_parser("sync")
     sync.add_argument("--project", help="an admitted GitHub URL or owner/name")
     sync.add_argument("--dry-run", action="store_true", help="verify selected releases without writes")
+    sub.add_parser("refresh-apt", help="refresh only the accepted catalog's signed metadata")
     args = parser.parse_args()
     try:
         run(args)

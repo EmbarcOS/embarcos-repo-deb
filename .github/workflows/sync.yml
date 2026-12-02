@@ -38,6 +38,7 @@ jobs:
 
   publish:
     needs: verify
+    if: ${{ always() && (needs.verify.result == 'success' || needs.verify.result == 'failure') }}
     concurrency:
       group: publish-debian-releases-and-catalog
       cancel-in-progress: false
@@ -54,6 +55,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends python3-jsonschema gnupg
       - name: Revalidate and publish
+        id: sync
+        if: needs.verify.result == 'success'
         env:
           GITHUB_TOKEN: ${{ github.token }}
           MIRROR_PROJECT: ${{ inputs.project }}
@@ -64,3 +67,12 @@ jobs:
           options=()
           if [[ -n "$MIRROR_PROJECT" ]]; then options+=(--project "$MIRROR_PROJECT"); fi
           /usr/bin/python3 -m mirror sync "${options[@]}"
+
+      - name: Refresh signed metadata for the last accepted catalog
+        if: ${{ !cancelled() && (needs.verify.result == 'failure' || steps.sync.outcome == 'failure') }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          APT_SIGNING_KEY: ${{ secrets.APT_SIGNING_KEY }}
+          APT_SIGNING_PASSPHRASE: ${{ secrets.APT_SIGNING_PASSPHRASE }}
+          APT_SIGNING_FINGERPRINT: ${{ vars.APT_SIGNING_FINGERPRINT }}
+        run: /usr/bin/python3 -m mirror refresh-apt

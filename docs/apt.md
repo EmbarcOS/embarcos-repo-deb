@@ -94,8 +94,10 @@ unusable signing key causes a reported APT failure.
 hashes. `InRelease` and `Release.gpg` authenticate that metadata.
 `Valid-Until` is 72 hours after generation. The scheduled synchronization
 refreshes a signed generation after 24 hours even when the binaries remain
-unchanged. Monitor scheduled synchronization failures before the 72-hour
-deadline and rerun an interrupted refresh once its cause is resolved.
+unchanged. When upstream validation or binary publication fails, the same
+serialized workflow attempts a refresh from the last accepted catalog
+without discovering upstream releases again. Monitor APT refresh failures
+before the 72-hour deadline and rerun a failed workflow once its cause is resolved.
 
 ## Interrupted publication
 

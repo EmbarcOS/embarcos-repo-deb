@@ -5,12 +5,14 @@ from dataclasses import asdict, replace
 import json
 import os
 from pathlib import Path
-from unittest.mock import patch
+from types import SimpleNamespace
+from unittest.mock import ANY, patch
 import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
 from mirror import catalog
+from mirror import __main__ as cli
 from mirror.contract import (
     ARCHITECTURES, MANIFEST, ROOT, SUITES, TARGETS, Binary, Invalid, Policy, Source,
     compare_versions, file_digest, inspect_binary, load_policy, validate_manifest,
@@ -321,6 +323,27 @@ class MirrorTests(unittest.TestCase):
         self.assertTrue(all(row["active"] == (row["binary"]["package"] == "boat")
                             for row in withdrawn["entries"]))
         self.assertEqual(self.api.uploads, 12)
+
+    def test_apt_refresh_uses_only_the_last_accepted_catalog(self):
+        self.api.add_release(self.packages)
+        state = self.sync()
+        args = SimpleNamespace(command="refresh-apt", registry=ROOT / "repositories.txt",
+                               policy=ROOT / "policy.json")
+        signer = object()
+        with (patch.dict(os.environ, {"GITHUB_TOKEN": "fixture-token"}),
+              patch.object(cli, "GitHub") as api,
+              patch.object(cli, "require_reviewed_checkout", return_value="main"),
+              patch.object(cli, "synchronize") as discover_and_import,
+              patch.object(cli, "publish_apt") as publish_metadata,
+              patch.object(cli.apt.Config, "from_environment", return_value=signer),
+              patch.object(catalog, "git", return_value=REVISION),
+              patch.object(catalog, "load", return_value=("accepted", state)),
+              patch.object(catalog, "head", return_value="accepted")):
+            api.return_value.repository.return_value = {
+                "id": cli.DESTINATION_ID, "default_branch": "main"}
+            cli.run(args)
+        discover_and_import.assert_not_called()
+        publish_metadata.assert_called_once_with(api.return_value, state, signer, ANY, ANY)
 
     def test_catalog_exact_ref_lease_prevents_stale_promotion(self):
         remote = self.root / "catalog.git"
