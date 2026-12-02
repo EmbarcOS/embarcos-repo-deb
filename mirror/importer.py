@@ -102,25 +102,27 @@ def select(releases, catalog, policy):
                          if change["to"] == source.id and catalog["owners"].get(pkg) == change["from"]}
     required = {key: version for key, version in floor.items() if key[0] not in policy.withdrawn}
     for release in releases:
-        for key, version in release.versions.items():
+        active_versions = {key: version for key, version in release.versions.items()
+                           if key[0] not in policy.withdrawn}
+        for key, version in active_versions.items():
             versions.setdefault(key, set()).add(version)
         for binary in release.packages:
             if observed.setdefault(binary.identity, binary.sha256) != binary.sha256:
                 raise Invalid(f"Different bytes for package identity {binary.identity!r}")
-        if not _dominates(release.versions, required):
+        if not _dominates(active_versions, required):
             continue
         if any(key in floor and key[0] in transfer_packages
                and compare_versions(version, floor[key]) <= 0
-               for key, version in release.versions.items()):
+               for key, version in active_versions.items()):
             continue
-        candidates.append(release)
+        candidates.append((release, active_versions))
     _reject_equivalent_versions(versions)
     if not candidates:
         return None
-    highest = [candidate for candidate in candidates
-               if all(_dominates(candidate.versions, other.versions) for other in candidates)]
+    highest = [release for release, versions in candidates
+               if all(_dominates(versions, other) for _, other in candidates)]
     if not highest:
-        tags = ", ".join(candidate.tag for candidate in candidates)
+        tags = ", ".join(release.tag for release, _ in candidates)
         raise Invalid(f"{source.name} has incomparable package versions across releases: {tags}")
     # Equal package versions and identities can be republished on multiple tags.
     return min(highest, key=lambda release: release.release_id)

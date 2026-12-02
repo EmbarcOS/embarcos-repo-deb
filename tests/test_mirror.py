@@ -282,6 +282,34 @@ class MirrorTests(unittest.TestCase):
         self.assertFalse(self.api.collections)
         self.assertEqual(self.api.uploads, 0)
 
+    def test_new_release_advances_active_versions_and_preserves_old_urls(self):
+        self.api.add_release(self.packages)
+        state = self.sync()
+        newer = tuple(build_package(self.root, "1.11", binary.suite, binary.architecture, binary.package)
+                      for binary in self.packages)
+        self.api.add_release(newer, "v2")
+        updated = self.sync(state)
+        self.assertEqual(self.api.uploads, 24)
+        self.assertEqual(len(updated["entries"]), 16)
+        for original, historical in zip(state["entries"], updated["entries"][:8]):
+            self.assertEqual(historical, {**original, "active": False})
+        self.assertTrue(all(row["active"] and row["binary"]["version"] == "1.11"
+                            for row in updated["entries"][8:]))
+
+    def test_withdrawal_allows_a_coherent_update_without_retired_package(self):
+        self.api.add_release(self.packages)
+        state = self.sync()
+        remaining = replace(SOURCE, packages=frozenset({"boat"}))
+        self.policy = replace(self.policy, sources={remaining.url: remaining},
+                              withdrawn=frozenset({"boat-session"}))
+        newer = tuple(build_package(self.root, "1.11", binary.suite, binary.architecture, binary.package)
+                      for binary in self.packages if binary.package == "boat")
+        self.api.add_release(newer, "v2", source=remaining)
+        updated = self.sync(state)
+        self.assertEqual(self.api.uploads, 18)
+        self.assertEqual(sum(row["active"] for row in updated["entries"]), 6)
+        self.assertEqual(len(updated["entries"]), 14)
+
     def test_removal_retains_entries_and_explicit_withdrawal_only_changes_activity(self):
         self.api.add_release(self.packages)
         state = self.sync()
