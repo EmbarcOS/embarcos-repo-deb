@@ -1023,15 +1023,531 @@
         "repository_id": 1478584703,
         "tag": "v0.1.6"
       }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "twofing_0.7.4+deb12u1+202612022158_amd64.deb",
+        "package": "twofing",
+        "sha256": "9f1316ec20dc5471711786868c16e00343b5cb9239b30e182a21b3f2e850ca81",
+        "size": 18412,
+        "suite": "bookworm",
+        "version": "0.7.4+deb12u1+202612022158"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 824317969,
+          "name": "twofing_0.7.4+deb12u1+202612022158_amd64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/twofing_0.7.4%2Bdeb12u1%2B202612022158_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-02T22:07:46+00:00",
+      "registry_revision": "cc31e2113cac87efb51820e7fefb66a9668c6f4bf0b026f85666b469d578da60",
+      "source": {
+        "asset_id": 824300363,
+        "asset_url": "https://github.com/bareboat-necessities/twofing/releases/download/v0.7.4/twofing_0.7.4%2Bdeb12u1%2B202612022158_amd64.deb",
+        "commit": "691cdb97b12516279a91c7c128d035f167360811",
+        "release_id": 466953753,
+        "repository": "https://github.com/bareboat-necessities/twofing",
+        "repository_id": 401524335,
+        "tag": "v0.7.4"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "twofing_0.7.4+deb12u1+202612022158_arm64.deb",
+        "package": "twofing",
+        "sha256": "5806400cba9f49955619a2fb61c2d735da7b3ecb3dd3482b6a1c704df2d7f1b8",
+        "size": 17244,
+        "suite": "bookworm",
+        "version": "0.7.4+deb12u1+202612022158"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 824318046,
+          "name": "twofing_0.7.4+deb12u1+202612022158_arm64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/twofing_0.7.4%2Bdeb12u1%2B202612022158_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-02T22:07:46+00:00",
+      "registry_revision": "cc31e2113cac87efb51820e7fefb66a9668c6f4bf0b026f85666b469d578da60",
+      "source": {
+        "asset_id": 824300614,
+        "asset_url": "https://github.com/bareboat-necessities/twofing/releases/download/v0.7.4/twofing_0.7.4%2Bdeb12u1%2B202612022158_arm64.deb",
+        "commit": "691cdb97b12516279a91c7c128d035f167360811",
+        "release_id": 466953753,
+        "repository": "https://github.com/bareboat-necessities/twofing",
+        "repository_id": 401524335,
+        "tag": "v0.7.4"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "twofing_0.7.4+deb12u1+202612022158_armhf.deb",
+        "package": "twofing",
+        "sha256": "ae679b2dbcb2872a7caca011ec5aedc5e7effe43af2986c1bf404bf0d9234ef4",
+        "size": 16928,
+        "suite": "bookworm",
+        "version": "0.7.4+deb12u1+202612022158"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 824318112,
+          "name": "twofing_0.7.4+deb12u1+202612022158_armhf.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/twofing_0.7.4%2Bdeb12u1%2B202612022158_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-02T22:07:46+00:00",
+      "registry_revision": "cc31e2113cac87efb51820e7fefb66a9668c6f4bf0b026f85666b469d578da60",
+      "source": {
+        "asset_id": 824300831,
+        "asset_url": "https://github.com/bareboat-necessities/twofing/releases/download/v0.7.4/twofing_0.7.4%2Bdeb12u1%2B202612022158_armhf.deb",
+        "commit": "691cdb97b12516279a91c7c128d035f167360811",
+        "release_id": 466953753,
+        "repository": "https://github.com/bareboat-necessities/twofing",
+        "repository_id": 401524335,
+        "tag": "v0.7.4"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "twofing-src_0.7.4+deb12u1+202612022158_all.deb",
+        "package": "twofing-src",
+        "sha256": "45ab69727ff4b2629e36e111581387c6bb03fdc782a828809f26336be8d998bf",
+        "size": 28108,
+        "suite": "bookworm",
+        "version": "0.7.4+deb12u1+202612022158"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 824318169,
+          "name": "twofing-src_0.7.4+deb12u1+202612022158_all.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/twofing-src_0.7.4%2Bdeb12u1%2B202612022158_all.deb"
+        }
+      },
+      "imported_at": "2026-12-02T22:07:46+00:00",
+      "registry_revision": "cc31e2113cac87efb51820e7fefb66a9668c6f4bf0b026f85666b469d578da60",
+      "source": {
+        "asset_id": 824299849,
+        "asset_url": "https://github.com/bareboat-necessities/twofing/releases/download/v0.7.4/twofing-src_0.7.4%2Bdeb12u1%2B202612022158_all.deb",
+        "commit": "691cdb97b12516279a91c7c128d035f167360811",
+        "release_id": 466953753,
+        "repository": "https://github.com/bareboat-necessities/twofing",
+        "repository_id": 401524335,
+        "tag": "v0.7.4"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "twofing_0.7.4+deb13u1+202612022158_amd64.deb",
+        "package": "twofing",
+        "sha256": "1b57298b0be91641ad6eb6d7620e8adbe587038ebffda6444eb5fa97e60acd1b",
+        "size": 18632,
+        "suite": "trixie",
+        "version": "0.7.4+deb13u1+202612022158"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 824318248,
+          "name": "twofing_0.7.4+deb13u1+202612022158_amd64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/twofing_0.7.4%2Bdeb13u1%2B202612022158_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-02T22:07:46+00:00",
+      "registry_revision": "cc31e2113cac87efb51820e7fefb66a9668c6f4bf0b026f85666b469d578da60",
+      "source": {
+        "asset_id": 824301246,
+        "asset_url": "https://github.com/bareboat-necessities/twofing/releases/download/v0.7.4/twofing_0.7.4%2Bdeb13u1%2B202612022158_amd64.deb",
+        "commit": "691cdb97b12516279a91c7c128d035f167360811",
+        "release_id": 466953753,
+        "repository": "https://github.com/bareboat-necessities/twofing",
+        "repository_id": 401524335,
+        "tag": "v0.7.4"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "twofing_0.7.4+deb13u1+202612022158_arm64.deb",
+        "package": "twofing",
+        "sha256": "63bd45d88c0c7be254cfc8d5c98d30b734bb28a0b331b8b18807fbaa3ded8437",
+        "size": 17404,
+        "suite": "trixie",
+        "version": "0.7.4+deb13u1+202612022158"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 824318309,
+          "name": "twofing_0.7.4+deb13u1+202612022158_arm64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/twofing_0.7.4%2Bdeb13u1%2B202612022158_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-02T22:07:46+00:00",
+      "registry_revision": "cc31e2113cac87efb51820e7fefb66a9668c6f4bf0b026f85666b469d578da60",
+      "source": {
+        "asset_id": 824301511,
+        "asset_url": "https://github.com/bareboat-necessities/twofing/releases/download/v0.7.4/twofing_0.7.4%2Bdeb13u1%2B202612022158_arm64.deb",
+        "commit": "691cdb97b12516279a91c7c128d035f167360811",
+        "release_id": 466953753,
+        "repository": "https://github.com/bareboat-necessities/twofing",
+        "repository_id": 401524335,
+        "tag": "v0.7.4"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "twofing_0.7.4+deb13u1+202612022158_armhf.deb",
+        "package": "twofing",
+        "sha256": "eb4e302fce7dd1be01e652f115807cb90cf9c2b2a8b52927342322c7a7d6f9df",
+        "size": 17260,
+        "suite": "trixie",
+        "version": "0.7.4+deb13u1+202612022158"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 824318387,
+          "name": "twofing_0.7.4+deb13u1+202612022158_armhf.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/twofing_0.7.4%2Bdeb13u1%2B202612022158_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-02T22:07:46+00:00",
+      "registry_revision": "cc31e2113cac87efb51820e7fefb66a9668c6f4bf0b026f85666b469d578da60",
+      "source": {
+        "asset_id": 824301767,
+        "asset_url": "https://github.com/bareboat-necessities/twofing/releases/download/v0.7.4/twofing_0.7.4%2Bdeb13u1%2B202612022158_armhf.deb",
+        "commit": "691cdb97b12516279a91c7c128d035f167360811",
+        "release_id": 466953753,
+        "repository": "https://github.com/bareboat-necessities/twofing",
+        "repository_id": 401524335,
+        "tag": "v0.7.4"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "twofing-src_0.7.4+deb13u1+202612022158_all.deb",
+        "package": "twofing-src",
+        "sha256": "e7d8381ca70c109af49da621a43f8db505485c0334294387e3bc729a6beb8d58",
+        "size": 28124,
+        "suite": "trixie",
+        "version": "0.7.4+deb13u1+202612022158"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 824318480,
+          "name": "twofing-src_0.7.4+deb13u1+202612022158_all.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/twofing-src_0.7.4%2Bdeb13u1%2B202612022158_all.deb"
+        }
+      },
+      "imported_at": "2026-12-02T22:07:46+00:00",
+      "registry_revision": "cc31e2113cac87efb51820e7fefb66a9668c6f4bf0b026f85666b469d578da60",
+      "source": {
+        "asset_id": 824299932,
+        "asset_url": "https://github.com/bareboat-necessities/twofing/releases/download/v0.7.4/twofing-src_0.7.4%2Bdeb13u1%2B202612022158_all.deb",
+        "commit": "691cdb97b12516279a91c7c128d035f167360811",
+        "release_id": 466953753,
+        "repository": "https://github.com/bareboat-necessities/twofing",
+        "repository_id": 401524335,
+        "tag": "v0.7.4"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "evdev-rce_1.0.3-1+deb12u1+202612022152_amd64.deb",
+        "package": "evdev-rce",
+        "sha256": "e5e424e459640ea5f8c1942d5b6d07b7e97fa46c35283cde324a374c5a5e660a",
+        "size": 7984,
+        "suite": "bookworm",
+        "version": "1.0.3-1+deb12u1+202612022152"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 824318554,
+          "name": "evdev-rce_1.0.3-1+deb12u1+202612022152_amd64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/evdev-rce_1.0.3-1%2Bdeb12u1%2B202612022152_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-02T22:07:46+00:00",
+      "registry_revision": "cc31e2113cac87efb51820e7fefb66a9668c6f4bf0b026f85666b469d578da60",
+      "source": {
+        "asset_id": 824293904,
+        "asset_url": "https://github.com/bareboat-necessities/evdev-right-click-emulation/releases/download/v1.0.3/evdev-rce_1.0.3-1%2Bdeb12u1%2B202612022152_amd64.deb",
+        "commit": "10b6d047834f4a30be40e676737c29c12e2b4c2a",
+        "release_id": 466951672,
+        "repository": "https://github.com/bareboat-necessities/evdev-right-click-emulation",
+        "repository_id": 303191244,
+        "tag": "v1.0.3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "evdev-rce_1.0.3-1+deb12u1+202612022152_arm64.deb",
+        "package": "evdev-rce",
+        "sha256": "7375556037472e103fa98cc886b9e0bb417359485d71635c0f092508708f8c79",
+        "size": 7744,
+        "suite": "bookworm",
+        "version": "1.0.3-1+deb12u1+202612022152"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 824318623,
+          "name": "evdev-rce_1.0.3-1+deb12u1+202612022152_arm64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/evdev-rce_1.0.3-1%2Bdeb12u1%2B202612022152_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-02T22:07:46+00:00",
+      "registry_revision": "cc31e2113cac87efb51820e7fefb66a9668c6f4bf0b026f85666b469d578da60",
+      "source": {
+        "asset_id": 824294030,
+        "asset_url": "https://github.com/bareboat-necessities/evdev-right-click-emulation/releases/download/v1.0.3/evdev-rce_1.0.3-1%2Bdeb12u1%2B202612022152_arm64.deb",
+        "commit": "10b6d047834f4a30be40e676737c29c12e2b4c2a",
+        "release_id": 466951672,
+        "repository": "https://github.com/bareboat-necessities/evdev-right-click-emulation",
+        "repository_id": 303191244,
+        "tag": "v1.0.3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "evdev-rce_1.0.3-1+deb12u1+202612022152_armhf.deb",
+        "package": "evdev-rce",
+        "sha256": "048d4bbd41a95112bf85fdc129b159f9416ee188f53131cc802bbceb1d1f55e6",
+        "size": 7396,
+        "suite": "bookworm",
+        "version": "1.0.3-1+deb12u1+202612022152"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 824318687,
+          "name": "evdev-rce_1.0.3-1+deb12u1+202612022152_armhf.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/evdev-rce_1.0.3-1%2Bdeb12u1%2B202612022152_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-02T22:07:46+00:00",
+      "registry_revision": "cc31e2113cac87efb51820e7fefb66a9668c6f4bf0b026f85666b469d578da60",
+      "source": {
+        "asset_id": 824294191,
+        "asset_url": "https://github.com/bareboat-necessities/evdev-right-click-emulation/releases/download/v1.0.3/evdev-rce_1.0.3-1%2Bdeb12u1%2B202612022152_armhf.deb",
+        "commit": "10b6d047834f4a30be40e676737c29c12e2b4c2a",
+        "release_id": 466951672,
+        "repository": "https://github.com/bareboat-necessities/evdev-right-click-emulation",
+        "repository_id": 303191244,
+        "tag": "v1.0.3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "evdev-rce-src_1.0.3-1+deb12u1+202612022152_all.deb",
+        "package": "evdev-rce-src",
+        "sha256": "59c68d8b29d01fd6fcfac7ee44ddd6a7e9a3fce9f88ffc04949f38f7267d5348",
+        "size": 21828,
+        "suite": "bookworm",
+        "version": "1.0.3-1+deb12u1+202612022152"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 824318764,
+          "name": "evdev-rce-src_1.0.3-1+deb12u1+202612022152_all.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/evdev-rce-src_1.0.3-1%2Bdeb12u1%2B202612022152_all.deb"
+        }
+      },
+      "imported_at": "2026-12-02T22:07:46+00:00",
+      "registry_revision": "cc31e2113cac87efb51820e7fefb66a9668c6f4bf0b026f85666b469d578da60",
+      "source": {
+        "asset_id": 824293668,
+        "asset_url": "https://github.com/bareboat-necessities/evdev-right-click-emulation/releases/download/v1.0.3/evdev-rce-src_1.0.3-1%2Bdeb12u1%2B202612022152_all.deb",
+        "commit": "10b6d047834f4a30be40e676737c29c12e2b4c2a",
+        "release_id": 466951672,
+        "repository": "https://github.com/bareboat-necessities/evdev-right-click-emulation",
+        "repository_id": 303191244,
+        "tag": "v1.0.3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "evdev-rce_1.0.3-1+deb13u1+202612022152_amd64.deb",
+        "package": "evdev-rce",
+        "sha256": "4859e5ef4dca44513dddf16245ed12b7feda60770f63a6e4abe4a1e7c7db33b3",
+        "size": 7996,
+        "suite": "trixie",
+        "version": "1.0.3-1+deb13u1+202612022152"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 824318834,
+          "name": "evdev-rce_1.0.3-1+deb13u1+202612022152_amd64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/evdev-rce_1.0.3-1%2Bdeb13u1%2B202612022152_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-02T22:07:46+00:00",
+      "registry_revision": "cc31e2113cac87efb51820e7fefb66a9668c6f4bf0b026f85666b469d578da60",
+      "source": {
+        "asset_id": 824294418,
+        "asset_url": "https://github.com/bareboat-necessities/evdev-right-click-emulation/releases/download/v1.0.3/evdev-rce_1.0.3-1%2Bdeb13u1%2B202612022152_amd64.deb",
+        "commit": "10b6d047834f4a30be40e676737c29c12e2b4c2a",
+        "release_id": 466951672,
+        "repository": "https://github.com/bareboat-necessities/evdev-right-click-emulation",
+        "repository_id": 303191244,
+        "tag": "v1.0.3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "evdev-rce_1.0.3-1+deb13u1+202612022152_arm64.deb",
+        "package": "evdev-rce",
+        "sha256": "20068b503a1afa8bfac692a0d014bf3d6d0dfde6123455d9cbf2f749f4666920",
+        "size": 7776,
+        "suite": "trixie",
+        "version": "1.0.3-1+deb13u1+202612022152"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 824318916,
+          "name": "evdev-rce_1.0.3-1+deb13u1+202612022152_arm64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/evdev-rce_1.0.3-1%2Bdeb13u1%2B202612022152_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-02T22:07:46+00:00",
+      "registry_revision": "cc31e2113cac87efb51820e7fefb66a9668c6f4bf0b026f85666b469d578da60",
+      "source": {
+        "asset_id": 824294581,
+        "asset_url": "https://github.com/bareboat-necessities/evdev-right-click-emulation/releases/download/v1.0.3/evdev-rce_1.0.3-1%2Bdeb13u1%2B202612022152_arm64.deb",
+        "commit": "10b6d047834f4a30be40e676737c29c12e2b4c2a",
+        "release_id": 466951672,
+        "repository": "https://github.com/bareboat-necessities/evdev-right-click-emulation",
+        "repository_id": 303191244,
+        "tag": "v1.0.3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "evdev-rce_1.0.3-1+deb13u1+202612022152_armhf.deb",
+        "package": "evdev-rce",
+        "sha256": "4ec5898bd9c862a42de7ed369191d785823ba893af40702109d6d4a96607b257",
+        "size": 7648,
+        "suite": "trixie",
+        "version": "1.0.3-1+deb13u1+202612022152"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 824318965,
+          "name": "evdev-rce_1.0.3-1+deb13u1+202612022152_armhf.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/evdev-rce_1.0.3-1%2Bdeb13u1%2B202612022152_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-02T22:07:46+00:00",
+      "registry_revision": "cc31e2113cac87efb51820e7fefb66a9668c6f4bf0b026f85666b469d578da60",
+      "source": {
+        "asset_id": 824294797,
+        "asset_url": "https://github.com/bareboat-necessities/evdev-right-click-emulation/releases/download/v1.0.3/evdev-rce_1.0.3-1%2Bdeb13u1%2B202612022152_armhf.deb",
+        "commit": "10b6d047834f4a30be40e676737c29c12e2b4c2a",
+        "release_id": 466951672,
+        "repository": "https://github.com/bareboat-necessities/evdev-right-click-emulation",
+        "repository_id": 303191244,
+        "tag": "v1.0.3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "evdev-rce-src_1.0.3-1+deb13u1+202612022152_all.deb",
+        "package": "evdev-rce-src",
+        "sha256": "8d0269b4b5a564181a164a837be125b7989edb3c1b69eff6100084855a15be46",
+        "size": 21828,
+        "suite": "trixie",
+        "version": "1.0.3-1+deb13u1+202612022152"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 824319038,
+          "name": "evdev-rce-src_1.0.3-1+deb13u1+202612022152_all.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/evdev-rce-src_1.0.3-1%2Bdeb13u1%2B202612022152_all.deb"
+        }
+      },
+      "imported_at": "2026-12-02T22:07:46+00:00",
+      "registry_revision": "cc31e2113cac87efb51820e7fefb66a9668c6f4bf0b026f85666b469d578da60",
+      "source": {
+        "asset_id": 824293750,
+        "asset_url": "https://github.com/bareboat-necessities/evdev-right-click-emulation/releases/download/v1.0.3/evdev-rce-src_1.0.3-1%2Bdeb13u1%2B202612022152_all.deb",
+        "commit": "10b6d047834f4a30be40e676737c29c12e2b4c2a",
+        "release_id": 466951672,
+        "repository": "https://github.com/bareboat-necessities/evdev-right-click-emulation",
+        "repository_id": 303191244,
+        "tag": "v1.0.3"
+      }
     }
   ],
   "owners": {
+    "evdev-rce": 303191244,
+    "evdev-rce-src": 303191244,
     "onboard-cpp": 1475070780,
     "onboard-cpp-src": 1475070780,
     "openbox-budgie": 1478584703,
     "openbox-budgie-session": 1478584703,
-    "openbox-budgie-src": 1478584703
+    "openbox-budgie-src": 1478584703,
+    "twofing": 401524335,
+    "twofing-src": 401524335
   },
-  "registry_revision": "40c2af6bd868c73967c59205d83a916f96a958fa0a7ac9f43e264492ad296555",
+  "registry_revision": "cc31e2113cac87efb51820e7fefb66a9668c6f4bf0b026f85666b469d578da60",
   "schema": 1
 }
