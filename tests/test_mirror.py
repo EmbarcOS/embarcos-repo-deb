@@ -47,11 +47,9 @@ def manifest(binaries, repo=SOURCE.url, tag="v1", commit=COMMIT):
                        "packages": [asdict(binary) for binary in binaries]}).encode()
 
 
-def source_spec(source=SOURCE, **fields):
-    return json.dumps({"schema": 1, "repository": source.url, "manifest": MANIFEST,
-                       "suites": SUITES, "architectures": ARCHITECTURES,
-                       "packages": {name: "all" if name == "boat-session" else "any" for name in source.packages},
-                       **fields}).encode()
+def source_spec(source=SOURCE, tag="v1", **fields):
+    return json.dumps({"schema_version": 1, "url": source.url, "release_tag": tag, "name": "Boat",
+                       "description": "A software package for boats.", **fields}).encode()
 
 
 class FakeGitHub:
@@ -108,7 +106,7 @@ class FakeGitHub:
         self.sequence += 1
         commit = commit or f"{self.sequence:040x}"
         self.commits[repo, tag] = commit
-        self.specs[repo, commit] = self.specs[repo, DEFAULT_HEAD] = source_spec(source)
+        self.specs[repo, commit] = self.specs[repo, DEFAULT_HEAD] = source_spec(source, tag)
         row = {"id": self.sequence, "tag_name": tag, "draft": False, "prerelease": False,
                "published_at": "2020-02-03T00:00:00Z"}
         row.update(state or {})
@@ -131,7 +129,8 @@ class FakeGitHub:
         return file_digest(path)
 
     def find_release(self, repo, tag):
-        return self.collections[tag][0] if tag in self.collections else None
+        releases = self.collections if repo == DESTINATION else self.listings.get(repo, {})
+        return releases[tag][0] if tag in releases else None
 
     def ensure_release(self, repo, tag, branch):
         if tag not in self.collections:
@@ -196,11 +195,13 @@ class MirrorTests(unittest.TestCase):
         with self.assertRaisesRegex(Invalid, "Duplicate JSON member"):
             validate_manifest(b'{"schema":1,"schema":2}')
 
-    def test_source_declaration_requires_full_matrix_and_canonical_origin(self):
-        self.assertEqual(validate_source_spec(source_spec())["packages"]["boat"], "any")
-        for data in (source_spec(architectures=["amd64", "arm64"]), source_spec(suites=["trixie", "trixie"]),
-                     source_spec(manifest="other.json"), source_spec(repository="https://example.com/acme/boat"),
-                     source_spec(packages={"boat": "amd64"}), source_spec(packages={"boat-dbgsym": "any"})):
+    def test_source_declaration_requires_versioned_fields_and_canonical_origin(self):
+        self.assertEqual(validate_source_spec(source_spec())["release_tag"], "v1")
+        for data in (source_spec(url="https://example.com/acme/boat"), source_spec(name=" "),
+                     source_spec(description=""), source_spec(tag="../v1"), source_spec(tag="v1\0"),
+                     source_spec(sha256="a" * 64), source_spec(packages=["boat"]),
+                     source_spec(schema_version=2), source_spec(schema_version=1.0),
+                     source_spec(schema_version=True)):
             with self.subTest(data=data), self.assertRaises(Invalid):
                 validate_source_spec(data)
 
@@ -212,21 +213,21 @@ class MirrorTests(unittest.TestCase):
         self.assertFalse(self.api.downloads)
         with self.assertRaisesRegex(Invalid, "missing from default branch"):
             self.sync(dry_run=True, require_source_specs=True)
-        self.api.specs[SOURCE.name, DEFAULT_HEAD] = source_spec(packages={"boat": "any"})
-        with self.assertRaisesRegex(Invalid, "reviewed registry policy"):
+        self.api.specs[SOURCE.name, DEFAULT_HEAD] = source_spec(url="https://github.com/other/boat")
+        with self.assertRaisesRegex(Invalid, "URL does not match"):
             self.sync()
         self.api.specs[SOURCE.name, DEFAULT_HEAD] = source_spec()
         state = self.sync()
         self.assertEqual({row["source"]["commit"] for row in state["entries"]}, {DEFAULT_HEAD})
 
-    def test_discovery_checks_architecture_classes_at_the_tagged_commit(self):
+    def test_discovery_checks_the_marker_at_the_tagged_commit(self):
         self.api.add_release(self.packages)
         tagged = (SOURCE.name, self.api.tag_commit(SOURCE.name, "v1"))
         self.api.specs.pop(tagged)
         with self.assertRaisesRegex(Invalid, "missing from the tagged source commit"):
             self.sync()
-        self.api.specs[tagged] = source_spec(packages={"boat": "all", "boat-session": "all"})
-        with self.assertRaisesRegex(Invalid, "architecture classes disagree"):
+        self.api.specs[tagged] = source_spec(tag="v2")
+        with self.assertRaisesRegex(Invalid, "release_tag does not match"):
             self.sync()
         self.assertFalse(self.api.collections)
 
@@ -246,10 +247,19 @@ class MirrorTests(unittest.TestCase):
         self.api.add_release(self.packages, "unpublished", state={"published_at": None})
         self.api.add_release(self.packages, "unrelated", manifest_bytes=b"")
         self.api.add_release(self.packages)
+        for tag in ("draft", "prerelease", "unpublished", "not-created"):
+            self.api.specs[SOURCE.name, DEFAULT_HEAD] = source_spec(tag=tag)
+            with self.subTest(tag=tag):
+                self.assertEqual(self.sync(dry_run=True), self.empty)
+                self.assertIn(f"@{tag}: declared release is not published and stable", self.events[-1])
+                self.assertFalse(self.api.downloads)
+        self.api.specs[SOURCE.name, DEFAULT_HEAD] = source_spec(tag="unrelated")
+        with self.assertRaisesRegex(Invalid, "Published release is missing"):
+            self.sync(dry_run=True)
+        self.api.specs[SOURCE.name, DEFAULT_HEAD] = source_spec()
         self.assertEqual(self.sync(dry_run=True), self.empty)
         self.assertFalse(self.api.collections)
         self.assertEqual(sum(name == MANIFEST for _, name in self.api.downloads), 1)
-        self.assertIn("Skipped 4", self.events[0])
 
     def test_idempotence_and_resume_after_partial_upload(self):
         self.api.add_release(self.packages)
@@ -342,6 +352,8 @@ class MirrorTests(unittest.TestCase):
     def test_new_release_advances_active_versions_and_preserves_old_urls(self):
         self.api.add_release(self.packages)
         state = self.sync()
+        self.api.specs[SOURCE.name, DEFAULT_HEAD] = source_spec(tag="v2")
+        self.assertEqual(self.sync(state), state)
         newer = tuple(build_package(self.root, "1.11", binary.suite, binary.architecture, binary.package)
                       for binary in self.packages)
         self.api.add_release(newer, "v2")

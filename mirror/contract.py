@@ -155,28 +155,23 @@ def _validate_json(data, schema, label):
     return raw
 
 
-def validate_source_spec(data, *, source=None):
+def validate_source_spec(data, *, source=None, tag=None):
     if len(data) > MAX_SPEC_BYTES:
         raise Invalid(f"{SOURCE_SPEC} exceeds 16 KiB")
     raw = _validate_json(data, SPEC_SCHEMA, SOURCE_SPEC)
-    repository_name(raw["repository"])
-    if type(raw["schema"]) is not int:
-        raise Invalid(f"{SOURCE_SPEC} requires an integer schema version")
-    for name in raw["packages"]:
-        if not PACKAGE.fullmatch(name) or name.endswith("-dbgsym"):
-            raise Invalid(f"Invalid runtime package name in {SOURCE_SPEC}: {name!r}")
-    if source and raw["repository"] != source.url:
-        raise Invalid(f"{SOURCE_SPEC} repository does not match {source.url}")
+    if type(raw["schema_version"]) is not int:
+        raise Invalid(f"{SOURCE_SPEC} requires an integer schema_version")
+    repository_name(raw["url"])
+    if source and raw["url"] != source.url:
+        raise Invalid(f"{SOURCE_SPEC} URL does not match {source.url}")
+    declared_tag = raw["release_tag"]
+    if "\0" in declared_tag or subprocess.run(
+            ["git", "check-ref-format", f"refs/tags/{declared_tag}"],
+            capture_output=True, timeout=10, check=False).returncode:
+        raise Invalid(f"{SOURCE_SPEC} has an invalid release_tag")
+    if tag is not None and declared_tag != tag:
+        raise Invalid(f"{SOURCE_SPEC} release_tag does not match {tag!r}")
     return raw
-
-
-def check_manifest_spec(binaries, spec):
-    kinds = defaultdict(set)
-    for binary in binaries:
-        kinds[binary.package].add("all" if binary.architecture == "all" else "any")
-    expected = {package: {kind} for package, kind in spec["packages"].items()}
-    if kinds != expected:
-        raise Invalid(f"Release package names or architecture classes disagree with {SOURCE_SPEC}")
 
 
 @lru_cache(maxsize=8192)

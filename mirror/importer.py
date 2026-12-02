@@ -8,7 +8,7 @@ from urllib.parse import unquote, urlsplit
 
 from .contract import (
     MANIFEST, MAX_MANIFEST_BYTES, MAX_SPEC_BYTES, SOURCE_SPEC, Binary, Invalid, Source,
-    check_manifest_spec, compare_versions, inspect_binary, validate_manifest, validate_source_spec,
+    compare_versions, inspect_binary, validate_manifest, validate_source_spec,
 )
 from .github import MAX_RELEASE_ASSETS
 
@@ -43,47 +43,38 @@ def discover(api, source, directory, report, *, require_source_specs):
         return None
     try:
         current_spec = validate_source_spec(data, source=source)
-        if current_spec["packages"].keys() != source.packages:
-            raise Invalid(f"Package names in {SOURCE_SPEC} do not match the reviewed registry policy")
     except Invalid as exc:
         raise Invalid(f"{source.name}@{branch}: {exc}") from exc
 
-    releases = []
-    skipped = 0
-    for release in api.releases(source.name):
-        if release["draft"] or release["prerelease"] or not release.get("published_at"):
-            skipped += 1
-            continue
+    tag = current_spec["release_tag"]
+    release = api.find_release(source.name, tag)
+    if release is None or release["draft"] or release["prerelease"] or not release.get("published_at"):
+        report(f"Pending {source.name}@{tag}: declared release is not published and stable")
+        return None
+    try:
         assets = api.assets(source.name, release["id"])
         if MANIFEST not in assets:
-            skipped += 1
-            continue
-        tag = release["tag_name"]
-        try:
-            commit = api.tag_commit(source.name, tag)
-            if commit == head:
-                spec = current_spec
-            else:
-                data = api.root_file(source.name, commit, SOURCE_SPEC, max_bytes=MAX_SPEC_BYTES)
-                if data is None:
-                    raise Invalid(f"{SOURCE_SPEC} is missing from the tagged source commit")
-                spec = validate_source_spec(data, source=source)
-            manifest_path = directory / MANIFEST
-            api.download(source.name, assets[MANIFEST], manifest_path, max_bytes=MAX_MANIFEST_BYTES)
-            _, binaries = validate_manifest(manifest_path.read_bytes(), source=source, tag=tag, commit=commit)
-            check_manifest_spec(binaries, spec)
-            for binary in binaries:
-                asset = assets.get(binary.asset)
-                if not asset or asset.get("state") != "uploaded" or asset.get("size") != binary.size:
-                    raise Invalid(f"Missing, incomplete or size-mismatched release asset {binary.asset}")
-                destination_href(asset, source.name, tag)
-                digest = asset.get("digest")
-                if digest and digest != f"sha256:{binary.sha256}":
-                    raise Invalid(f"GitHub digest disagrees for {binary.asset}")
-        except Invalid as exc:
-            raise Invalid(f"{source.name}@{tag}: {exc}") from exc
-        releases.append(Release(source, release["id"], tag, commit, binaries, assets))
-    return releases, skipped
+            raise Invalid(f"Published release is missing {MANIFEST}")
+        commit = api.tag_commit(source.name, tag)
+        if commit != head:
+            data = api.root_file(source.name, commit, SOURCE_SPEC, max_bytes=MAX_SPEC_BYTES)
+            if data is None:
+                raise Invalid(f"{SOURCE_SPEC} is missing from the tagged source commit")
+            validate_source_spec(data, source=source, tag=tag)
+        manifest_path = directory / MANIFEST
+        api.download(source.name, assets[MANIFEST], manifest_path, max_bytes=MAX_MANIFEST_BYTES)
+        _, binaries = validate_manifest(manifest_path.read_bytes(), source=source, tag=tag, commit=commit)
+        for binary in binaries:
+            asset = assets.get(binary.asset)
+            if not asset or asset.get("state") != "uploaded" or asset.get("size") != binary.size:
+                raise Invalid(f"Missing, incomplete or size-mismatched release asset {binary.asset}")
+            destination_href(asset, source.name, tag)
+            digest = asset.get("digest")
+            if digest and digest != f"sha256:{binary.sha256}":
+                raise Invalid(f"GitHub digest disagrees for {binary.asset}")
+    except Invalid as exc:
+        raise Invalid(f"{source.name}@{tag}: {exc}") from exc
+    return Release(source, release["id"], tag, commit, binaries, assets)
 
 
 def _dominates(left, right):
@@ -174,17 +165,12 @@ def plan(api, policy, state, directory, project, report, *, require_source_specs
     owners = dict(state["owners"])
     planned = []
     for source in sources:
-        discovery = discover(api, source, directory, report, require_source_specs=require_source_specs)
-        if discovery is None:
+        discovered = discover(api, source, directory, report, require_source_specs=require_source_specs)
+        if discovered is None:
             continue
-        releases, skipped = discovery
-        if skipped:
-            report(f"Skipped {skipped} unrelated, draft or prerelease releases for {source.name}")
-        release = select(releases, state, policy)
+        release = select([discovered], state, policy)
         if release is None:
-            reason = (f"{SOURCE_SPEC} verified; no manifest-bearing stable release"
-                      if not releases else "no release reaches all accepted versions")
-            report(f"Pending {source.name}: {reason}")
+            report(f"Pending {source.name}@{discovered.tag}: release does not reach all accepted versions")
             continue
         report(f"Selected {source.name}@{release.tag} ({len(release.packages)} binaries)")
         for binary in release.packages:

@@ -3,32 +3,27 @@
 ## Upstream repository marker
 
 Commit `embarcos-pkg.json` at the root of the upstream default
-branch. This is the [versioned marker](../schema/embarcos-pkg.schema.json)
-EmbarcOS reads to recognize an admitted repository and find the package
-metadata it publishes. Keep it in the source tree used for each release.
+branch. EmbarcOS reads this [marker](../schema/embarcos-pkg.schema.json)
+to recognize an admitted project and find the release it advertises.
 
 ```json
 {
-  "schema": 1,
-  "repository": "https://github.com/example/window-manager",
-  "manifest": "debian-packages.json",
-  "suites": ["bookworm", "trixie"],
-  "architectures": ["amd64", "arm64", "armhf"],
-  "packages": {
-    "example-window-manager": "any",
-    "example-window-manager-session": "all"
-  }
+  "schema_version": 1,
+  "url": "https://github.com/example/window-manager",
+  "release_tag": "v1.2.3",
+  "name": "Example Window Manager",
+  "description": "A lightweight window manager for the X Window System."
 }
 ```
 
-`any` declares one build for each of the three architectures per suite.
-`all` declares a single architecture-independent binary per suite. The
-default-branch marker's package names must match the reviewed registry
-policy. For a manifest-bearing release, the importer reads the marker at
-the exact commit resolved from its tag and verifies that the release
-contains precisely the declared packages with the declared architecture
-classes. The marker contains stable project metadata. The release
-manifest records each build's version, exact filename, size and checksum.
+Set `schema_version` to `1` for this marker format. Update `release_tag`
+on the upstream default branch when preparing a new
+release. Tag a commit that already contains the same `url` and
+`release_tag`. The importer checks both copies of the marker and waits for
+the advertised release to be published. Upstream CI generates the
+release manifest and checksums from the finished binaries. EmbarcOS
+checks Debian package names against the reviewed registry policy and
+architecture coverage against the release manifest.
 
 ## Published release manifest
 

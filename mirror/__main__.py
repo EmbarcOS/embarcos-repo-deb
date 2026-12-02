@@ -103,7 +103,7 @@ def require_reviewed_checkout(api, repository, revision):
 def run(args):
     if args.command == "validate-spec":
         spec = validate_source_spec(args.path.read_bytes())
-        report(f"Validated {spec['repository']} declaration for {len(spec['packages'])} packages")
+        report(f"Validated {spec['url']} marker for release {spec['release_tag']}")
         return
 
     if args.command == "validate-manifest":
