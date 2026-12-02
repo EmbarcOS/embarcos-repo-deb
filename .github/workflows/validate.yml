@@ -23,6 +23,15 @@ jobs:
         run: |
           apt-get update
           apt-get install --yes --no-install-recommends ca-certificates git gnupg python3-jsonschema
+      - &git_object_format
+        name: Match the repository Git object format
+        shell: bash
+        run: |
+          case "${#GITHUB_SHA}" in
+            40) echo "GIT_DEFAULT_HASH=sha1" >> "$GITHUB_ENV" ;;
+            64) echo "GIT_DEFAULT_HASH=sha256" >> "$GITHUB_ENV" ;;
+            *) echo "Unexpected Git object ID length" >&2; exit 1 ;;
+          esac
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
@@ -33,6 +42,7 @@ jobs:
     name: Registry read-only dry run
     runs-on: ubuntu-latest
     steps:
+      - *git_object_format
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
