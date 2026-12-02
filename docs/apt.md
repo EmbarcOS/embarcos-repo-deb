@@ -63,7 +63,6 @@ with GnuPG in a secure environment.
 ```sh
 gpg --quick-generate-key 'EmbarcOS Archive Signing' ed25519 sign 1y
 gpg --list-secret-keys --with-fingerprint
-gpg --armor --export-secret-keys YOUR_FULL_PRIMARY_FINGERPRINT > archive-signing-secret.asc
 ```
 
 Configure the protected synchronization job in the repository's GitHub Actions
@@ -75,12 +74,29 @@ secrets and variables settings. [Repository settings](https://github.com/EmbarcO
 | `APT_SIGNING_FINGERPRINT` | Repository variable with the full 40-hex-character primary fingerprint of that key |
 | `APT_SIGNING_PASSPHRASE` | Secret containing the key's passphrase, when applicable |
 
-Keep the private key export and passphrase confined to the signing
-environment. Enable signing by configuring the secrets and running a normal
-synchronization with the published central collections. Announce the public
-fingerprint through a trusted maintainer channel after verifying the generated
-metadata. Plan key changes so existing clients can install the new key and
-update `Signed-By` in advance of the switch.
+With an authenticated GitHub CLI, send the private key directly from GnuPG
+to GitHub Actions. Replace the example fingerprint with the full primary
+fingerprint shown by GnuPG.
+
+```sh
+repo=EmbarcOS/embarcos-repo-deb
+fingerprint=YOUR_FULL_PRIMARY_FINGERPRINT
+gpg --armor --export-secret-keys "$fingerprint" |
+  gh secret set APT_SIGNING_KEY --repo "$repo"
+gh variable set APT_SIGNING_FINGERPRINT --repo "$repo" --body "$fingerprint"
+```
+
+A normal synchronization signs both collections once the
+signing key is configured and packages have been imported. To activate or
+refresh signing from the accepted catalog, open **Synchronize Debian
+releases** in GitHub Actions on `main`, choose **Run workflow**, enable
+`sign_existing_only`, and leave `project` empty. This mode requires the
+signing configuration and both suite collections. It publishes metadata
+from the current catalog without fetching upstream releases. [Synchronize Debian releases](https://github.com/EmbarcOS/embarcos-repo-deb/actions/workflows/sync.yml)
+
+Announce the public fingerprint through a trusted maintainer channel after
+verifying the generated metadata. Plan key changes so existing clients
+can install the new key and update `Signed-By` in advance of the switch.
 
 With signing inactive, releases that have never been signed still publish
 `Packages` and `Packages.gz` for discovery. Standard APT clients require signing

@@ -46,7 +46,12 @@ class AptTarget:
         self.api.replace_asset(DESTINATION, self.release_id, path, name=name)
 
 
-def publish_apt(api, state, config, maximum, directory):
+def publish_apt(api, state, config, maximum, directory, *, require_suites=False):
+    if require_suites:
+        accepted = {row["binary"]["suite"] for row in state["entries"]
+                    if row["binary"]["suite"] in row["destinations"]}
+        if missing := set(SUITES) - accepted:
+            raise Invalid(f"Import the suite packages before signing APT: {', '.join(sorted(missing))}")
     metadata_names = apt.APT_ASSETS if config else apt.APT_INDEX_ASSETS
     signed_names = apt.APT_ASSETS - apt.APT_INDEX_ASSETS
     for suite in SUITES:
@@ -55,7 +60,7 @@ def publish_apt(api, state, config, maximum, directory):
             suite_path = Path(suite_directory)
             release = api.find_release(DESTINATION, suite)
             if release is None:
-                if rows:
+                if rows or require_suites:
                     raise Invalid(f"Cannot build APT metadata for missing collection {suite}")
                 continue
             api.writable_release(release, DESTINATION, suite)
@@ -63,7 +68,7 @@ def publish_apt(api, state, config, maximum, directory):
             if config is None and signed_names.intersection(assets):
                 report(f"Configure the signing key to refresh the signed APT indexes for {suite}")
                 continue
-            if not rows and not metadata_names.intersection(assets):
+            if not require_suites and not rows and not metadata_names.intersection(assets):
                 continue
             if len(assets) + len(metadata_names - assets.keys()) > MAX_RELEASE_ASSETS:
                 raise Invalid(f"Insufficient release capacity for APT metadata in {suite}")
@@ -128,7 +133,8 @@ def run(args):
         report(f"Validated {len(policy.sources)} admitted repositories")
         return
 
-    refresh = args.command == "refresh-apt"
+    require_signing = args.command == "sign-apt"
+    refresh = require_signing or args.command == "refresh-apt"
     dry_run = not refresh and args.dry_run
     token = os.environ.get("GITHUB_TOKEN")
     api = GitHub(token)
@@ -145,6 +151,8 @@ def run(args):
             raise Invalid("Publication only accepts the reviewed registry and policy files")
         branch = require_reviewed_checkout(api, repository, revision)
         config = apt.Config.from_environment()
+        if require_signing and config is None:
+            raise Invalid("Configure the APT_SIGNING_KEY secret and APT_SIGNING_FINGERPRINT variable before signing APT")
 
     expected, previous = catalog.load()
     with TemporaryDirectory(prefix="embarcos-mirror-") as temporary:
@@ -152,7 +160,7 @@ def run(args):
         if refresh:
             if catalog.head() != expected:
                 raise Invalid("Catalog changed before APT refresh; retry synchronization")
-            publish_apt(api, previous, config, policy.max_stage_bytes, directory)
+            publish_apt(api, previous, config, policy.max_stage_bytes, directory, require_suites=require_signing)
             return
         state = synchronize(
             api, policy, previous, directory, DESTINATION, branch, revision,
@@ -193,6 +201,7 @@ def main():
     sync.add_argument("--require-source-specs", action="store_true",
                       help="fail if a source lacks the required default-branch declaration")
     sub.add_parser("refresh-apt", help="refresh the accepted catalog's APT metadata")
+    sub.add_parser("sign-apt", help="require signing and publish APT metadata for both accepted suites")
     args = parser.parse_args()
     try:
         run(args)

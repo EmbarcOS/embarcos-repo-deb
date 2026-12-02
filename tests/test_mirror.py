@@ -463,26 +463,49 @@ class MirrorTests(unittest.TestCase):
                             for row in withdrawn["entries"]))
         self.assertEqual(self.api.uploads, 8)
 
-    def test_apt_refresh_uses_only_the_last_accepted_catalog(self):
+    def test_apt_refresh_and_signing_use_only_the_last_accepted_catalog(self):
         self.api.add_release(self.packages)
         state = self.sync()
-        args = SimpleNamespace(command="refresh-apt", registry=ROOT / "repositories.txt",
-                               policy=ROOT / "policy.json")
         signer = object()
+        for command in ("refresh-apt", "sign-apt"):
+            args = SimpleNamespace(command=command, registry=ROOT / "repositories.txt",
+                                   policy=ROOT / "policy.json")
+            with (self.subTest(command=command),
+                  patch.dict(os.environ, {"GITHUB_TOKEN": "fixture-token"}),
+                  patch.object(cli, "GitHub") as api,
+                  patch.object(cli, "require_reviewed_checkout", return_value="main"),
+                  patch.object(cli, "synchronize") as discover_and_import,
+                  patch.object(cli, "publish_apt") as publish_metadata,
+                  patch.object(cli.apt.Config, "from_environment", return_value=signer),
+                  patch.object(catalog, "git", return_value=REVISION),
+                  patch.object(catalog, "load", return_value=("accepted", state)),
+                  patch.object(catalog, "head", return_value="accepted")):
+                api.return_value.repository.return_value = {
+                    "id": cli.DESTINATION_ID, "default_branch": "main"}
+                cli.run(args)
+                discover_and_import.assert_not_called()
+                publish_metadata.assert_called_once_with(api.return_value, state, signer, ANY, ANY,
+                                                         require_suites=command == "sign-apt")
+
+    def test_sign_apt_requires_a_signing_key_and_both_accepted_suites(self):
+        args = SimpleNamespace(command="sign-apt", registry=ROOT / "repositories.txt",
+                               policy=ROOT / "policy.json")
         with (patch.dict(os.environ, {"GITHUB_TOKEN": "fixture-token"}),
               patch.object(cli, "GitHub") as api,
               patch.object(cli, "require_reviewed_checkout", return_value="main"),
-              patch.object(cli, "synchronize") as discover_and_import,
-              patch.object(cli, "publish_apt") as publish_metadata,
-              patch.object(cli.apt.Config, "from_environment", return_value=signer),
+              patch.object(cli.apt.Config, "from_environment", return_value=None) as signing_config,
               patch.object(catalog, "git", return_value=REVISION),
-              patch.object(catalog, "load", return_value=("accepted", state)),
-              patch.object(catalog, "head", return_value="accepted")):
+              patch.object(catalog, "load", return_value=(None, self.empty)) as load_catalog,
+              patch.object(catalog, "head", return_value=None)):
             api.return_value.repository.return_value = {
                 "id": cli.DESTINATION_ID, "default_branch": "main"}
-            cli.run(args)
-        discover_and_import.assert_not_called()
-        publish_metadata.assert_called_once_with(api.return_value, state, signer, ANY, ANY)
+            with self.assertRaisesRegex(Invalid, "APT_SIGNING_KEY secret"):
+                cli.run(args)
+            load_catalog.assert_not_called()
+            signing_config.return_value = object()
+            with self.assertRaisesRegex(Invalid, "Import the suite packages before signing APT.*bookworm, trixie"):
+                cli.run(args)
+            api.return_value.replace_asset.assert_not_called()
 
     def test_catalog_exact_ref_lease_prevents_stale_promotion(self):
         remote = self.root / "catalog.git"
