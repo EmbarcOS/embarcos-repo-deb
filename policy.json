@@ -1,0 +1,17 @@
+{
+  "suites": ["bookworm", "trixie"],
+  "architectures": ["amd64", "arm64", "armhf"],
+  "sources": {
+    "https://github.com/bareboat-necessities/openbox-budgie": {
+      "id": 1478584703,
+      "packages": ["openbox-budgie", "openbox-budgie-session"]
+    },
+    "https://github.com/bareboat-necessities/onboard-cpp": {
+      "id": 1475070780,
+      "packages": ["onboard-cpp"]
+    }
+  },
+  "ownership_transfers": {},
+  "withdrawn": [],
+  "max_stage_bytes": 8589934592
+}
