@@ -9,49 +9,8 @@ filenames and downloads the same release assets.
 
 ## Client setup
 
-Choose the collection that matches `VERSION_CODENAME` in `/etc/os-release`.
-Use the output of `dpkg --print-architecture` in your APT source entry.
-
-| Debian suite | Release URI |
-| --- | --- |
-| bookworm | `https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/` |
-| trixie | `https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/` |
-
-The EmbarcOS archive signing key has primary fingerprint
-`90D0B6A4AAF028C7CD121BF2757FB2F3D4B76BA5`. Each suite publishes
-`embarcos-archive-key.asc` and `embarcos-archive-key.fingerprint`. Compare the
-downloaded key with the expected fingerprint before installing it. This
-example uses Trixie arm64.
-
-```sh
-set -eu
-expected='90D0B6A4AAF028C7CD121BF2757FB2F3D4B76BA5'
-base='https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie'
-key=$(mktemp)
-trap 'rm -f "$key"' EXIT
-curl --fail --silent --show-error --location "$base/embarcos-archive-key.asc" -o "$key"
-actual=$(gpg --batch --with-colons --show-keys "$key" |
-  awk -F: '$1=="pub" { primary=1; next } $1=="fpr" && primary { print $10; primary=0 }')
-test "$actual" = "$expected"
-sudo install -d -m 0755 /etc/apt/keyrings
-sudo install -m 0644 "$key" /etc/apt/keyrings/embarcos-archive-key.asc
-```
-
-Save this as `/etc/apt/sources.list.d/embarcos.sources`. Set `URIs` to the
-selected suite and `Architectures` to your system's architecture. The final slash in
-`Suites: ./` tells APT to use the flat path.
-
-```deb822
-Types: deb
-URIs: https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/
-Suites: ./
-Architectures: arm64
-Signed-By: /etc/apt/keyrings/embarcos-archive-key.asc
-```
-
-Run `sudo apt-get update --error-on=any`. Once the desired package appears,
-install it through APT. Keep the official Debian sources enabled to resolve
-package dependencies.
+The Debian setup guide includes the published fingerprint and commands to
+register the repository with `apt` or `apt-get`. [Debian APT setup](debian-apt-setup.md)
 
 ## Activation and maintenance
 

@@ -26,10 +26,13 @@ for dependencies when installing a downloaded package with
 
 [catalog branch]: https://github.com/EmbarcOS/embarcos-repo-deb/tree/catalog
 
-Both releases contain signed APT metadata. See the [APT setup](docs/apt.md)
-for the archive key fingerprint and client configuration.
+Both releases contain signed APT metadata. Follow the setup guide to verify
+the archive key and add the repository with `apt` or `apt-get`. [Debian APT setup](docs/debian-apt-setup.md)
 
 ## Admit an upstream project
+
+Use the copy-ready prompt to prepare an upstream repository with an AI
+coding assistant. [Upstream packaging prompt](docs/upstream-ai-prompt.md)
 
 1. Commit the `embarcos-pkg.json` marker on the upstream default branch
    with `schema_version` set to `1` and the project URL, release tag, name
@@ -84,6 +87,7 @@ catalog branch from rules that would require a reviewed PR for its generated
 commits. Disable GitHub native release immutability before creating the
 persistent collections. Configure the Actions signing key and fingerprint
 to publish the metadata that authenticates both APT repositories.
+[APT signing and maintenance](docs/apt.md)
 
 ## Catalog, updates and recovery
 
