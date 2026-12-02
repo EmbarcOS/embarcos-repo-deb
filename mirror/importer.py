@@ -7,8 +7,8 @@ from functools import cmp_to_key
 from urllib.parse import unquote, urlsplit
 
 from .contract import (
-    MANIFEST, MAX_MANIFEST_BYTES, Binary, Invalid, Source, compare_versions, inspect_binary,
-    validate_manifest,
+    MANIFEST, MAX_MANIFEST_BYTES, MAX_SPEC_BYTES, SOURCE_SPEC, Binary, Invalid, Source,
+    check_manifest_spec, compare_versions, inspect_binary, validate_manifest, validate_source_spec,
 )
 from .github import MAX_RELEASE_ASSETS
 
@@ -28,10 +28,26 @@ class Release:
                 for binary in self.packages for target in binary.targets}
 
 
-def discover(api, source, directory):
+def discover(api, source, directory, report, *, require_source_specs):
     actual = api.repository(source.name)
     if actual.get("id") != source.id or actual.get("full_name", "").lower() != source.name:
         raise Invalid(f"Repository identity changed for {source.url}")
+    branch = actual["default_branch"]
+    head = api.default_head(source.name, branch)
+    data = api.root_file(source.name, head, SOURCE_SPEC, max_bytes=MAX_SPEC_BYTES)
+    if data is None:
+        message = f"{source.name}: {SOURCE_SPEC} is missing from default branch {branch}"
+        if require_source_specs:
+            raise Invalid(message)
+        report(f"Pending {message}")
+        return None
+    try:
+        current_spec = validate_source_spec(data, source=source)
+        if current_spec["packages"].keys() != source.packages:
+            raise Invalid(f"Package names in {SOURCE_SPEC} do not match the reviewed registry policy")
+    except Invalid as exc:
+        raise Invalid(f"{source.name}@{branch}: {exc}") from exc
+
     releases = []
     skipped = 0
     for release in api.releases(source.name):
@@ -44,12 +60,18 @@ def discover(api, source, directory):
             continue
         tag = release["tag_name"]
         try:
+            commit = api.tag_commit(source.name, tag)
+            if commit == head:
+                spec = current_spec
+            else:
+                data = api.root_file(source.name, commit, SOURCE_SPEC, max_bytes=MAX_SPEC_BYTES)
+                if data is None:
+                    raise Invalid(f"{SOURCE_SPEC} is missing from the tagged source commit")
+                spec = validate_source_spec(data, source=source)
             manifest_path = directory / MANIFEST
             api.download(source.name, assets[MANIFEST], manifest_path, max_bytes=MAX_MANIFEST_BYTES)
-            claim, binaries = validate_manifest(manifest_path.read_bytes(), source=source, tag=tag)
-            commit = api.tag_commit(source.name, tag)
-            if claim["source_commit"] != commit:
-                raise Invalid("Tag does not resolve to the manifest source commit")
+            _, binaries = validate_manifest(manifest_path.read_bytes(), source=source, tag=tag, commit=commit)
+            check_manifest_spec(binaries, spec)
             for binary in binaries:
                 asset = assets.get(binary.asset)
                 if not asset or asset.get("state") != "uploaded" or asset.get("size") != binary.size:
@@ -143,7 +165,7 @@ class Item:
         inspect_binary(self.binary, path)
 
 
-def plan(api, policy, state, directory, project, report):
+def plan(api, policy, state, directory, project, report, *, require_source_specs):
     sources = policy.sources.values()
     if project:
         sources = [source for source in sources if project in (source.name, source.url)]
@@ -152,16 +174,22 @@ def plan(api, policy, state, directory, project, report):
     owners = dict(state["owners"])
     planned = []
     for source in sources:
-        releases, skipped = discover(api, source, directory)
+        discovery = discover(api, source, directory, report, require_source_specs=require_source_specs)
+        if discovery is None:
+            continue
+        releases, skipped = discovery
         if skipped:
             report(f"Skipped {skipped} unrelated, draft or prerelease releases for {source.name}")
         release = select(releases, state, policy)
         if release is None:
-            reason = "no manifest-bearing stable release" if not releases else "no release reaches all accepted versions"
+            reason = (f"{SOURCE_SPEC} verified; no manifest-bearing stable release"
+                      if not releases else "no release reaches all accepted versions")
             report(f"Pending {source.name}: {reason}")
             continue
         report(f"Selected {source.name}@{release.tag} ({len(release.packages)} binaries)")
         for binary in release.packages:
+            if binary.package not in source.packages and binary.package not in policy.withdrawn:
+                raise Invalid(f"{source.name}@{release.tag}: package {binary.package} is not admitted in policy")
             previous = owners.get(binary.package)
             if previous not in (None, source.id):
                 transfer = policy.ownership_transfers.get(binary.package)
@@ -237,8 +265,9 @@ def preflight(api, destination, items, directory, apt_assets=(), apt_targets=())
 
 
 def synchronize(api, policy, state, directory, destination, branch, revision,
-                *, project=None, dry_run=False, report=print, apt_assets=()):
-    items, owners = plan(api, policy, state, directory, project, report)
+                *, project=None, dry_run=False, report=print, apt_assets=(), require_source_specs=False):
+    items, owners = plan(api, policy, state, directory, project, report,
+                         require_source_specs=require_source_specs)
     apt_targets = set()
     if apt_assets:
         for row in state["entries"]:

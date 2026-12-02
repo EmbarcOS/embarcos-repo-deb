@@ -1,5 +1,6 @@
 """GitHub.com transport for release metadata and exact asset bytes."""
 
+import base64
 import hashlib
 import http.client
 import json
@@ -31,7 +32,7 @@ APT_NAMES = {
 }
 REPO = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}\Z")
 ASSET_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.+-]{0,254}\Z")
-SHA1 = re.compile(r"[0-9a-f]{40}\Z")
+GIT_OBJECT_ID = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})\Z")
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 TRANSIENT_STATUS = {408, 429, 500, 502, 503, 504}
 NETWORK_ERRORS = (URLError, TimeoutError, ConnectionError, http.client.HTTPException)
@@ -62,9 +63,9 @@ def _positive_id(value, label):
     return value
 
 
-def _sha1(value):
-    if not isinstance(value, str) or not SHA1.fullmatch(value):
-        raise GitHubError("GitHub returned an invalid commit or tag object SHA")
+def _git_object_id(value):
+    if not isinstance(value, str) or not GIT_OBJECT_ID.fullmatch(value):
+        raise GitHubError("GitHub returned an invalid Git object ID")
     return value
 
 
@@ -270,7 +271,35 @@ class GitHub:
         obj = _as_object(ref.get("object"))
         if obj.get("type") != "commit":
             raise GitHubError(f"GitHub branch {repo}/{branch} is not a commit")
-        return _sha1(obj.get("sha"))
+        return _git_object_id(obj.get("sha"))
+
+    def root_file(self, repo, commit, name, *, max_bytes):
+        route = _repo_path(repo)
+        tree = _as_object(self._json(f"{route}/git/trees/{_git_object_id(commit)}"))
+        entries = tree.get("tree")
+        if not isinstance(entries, list) or tree.get("truncated") is not False:
+            raise GitHubError(f"GitHub did not return a complete root tree for {repo}@{commit}")
+        matching = [entry for row in entries if (entry := _as_object(row)).get("path") == name]
+        if not matching:
+            return None
+        entry = matching[0]
+        size = entry.get("size")
+        if (len(matching) != 1 or entry.get("type") != "blob" or entry.get("mode") not in {"100644", "100755"}
+                or type(size) is not int or not 0 <= size <= max_bytes):
+            raise GitHubError(f"Expected a regular file up to {max_bytes} bytes for {repo}@{commit}:{name}")
+        sha = _git_object_id(entry.get("sha"))
+        blob = _as_object(self._json(f"{route}/git/blobs/{sha}"))
+        content = blob.get("content")
+        if (blob.get("sha") != sha or blob.get("size") != size or blob.get("encoding") != "base64"
+                or not isinstance(content, str)):
+            raise GitHubError(f"GitHub returned invalid file data for {repo}@{commit}:{name}")
+        try:
+            data = base64.b64decode(content.replace("\n", ""), validate=True)
+        except ValueError:
+            raise GitHubError(f"GitHub returned invalid base64 for {repo}@{commit}:{name}") from None
+        if len(data) != size:
+            raise GitHubError(f"GitHub returned a different file size for {repo}@{commit}:{name}")
+        return data
 
     def tag_commit(self, repo, tag):
         route = _repo_path(repo)
@@ -280,7 +309,7 @@ class GitHub:
         obj = _as_object(ref.get("object"))
         seen = set()
         for _ in range(8):
-            sha = _sha1(obj.get("sha"))
+            sha = _git_object_id(obj.get("sha"))
             if obj.get("type") == "commit":
                 return sha
             if obj.get("type") != "tag" or sha in seen:

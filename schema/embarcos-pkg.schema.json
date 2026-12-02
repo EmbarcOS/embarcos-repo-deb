@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EmbarcOS upstream Debian package declaration, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "repository", "manifest", "suites", "architectures", "packages"],
+  "properties": {
+    "schema": { "type": "integer", "const": 1 },
+    "repository": { "type": "string", "maxLength": 160 },
+    "manifest": { "const": "debian-packages.json" },
+    "suites": {
+      "type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true,
+      "items": { "enum": ["bookworm", "trixie"] }
+    },
+    "architectures": {
+      "type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true,
+      "items": { "enum": ["amd64", "arm64", "armhf"] }
+    },
+    "packages": {
+      "type": "object", "minProperties": 1,
+      "additionalProperties": { "enum": ["any", "all"] }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import base64
 import hashlib
 import io
 import json
@@ -161,6 +162,39 @@ class GitHubTransportTest(unittest.TestCase):
             [call.args[0] for call in self.github._json.call_args_list],
             [f"/repos/{REPO}/git/ref/tags/version/one", f"/repos/{REPO}/git/tags/{tag}"],
         )
+
+    def test_sha256_default_branch_and_tag_refs(self):
+        commit = "b" * 64
+        self.github._json = Mock(side_effect=[
+            {"ref": "refs/heads/main", "object": {"type": "commit", "sha": commit}},
+            {"ref": "refs/tags/v1", "object": {"type": "commit", "sha": commit}},
+            {"ref": "refs/heads/main", "object": {"type": "commit", "sha": commit[:-1]}},
+        ])
+        self.assertEqual(self.github.default_head(REPO, "main"), commit)
+        self.assertEqual(self.github.tag_commit(REPO, "v1"), commit)
+        with self.assertRaisesRegex(GitHubError, "invalid Git object ID"):
+            self.github.default_head(REPO, "main")
+
+    def test_root_file_is_read_from_a_pinned_commit(self):
+        path, commit, blob = "embarcos-pkg.json", "b" * 64, "c" * 64
+        data = b'{"schema": 1}\n'
+        entry = {"path": path, "mode": "100644", "type": "blob", "size": len(data), "sha": blob}
+        self.github._json = Mock(side_effect=[
+            {"tree": [entry], "truncated": False},
+            {"sha": blob, "size": len(data), "encoding": "base64", "content": base64.encodebytes(data).decode()},
+            {"tree": [], "truncated": False},
+        ])
+        self.assertEqual(self.github.root_file(REPO, commit, path, max_bytes=1024), data)
+        self.assertIsNone(self.github.root_file(REPO, commit, path, max_bytes=1024))
+        self.assertEqual([call.args[0] for call in self.github._json.call_args_list], [
+            f"/repos/{REPO}/git/trees/{commit}", f"/repos/{REPO}/git/blobs/{blob}",
+            f"/repos/{REPO}/git/trees/{commit}",
+        ])
+        for entry_changes in ({"mode": "120000"}, {"size": 1025}):
+            self.github._json = Mock(return_value={"tree": [{**entry, **entry_changes}], "truncated": False})
+            with self.subTest(entry_changes=entry_changes), self.assertRaisesRegex(GitHubError, "regular file"):
+                self.github.root_file(REPO, commit, path, max_bytes=1024)
+            self.github._json.assert_called_once()
 
     def test_ref_and_repo_traversal_are_rejected(self):
         for repo, tag in (("test/..", "v1"), (REPO, "../heads/main"), (REPO, "a?b"), (REPO, "first/.hidden")):

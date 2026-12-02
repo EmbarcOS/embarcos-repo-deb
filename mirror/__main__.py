@@ -8,7 +8,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from . import apt, catalog
-from .contract import Invalid, ROOT, TARGETS, inspect_binary, load_policy, validate_manifest
+from .contract import Invalid, ROOT, TARGETS, inspect_binary, load_policy, validate_manifest, validate_source_spec
 from .github import GitHub, GitHubError, MAX_RELEASE_ASSETS
 from .importer import synchronize
 
@@ -101,6 +101,11 @@ def require_reviewed_checkout(api, repository, revision):
 
 
 def run(args):
+    if args.command == "validate-spec":
+        spec = validate_source_spec(args.path.read_bytes())
+        report(f"Validated {spec['repository']} declaration for {len(spec['packages'])} packages")
+        return
+
     if args.command == "validate-manifest":
         raw, binaries = validate_manifest(args.path.read_bytes())
         if args.artifacts:
@@ -147,6 +152,7 @@ def run(args):
             api, policy, previous, directory, DESTINATION, branch, revision,
             project=args.project, dry_run=args.dry_run, report=report,
             apt_assets=apt.APT_ASSETS if config else (),
+            require_source_specs=args.require_source_specs,
         )
         if args.dry_run:
             return
@@ -173,12 +179,16 @@ def main():
     parser.add_argument("--policy", type=Path, default=ROOT / "policy.json")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("validate-registry")
+    spec = sub.add_parser("validate-spec", help="validate a tracked Debian package declaration")
+    spec.add_argument("path", type=Path)
     manifest = sub.add_parser("validate-manifest")
     manifest.add_argument("path", type=Path)
     manifest.add_argument("--artifacts", type=Path, help="also inspect matching local .deb files")
     sync = sub.add_parser("sync")
     sync.add_argument("--project", help="an admitted GitHub URL or owner/name")
     sync.add_argument("--dry-run", action="store_true", help="verify selected releases without writes")
+    sync.add_argument("--require-source-specs", action="store_true",
+                      help="fail if a source lacks the required default-branch declaration")
     sub.add_parser("refresh-apt", help="refresh only the accepted catalog's signed metadata")
     args = parser.parse_args()
     try:

@@ -35,15 +35,17 @@ once a maintainer activates signing.
 
 ## Admit an upstream project
 
-1. Prepare a stable upstream release using the [Debian release
-   contract](docs/contract.md). Release builds and package tests live upstream.
+1. Commit the `embarcos-pkg.json` marker at the upstream repository
+   root on its default branch. Prepare and tag a stable release using the
+   [Debian release contract](docs/contract.md). Upstream CI builds and tests
+   the packages and attaches `debian-packages.json` to the release.
 2. Add the lower-case canonical public GitHub URL to `repositories.txt`. Leave
    one URL per line. Blank lines and `#` comments are allowed.
 3. Add the immutable numeric GitHub repository ID and required runtime binary
    package names to `policy.json`. The ID comes from the API resource
    `https://api.github.com/repos/OWNER/REPO`. Include companion packages.
-4. Open a registry PR. Read the checks and the dry-run summary to see the
-   proposed target coverage or a pending upstream release.
+4. Open a registry PR. The read-only check requires a valid marker and
+   reports verified target coverage or a pending upstream release.
 5. Merge the reviewed PR into the default branch. This admits the source.
    The synchronization workflow runs after merge and every six hours.
    It can also be dispatched manually for all sources or one admitted source.
@@ -63,9 +65,11 @@ Install `git`, `python3-jsonschema` and the standard Debian dpkg tools. Install
 | Command | Behavior |
 | --- | --- |
 | `python3 -m mirror validate-registry` | Validate admission URLs and policy |
+| `python3 -m mirror validate-spec ./embarcos-pkg.json` | Validate the tracked upstream marker |
 | `python3 -m mirror validate-manifest ./debian-packages.json` | Validate a complete upstream manifest |
 | `python3 -m mirror validate-manifest ./debian-packages.json --artifacts ./staged` | Also check exact local release output bytes and Debian control fields |
 | `python3 -m mirror sync --dry-run` | Read-only planning, download and binary validation |
+| `python3 -m mirror sync --dry-run --require-source-specs` | Run the registry PR's marker and release checks |
 | `python3 -m mirror sync --dry-run --project bareboat-necessities/onboard-cpp` | Validate one admitted project |
 | `python3 -m unittest discover -v` | Run mirror, GitHub API and real signed APT fixture tests |
 
@@ -85,8 +89,10 @@ repository.
 
 ## Catalog, updates and recovery
 
-The importer checks stable published releases through paginated API requests.
-It verifies repository IDs, release tags and commits, declared assets, SHA-256
+The importer checks each tracked marker before scanning stable published
+releases through paginated API requests. A missing default-branch marker
+keeps that source pending during scheduled synchronization. The importer
+verifies repository IDs, release tags and commits, declared assets, SHA-256
 and size, and the binary control fields. Release times do not determine version
 order. A candidate advances only if it can provide a coherent set at least as
 new as the accepted versions using `dpkg --compare-versions`. If candidates

@@ -1,5 +1,37 @@
 # Debian release contract, version 1
 
+## Upstream repository marker
+
+Commit `embarcos-pkg.json` at the root of the upstream default
+branch. This is the [versioned marker](../schema/embarcos-pkg.schema.json)
+EmbarcOS reads to recognize an admitted repository and find the package
+metadata it publishes. Keep it in the source tree used for each release.
+
+```json
+{
+  "schema": 1,
+  "repository": "https://github.com/example/window-manager",
+  "manifest": "debian-packages.json",
+  "suites": ["bookworm", "trixie"],
+  "architectures": ["amd64", "arm64", "armhf"],
+  "packages": {
+    "example-window-manager": "any",
+    "example-window-manager-session": "all"
+  }
+}
+```
+
+`any` declares one build for each of the three architectures per suite.
+`all` declares a single architecture-independent binary per suite. The
+default-branch marker's package names must match the reviewed registry
+policy. For a manifest-bearing release, the importer reads the marker at
+the exact commit resolved from its tag and verifies that the release
+contains precisely the declared packages with the declared architecture
+classes. The marker contains stable project metadata. The release
+manifest records each build's version, exact filename, size and checksum.
+
+## Published release manifest
+
 Publish a stable GitHub release in the admitted repository. Attach the
 runtime `.deb` packages and `debian-packages.json`. A release must represent
 one coherent version of the source across Bookworm and Trixie. For every
@@ -52,7 +84,8 @@ identities returned by the API. Assets are resolved inside the upstream
 release. Keep names unique with ASCII letters, digits and `._+-` and the
 `.deb` suffix. Provide `SHA256SUMS` for humans. Preserve relevant source
 archives, control and changelog inputs, and packaging/build provenance. The
-tag must resolve to the exact source commit recorded in the manifest. Attach
+tag must resolve to the exact source commit recorded in the manifest,
+using the repository's full 40- or 64-character Git object ID. Attach
 optional `-dbgsym` binaries for upstream debugging outside the manifest.
 Central collections contain the runtime and companion package set.
 
