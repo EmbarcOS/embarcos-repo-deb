@@ -51,10 +51,12 @@ def discover(api, source, directory, report, *, require_source_specs):
     if release is None or release["draft"] or release["prerelease"] or not release.get("published_at"):
         report(f"Pending {source.name}@{tag}: declared release is not published and stable")
         return None
+    assets = api.assets(source.name, release["id"])
+    manifest = assets.get(MANIFEST)
+    if manifest is None or (manifest.get("state") == "starter" and manifest.get("size") == 0):
+        report(f"Pending {source.name}@{tag}: waiting for the upstream build to publish {MANIFEST}")
+        return None
     try:
-        assets = api.assets(source.name, release["id"])
-        if MANIFEST not in assets:
-            raise Invalid(f"Published release is missing {MANIFEST}")
         commit = api.tag_commit(source.name, tag)
         if commit != head:
             data = api.root_file(source.name, commit, SOURCE_SPEC, max_bytes=MAX_SPEC_BYTES)
@@ -62,7 +64,7 @@ def discover(api, source, directory, report, *, require_source_specs):
                 raise Invalid(f"{SOURCE_SPEC} is missing from the tagged source commit")
             validate_source_spec(data, source=source, tag=tag)
         manifest_path = directory / MANIFEST
-        api.download(source.name, assets[MANIFEST], manifest_path, max_bytes=MAX_MANIFEST_BYTES)
+        api.download(source.name, manifest, manifest_path, max_bytes=MAX_MANIFEST_BYTES)
         _, binaries = validate_manifest(manifest_path.read_bytes(), source=source, tag=tag, commit=commit)
         for binary in binaries:
             asset = assets.get(binary.asset)
@@ -190,11 +192,11 @@ def plan(api, policy, state, directory, project, report, *, require_source_specs
         raise Invalid("Selected binaries exceed the configured staging limit")
     claims = {}
     for item in planned:
-        for tag in item.binary.targets:
-            key = tag, item.binary.filename.lower()
-            previous = claims.setdefault(key, item.binary.identity)
-            if previous != item.binary.identity:
-                raise Invalid(f"Destination name collision for {tag}/{item.binary.filename}")
+        binary = item.binary
+        key = binary.suite, binary.filename.lower()
+        previous = claims.setdefault(key, binary.identity)
+        if previous != binary.identity:
+            raise Invalid(f"Destination name collision for {binary.suite}/{binary.filename}")
     return planned, owners
 
 
@@ -209,13 +211,13 @@ def destination_href(asset, repository, tag):
         raise Invalid(f"Unexpected published asset URL for {tag}/{asset['name']}")
     return url
 
-def preflight(api, destination, items, directory, apt_assets=(), apt_targets=()):
-    by_target = {tag: {} for tag in apt_targets}
+def preflight(api, destination, items, directory, apt_assets=(), apt_suites=()):
+    by_suite = {suite: {} for suite in apt_suites}
     for item in items:
-        for tag in item.binary.targets:
-            by_target.setdefault(tag, {})[item.binary.filename] = item.binary
+        binary = item.binary
+        by_suite.setdefault(binary.suite, {})[binary.filename] = binary
     releases = {}
-    for tag, binaries in by_target.items():
+    for tag, binaries in by_suite.items():
         release = api.find_release(destination, tag)
         assets = api.assets(destination, release["id"]) if release else {}
         occupied = {}
@@ -254,12 +256,13 @@ def synchronize(api, policy, state, directory, destination, branch, revision,
                 *, project=None, dry_run=False, report=print, apt_assets=(), require_source_specs=False):
     items, owners = plan(api, policy, state, directory, project, report,
                          require_source_specs=require_source_specs)
-    apt_targets = set()
+    apt_suites = set()
     if apt_assets:
         for row in state["entries"]:
-            if row["active"]:
-                apt_targets.update(row["destinations"])
-    releases = preflight(api, destination, items, directory, apt_assets, sorted(apt_targets))
+            suite = row["binary"]["suite"]
+            if row["active"] and suite in row["destinations"]:
+                apt_suites.add(suite)
+    releases = preflight(api, destination, items, directory, apt_assets, sorted(apt_suites))
     staged = []
     for position, item in enumerate(items):
         path = directory / f"package-{position}.deb"
@@ -268,7 +271,7 @@ def synchronize(api, policy, state, directory, destination, branch, revision,
 
     if dry_run:
         for tag, (_, assets) in releases.items():
-            binaries = [item.binary for item in items if tag in item.binary.targets]
+            binaries = [item.binary for item in items if item.binary.suite == tag]
             uploads = sum(assets.get(binary.filename, {}).get("state") != "uploaded" for binary in binaries)
             report(f"Dry run {tag}: {uploads} to upload, {len(binaries) - uploads} already verified")
         return state
@@ -300,19 +303,19 @@ def synchronize(api, policy, state, directory, destination, branch, revision,
             }
             updated["entries"].append(row)
             history[binary.identity] = row
-        for tag in binary.targets:
-            release, existing = releases[tag]
-            if existing.get(binary.filename, {}).get("state") == "uploaded":
-                asset = existing[binary.filename]
-                report(f"Skipped {tag}/{binary.filename}: identical")
-            else:
-                asset = api.ensure_asset(destination, release["id"], path,
-                                         name=binary.filename, sha256=binary.sha256)
-                report(f"Imported {tag}/{binary.filename}")
-            row["destinations"][tag] = {
-                "release_id": release["id"], "asset_id": asset["id"],
-                "tag": tag, "name": asset["name"], "url": destination_href(asset, destination, tag),
-            }
+        tag = binary.suite
+        release, existing = releases[tag]
+        if existing.get(binary.filename, {}).get("state") == "uploaded":
+            asset = existing[binary.filename]
+            report(f"Skipped {tag}/{binary.filename}: identical")
+        else:
+            asset = api.ensure_asset(destination, release["id"], path,
+                                     name=binary.filename, sha256=binary.sha256)
+            report(f"Imported {tag}/{binary.filename}")
+        row["destinations"][tag] = {
+            "release_id": release["id"], "asset_id": asset["id"],
+            "tag": tag, "name": asset["name"], "url": destination_href(asset, destination, tag),
+        }
 
     selected = {item.binary.identity for item in items}
     streams = {(item.binary.package, item.binary.suite) for item in items}

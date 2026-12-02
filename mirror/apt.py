@@ -16,19 +16,21 @@ import subprocess
 from tempfile import TemporaryDirectory
 from typing import Protocol
 
+from .contract import ARCHITECTURES, SUITES
+
 JOURNAL = "apt-publication.json"
 PUBLIC_KEY = "embarcos-archive-key.asc"
 FINGERPRINT = "embarcos-archive-key.fingerprint"
+APT_INDEX_ASSETS = frozenset({"Packages", "Packages.gz"})
 APT_ASSETS = frozenset({
     JOURNAL, PUBLIC_KEY, FINGERPRINT,
-    "Packages", "Packages.gz", "Release", "Release.gpg", "InRelease",
-})
+    "Release", "Release.gpg", "InRelease",
+}) | APT_INDEX_ASSETS
 MAX_JOURNAL_BYTES = 128 * 1024
 MAX_INDEX_BYTES = 16 * 1024 * 1024
 MAX_CONTROL_BYTES = 256 * 1024
 REFRESH_AFTER = timedelta(hours=24)
 VALID_FOR = timedelta(hours=72)
-TAG = re.compile(r"(bookworm|trixie)-(amd64|arm64|armhf)")
 FILENAME = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.+-]{0,239}\.deb")
 DEB_FIELD = re.compile(r"[!-9;-~]+")
 INDEX_FIELDS = {"filename", "size", "md5sum", "sha1", "sha256", "sha512"}
@@ -141,14 +143,13 @@ def package_stanza(package: IndexedPackage) -> bytes:
 
 
 def indexes(tag: str, packages: Iterable[IndexedPackage]) -> dict[str, bytes]:
-    target = TAG.fullmatch(tag)
-    if not target:
-        raise AptError(f"unsupported APT release target {tag!r}")
-    architecture = target[2]
+    if tag not in SUITES:
+        raise AptError(f"unsupported APT release suite {tag!r}")
+    architectures = {*ARCHITECTURES, "all"}
     names = set()
     data = bytearray()
     for package in sorted(packages, key=lambda package: package.filename):
-        if package.filename in names or package.architecture not in {architecture, "all"}:
+        if package.filename in names or package.architecture not in architectures:
             raise AptError(f"duplicate filename or incompatible architecture in {tag}: {package.filename}")
         names.add(package.filename)
         data.extend(package_stanza(package))
@@ -159,13 +160,12 @@ def indexes(tag: str, packages: Iterable[IndexedPackage]) -> dict[str, bytes]:
 
 
 def release_file(tag: str, index_files: dict[str, bytes], created: datetime) -> bytes:
-    suite, architecture = tag.split("-", 1)
     lines = [
         "Origin: EmbarcOS",
         "Label: EmbarcOS Supplemental Packages",
-        f"Suite: {suite}",
-        f"Codename: {suite}",
-        f"Architectures: {architecture} all",
+        f"Suite: {tag}",
+        f"Codename: {tag}",
+        f"Architectures: {' '.join((*ARCHITECTURES, 'all'))}",
         f"Date: {format_datetime(created, usegmt=True)}",
         f"Valid-Until: {format_datetime(created + VALID_FOR, usegmt=True)}",
         "Description: Supplemental Debian packages mirrored by EmbarcOS",
@@ -176,6 +176,12 @@ def release_file(tag: str, index_files: dict[str, bytes], created: datetime) -> 
         for name, data in index_files.items():
             lines.append(f" {hashlib.new(algorithm, data).hexdigest()} {len(data)} {name}")
     return ("\n".join(lines) + "\n").encode("ascii")
+
+
+def publish_indexes(tag: str, packages: Iterable[IndexedPackage], target: MetadataTarget) -> None:
+    """Maintain the package indexes for a suite where signing has not been activated."""
+    for name, data in indexes(tag, packages).items():
+        target.replace(name, data)
 
 
 class Signer:

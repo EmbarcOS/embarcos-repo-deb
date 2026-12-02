@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 from dataclasses import asdict, replace
+import gzip
 import json
 import os
 from pathlib import Path
@@ -17,6 +18,7 @@ from mirror.contract import (
     ARCHITECTURES, MANIFEST, ROOT, SOURCE_SPEC, SUITES, TARGETS, Binary, Invalid, Policy, Source,
     compare_versions, file_digest, inspect_binary, load_policy, validate_manifest, validate_source_spec,
 )
+from mirror.github import GitHub
 from mirror.importer import Release, select, synchronize
 
 
@@ -53,6 +55,8 @@ def source_spec(source=SOURCE, tag="v1", **fields):
 
 
 class FakeGitHub:
+    writable_release = staticmethod(GitHub.writable_release)
+
     def __init__(self, root):
         self.root = root
         self.repo_ids = {SOURCE.name: SOURCE.id}
@@ -135,7 +139,8 @@ class FakeGitHub:
     def ensure_release(self, repo, tag, branch):
         if tag not in self.collections:
             self.sequence += 1
-            self.collections[tag] = ({"id": self.sequence, "draft": False, "prerelease": False}, {})
+            self.collections[tag] = ({"id": self.sequence, "tag_name": tag, "draft": False,
+                                      "prerelease": False, "published_at": "2026-01-01T00:00:00Z"}, {})
         return self.collections[tag][0]
 
     def ensure_asset(self, repo, release, path, *, name, sha256):
@@ -146,6 +151,15 @@ class FakeGitHub:
                     assets[name] = self.asset(repo, tag, name, path.read_bytes(), add_digest=self.uploads % 2 == 0)
                     if self.fail:
                         raise Invalid("Upload committed before failure")
+                return assets[name]
+        raise AssertionError("No destination release")
+
+    def replace_asset(self, repo, release, path, *, name):
+        for tag, (row, assets) in self.collections.items():
+            if row["id"] == release:
+                data = path.read_bytes()
+                if name not in assets or self.files[assets[name]["id"]] != data:
+                    assets[name] = self.asset(repo, tag, name, data)
                 return assets[name]
         raise AssertionError("No destination release")
 
@@ -254,12 +268,23 @@ class MirrorTests(unittest.TestCase):
                 self.assertIn(f"@{tag}: declared release is not published and stable", self.events[-1])
                 self.assertFalse(self.api.downloads)
         self.api.specs[SOURCE.name, DEFAULT_HEAD] = source_spec(tag="unrelated")
-        with self.assertRaisesRegex(Invalid, "Published release is missing"):
-            self.sync(dry_run=True)
+        self.assertEqual(self.sync(dry_run=True), self.empty)
+        self.assertIn(f"waiting for the upstream build to publish {MANIFEST}", self.events[-1])
         self.api.specs[SOURCE.name, DEFAULT_HEAD] = source_spec()
         self.assertEqual(self.sync(dry_run=True), self.empty)
         self.assertFalse(self.api.collections)
         self.assertEqual(sum(name == MANIFEST for _, name in self.api.downloads), 1)
+
+    def test_published_release_waiting_for_manifest_does_not_block_another_source(self):
+        pending = Source("https://github.com/acme/other", 456, frozenset({"other"}))
+        _, assets = self.api.add_release((), source=pending, manifest_bytes=b"")
+        assets[MANIFEST] = {"state": "starter", "size": 0}
+        self.api.add_release(self.packages)
+        self.policy = replace(self.policy, sources={pending.url: pending, SOURCE.url: SOURCE})
+        state = self.sync()
+        self.assertEqual(len(state["entries"]), len(self.packages))
+        self.assertTrue(any(line.startswith(f"Pending {pending.name}@v1:") for line in self.events))
+        self.assertFalse(any(repo == pending.name for repo, _ in self.api.downloads))
 
     def test_idempotence_and_resume_after_partial_upload(self):
         self.api.add_release(self.packages)
@@ -269,17 +294,64 @@ class MirrorTests(unittest.TestCase):
         self.assertEqual(self.empty["entries"], [])
         self.api.fail = False
         state = self.sync()
-        self.assertEqual(self.api.uploads, 12)
+        self.assertEqual(self.api.uploads, 8)
         self.assertEqual(len(state["entries"]), 8)
-        self.assertEqual(set(self.api.collections), set(TARGETS))
+        self.assertEqual(set(self.api.collections), set(SUITES))
+        for suite in SUITES:
+            assets = self.api.collections[suite][1]
+            expected = {binary.filename for binary in self.packages if binary.suite == suite}
+            self.assertEqual(set(assets), expected)
+        for row in state["entries"]:
+            suite = row["binary"]["suite"]
+            self.assertEqual(set(row["destinations"]), {suite})
+            asset = row["destinations"][suite]
+            self.assertEqual(self.api.files[asset["asset_id"]], (self.root / row["binary"]["asset"]).read_bytes())
         self.assertEqual(self.sync(state), state)
-        self.assertEqual(self.api.uploads, 12)
+        self.assertEqual(self.api.uploads, 8)
         first = state["entries"][0]
         target, asset = next(iter(first["destinations"].items()))
         del self.api.collections[target][1][asset["name"]]
         repaired = self.sync(state)
-        self.assertEqual(self.api.uploads, 13)
+        self.assertEqual(self.api.uploads, 9)
         self.assertNotEqual(repaired["entries"][0]["destinations"][target]["asset_id"], asset["asset_id"])
+
+    def test_suite_destination_retains_legacy_asset_links(self):
+        self.api.add_release(self.packages)
+        state = self.sync()
+        first = state["entries"][0]
+        previous_tag = Binary(**first["binary"]).targets[0]
+        previous_url = f"https://github.com/{DESTINATION}/releases/download/{previous_tag}/legacy.deb"
+        first["destinations"] = {previous_tag: {"tag": previous_tag, "url": previous_url}}
+        updated = self.sync(state, apt_assets={"Packages"})
+        self.assertEqual(updated["entries"][0]["destinations"][previous_tag]["url"], previous_url)
+        self.assertIn(first["binary"]["suite"], updated["entries"][0]["destinations"])
+        self.assertEqual(set(self.api.collections), set(SUITES))
+
+    def test_flat_indexes_use_all_architectures_in_each_suite_release(self):
+        self.api.add_release(self.packages)
+        state = self.sync()
+        with patch.object(cli, "report"):
+            cli.publish_apt(self.api, state, None, 1024**2, self.root)
+
+        for suite, (_, assets) in self.api.collections.items():
+            with self.subTest(suite=suite):
+                index = self.api.files[assets["Packages"]["id"]]
+                self.assertEqual(gzip.decompress(self.api.files[assets["Packages.gz"]["id"]]), index)
+                self.assertEqual(
+                    {line.split(": ", 1)[1] for line in index.decode().splitlines() if line.startswith("Filename: ")},
+                    {binary.filename for binary in self.packages if binary.suite == suite},
+                )
+                for architecture in (*ARCHITECTURES, "all"):
+                    self.assertEqual(index.count(f"Architecture: {architecture}\n".encode()), 1)
+                self.assertNotIn("InRelease", assets)
+
+        bookworm_assets = self.api.collections["bookworm"][1]
+        signed_index = self.api.asset(DESTINATION, "bookworm", "Packages", b"signed index")
+        bookworm_assets.update(Packages=signed_index, InRelease=self.api.asset(
+            DESTINATION, "bookworm", "InRelease", b"signature"))
+        with patch.object(cli, "report"):
+            cli.publish_apt(self.api, state, None, 1024**2, self.root)
+        self.assertEqual(bookworm_assets["Packages"], signed_index)
 
     def test_incomplete_corrupt_and_destination_conflicts_keep_catalog(self):
         _, assets = self.api.add_release(self.packages)
@@ -298,11 +370,11 @@ class MirrorTests(unittest.TestCase):
         self.assertFalse(self.api.collections)
         self.api.files[saved["id"]] = data
         state = self.sync()
-        target = first.targets[0]
+        target = first.suite
         self.api.collections[target][1][first.filename]["digest"] = "sha256:" + "c" * 64
         with self.assertRaisesRegex(Invalid, "conflicts"):
             self.sync(state)
-        self.assertEqual(self.api.uploads, 12)
+        self.assertEqual(self.api.uploads, 8)
 
     def test_ownership_and_repository_id_collision(self):
         self.api.add_release(self.packages)
@@ -343,7 +415,7 @@ class MirrorTests(unittest.TestCase):
 
     def test_capacity_is_checked_before_creating_or_uploading_releases(self):
         self.api.add_release(self.packages)
-        with patch("mirror.importer.MAX_RELEASE_ASSETS", 1):
+        with patch("mirror.importer.MAX_RELEASE_ASSETS", 3):
             with self.assertRaisesRegex(Invalid, "capacity"):
                 self.sync()
         self.assertFalse(self.api.collections)
@@ -358,7 +430,7 @@ class MirrorTests(unittest.TestCase):
                       for binary in self.packages)
         self.api.add_release(newer, "v2")
         updated = self.sync(state)
-        self.assertEqual(self.api.uploads, 24)
+        self.assertEqual(self.api.uploads, 16)
         self.assertEqual(len(updated["entries"]), 16)
         for original, historical in zip(state["entries"], updated["entries"][:8]):
             self.assertEqual(historical, {**original, "active": False})
@@ -375,7 +447,7 @@ class MirrorTests(unittest.TestCase):
                       for binary in self.packages if binary.package == "boat")
         self.api.add_release(newer, "v2", source=remaining)
         updated = self.sync(state)
-        self.assertEqual(self.api.uploads, 18)
+        self.assertEqual(self.api.uploads, 14)
         self.assertEqual(sum(row["active"] for row in updated["entries"]), 6)
         self.assertEqual(len(updated["entries"]), 14)
 
@@ -389,7 +461,7 @@ class MirrorTests(unittest.TestCase):
         self.assertEqual(len(withdrawn["entries"]), len(state["entries"]))
         self.assertTrue(all(row["active"] == (row["binary"]["package"] == "boat")
                             for row in withdrawn["entries"]))
-        self.assertEqual(self.api.uploads, 12)
+        self.assertEqual(self.api.uploads, 8)
 
     def test_apt_refresh_uses_only_the_last_accepted_catalog(self):
         self.api.add_release(self.packages)
