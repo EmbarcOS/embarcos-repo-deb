@@ -1,0 +1,48 @@
+name: Validate registry and mirror
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [catalog]
+    paths: ['tests/**', 'mirror/**', 'schema/**', 'repositories.txt', 'policy.json', '.github/workflows/validate.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Debian ${{ matrix.suite }} tests
+    runs-on: ubuntu-latest
+    container: debian:${{ matrix.suite }}-slim
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [bookworm, trixie]
+    steps:
+      - name: Install Debian test tools
+        run: |
+          apt-get update
+          apt-get install --yes --no-install-recommends ca-certificates git gnupg python3-jsonschema
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -v
+
+  dry-run:
+    if: github.event_name == 'pull_request'
+    name: Registry read-only dry run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install validator
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends python3-jsonschema
+      - name: Verify admitted projects and available releases
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          /usr/bin/python3 -m mirror validate-registry
+          /usr/bin/python3 -m mirror sync --dry-run

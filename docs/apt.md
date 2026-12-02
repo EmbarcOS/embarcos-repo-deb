@@ -1,0 +1,135 @@
+# Optional signed APT repository
+
+EmbarcOS can publish a signed flat APT repository in each target release. A
+configured signer publishes metadata for the active packages of that suite and
+target architecture, including packages whose control architecture is
+`all`. The versioned package assets remain available for direct downloads and
+catalog pins. APT uses relative package filenames and downloads the same release
+assets.
+
+## Client setup
+
+Once a maintainer has activated APT, choose the collection that matches the
+`VERSION_CODENAME` in `/etc/os-release` and the output of
+`dpkg --print-architecture`.
+
+| Debian suite | Architecture | Release URI |
+| --- | --- | --- |
+| bookworm | amd64 | `https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm-amd64/` |
+| bookworm | arm64 | `https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm-arm64/` |
+| bookworm | armhf | `https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm-armhf/` |
+| trixie | amd64 | `https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie-amd64/` |
+| trixie | arm64 | `https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie-arm64/` |
+| trixie | armhf | `https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie-armhf/` |
+
+Obtain the expected primary fingerprint from the maintainers' trusted
+announcement. Each target publishes `embarcos-archive-key.asc` and
+`embarcos-archive-key.fingerprint` for discovery. Compare the downloaded key
+with the independently obtained fingerprint before installing it. In this
+example the target is Trixie arm64.
+
+```sh
+set -eu
+expected='REPLACE_WITH_THE_ANNOUNCED_40_HEX_FINGERPRINT'
+base='https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie-arm64'
+key=$(mktemp)
+trap 'rm -f "$key"' EXIT
+curl --fail --silent --show-error --location "$base/embarcos-archive-key.asc" -o "$key"
+actual=$(gpg --batch --with-colons --show-keys "$key" |
+  awk -F: '$1=="pub" { primary=1; next } $1=="fpr" && primary { print $10; primary=0 }')
+test "$actual" = "$expected"
+sudo install -d -m 0755 /etc/apt/keyrings
+sudo install -m 0644 "$key" /etc/apt/keyrings/embarcos-archive-key.asc
+```
+
+Save this as `/etc/apt/sources.list.d/embarcos.sources`. Set `URIs` and
+`Architectures` to match the selected collection. The final slash in
+`Suites: ./` tells APT to use the flat path.
+
+```deb822
+Types: deb
+URIs: https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie-arm64/
+Suites: ./
+Architectures: arm64
+Signed-By: /etc/apt/keyrings/embarcos-archive-key.asc
+```
+
+Run `sudo apt-get update --error-on=any`. Once the desired package appears,
+install it through APT. Keep the official Debian sources enabled to resolve
+package dependencies.
+
+## Activation and maintenance
+
+Generate a dedicated OpenPGP archive signing key with a current algorithm
+accepted by Debian's APT, such as Ed25519. For example, create a signing key
+with GnuPG in a secure environment.
+
+```sh
+gpg --quick-generate-key 'EmbarcOS Archive Signing' ed25519 sign 1y
+gpg --list-secret-keys --with-fingerprint
+gpg --armor --export-secret-keys YOUR_FULL_PRIMARY_FINGERPRINT > archive-signing-secret.asc
+```
+
+Configure the protected synchronization job with these values.
+
+| Setting | Value |
+| --- | --- |
+| `APT_SIGNING_KEY` | Secret containing the contents of the ASCII-armored private key export |
+| `APT_SIGNING_FINGERPRINT` | Full 40-hex-character primary fingerprint of that key |
+| `APT_SIGNING_PASSPHRASE` | Secret containing the key's passphrase, when applicable |
+
+Keep the private key export and passphrase confined to the signing
+environment. Enable signing by configuring the secrets and running a normal
+synchronization with the published central collections. Announce the public
+fingerprint through a trusted maintainer channel after verifying the generated
+metadata. Plan key changes so existing clients can install the new key and
+update `Signed-By` in advance of the switch.
+
+Unset `APT_SIGNING_KEY` to run core package mirroring with signing inactive.
+Any metadata already present will cease to refresh and expire. Packages remain
+downloadable from the release collections and catalog. A configured but
+unusable signing key causes a reported APT failure.
+
+`Release` describes `Packages` and `Packages.gz` with SHA-256 and SHA-512
+hashes. `InRelease` and `Release.gpg` authenticate that metadata.
+`Valid-Until` is 72 hours after generation. The scheduled synchronization
+refreshes a signed generation after 24 hours even when the binaries remain
+unchanged. Monitor scheduled synchronization failures before the 72-hour
+deadline and rerun an interrupted refresh once its cause is resolved.
+
+## Interrupted publication
+
+Each release asset is a separate GitHub object. APT metadata updates can
+temporarily return mismatched hashes or missing assets while indexes and
+signatures are replaced, or while the CDN serves mixed generations. Catalog
+history records the selected binaries independently from those HTTP responses.
+During a transient mismatch, retry `apt-get update --error-on=any` after
+publication succeeds. Keep signature and hash checks enabled.
+
+The publisher writes `apt-publication.json` first. It holds release intent,
+including the selection digest and the exact signatures. On retry it verifies
+the stored signatures against the regenerated release metadata and continues
+with identical bytes when the selection is still current. If a newer
+selection or freshness refresh is due, a new signed intent supersedes the
+previous one. `InRelease` is replaced last. All metadata replacements verify
+existing bytes and skip identical assets. Packages are never removed as part
+of recovery.
+
+A corrupted intent is reported as a publication failure. After confirming
+that the catalog and retained package assets are intact, a maintainer may
+remove the affected collection's `apt-publication.json` and rerun the signed
+synchronization to regenerate it. Additional synchronization attempts can resume
+that same generation if an upload was interrupted.
+
+## Testing
+
+Run `python3 -m unittest discover -s tests -p test_apt.py -v` on Debian with
+APT, dpkg, and GnuPG installed. The release-like local HTTP fixture uses
+temporary signing keys, performs authenticated update and installation,
+rejects invalid signatures and hashes, and exercises interrupted publication and
+freshness refresh. GitHub Actions runs this command in Bookworm and Trixie
+containers.
+
+See the Debian documentation for
+[apt-secure](https://manpages.debian.org/trixie/apt/apt-secure.8.en.html) and
+[deb822 APT sources](https://manpages.debian.org/bookworm/apt/sources.list.5.en.html).
