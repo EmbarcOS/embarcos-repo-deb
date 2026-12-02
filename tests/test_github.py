@@ -150,6 +150,18 @@ class GitHubTransportTest(unittest.TestCase):
         with self.assertRaisesRegex(GitHubError, "changed .* during pagination"):
             self.github.releases(REPO)
 
+    def test_default_head_checks_full_sha1_and_sha256_commit_ids(self):
+        ref = {"ref": "refs/heads/main", "object": {"type": "commit"}}
+        self.github._json = Mock(return_value=ref)
+        for count in (40, 64):
+            with self.subTest(length=count):
+                ref["object"]["sha"] = "ab" * (count // 2)
+                self.assertEqual(self.github.default_head(REPO, "main"), ref["object"]["sha"])
+        for sha in ("a" * 7, "a" * 63, "g" * 64):
+            with self.subTest(sha=sha), self.assertRaisesRegex(GitHubError, "invalid .* SHA"):
+                ref["object"]["sha"] = sha
+                self.github.default_head(REPO, "main")
+
     def test_annotated_tag_peels_to_commit(self):
         tag, commit = "a" * 40, "b" * 40
         self.github._json = Mock(side_effect=[

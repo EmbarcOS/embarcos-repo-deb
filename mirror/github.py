@@ -31,7 +31,7 @@ APT_NAMES = {
 }
 REPO = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}\Z")
 ASSET_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.+-]{0,254}\Z")
-SHA1 = re.compile(r"[0-9a-f]{40}\Z")
+GIT_OBJECT_ID = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})\Z")
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 TRANSIENT_STATUS = {408, 429, 500, 502, 503, 504}
 NETWORK_ERRORS = (URLError, TimeoutError, ConnectionError, http.client.HTTPException)
@@ -62,8 +62,8 @@ def _positive_id(value, label):
     return value
 
 
-def _sha1(value):
-    if not isinstance(value, str) or not SHA1.fullmatch(value):
+def _git_object_id(value):
+    if not isinstance(value, str) or not GIT_OBJECT_ID.fullmatch(value):
         raise GitHubError("GitHub returned an invalid commit or tag object SHA")
     return value
 
@@ -270,7 +270,7 @@ class GitHub:
         obj = _as_object(ref.get("object"))
         if obj.get("type") != "commit":
             raise GitHubError(f"GitHub branch {repo}/{branch} is not a commit")
-        return _sha1(obj.get("sha"))
+        return _git_object_id(obj.get("sha"))
 
     def tag_commit(self, repo, tag):
         route = _repo_path(repo)
@@ -280,7 +280,7 @@ class GitHub:
         obj = _as_object(ref.get("object"))
         seen = set()
         for _ in range(8):
-            sha = _sha1(obj.get("sha"))
+            sha = _git_object_id(obj.get("sha"))
             if obj.get("type") == "commit":
                 return sha
             if obj.get("type") != "tag" or sha in seen:

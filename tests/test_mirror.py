@@ -346,10 +346,18 @@ class MirrorTests(unittest.TestCase):
         publish_metadata.assert_called_once_with(api.return_value, state, signer, ANY, ANY)
 
     def test_catalog_exact_ref_lease_prevents_stale_promotion(self):
-        remote = self.root / "catalog.git"
-        clone = self.root / "clone"
-        subprocess.run(["git", "init", "--bare", str(remote)], check=True, capture_output=True)
-        subprocess.run(["git", "clone", str(remote), str(clone)], check=True, capture_output=True)
+        for object_format, hash_length in (("sha1", 40), ("sha256", 64)):
+            with self.subTest(object_format=object_format):
+                self.check_catalog_lease(object_format, hash_length)
+
+    def check_catalog_lease(self, object_format, hash_length):
+        remote = self.root / f"catalog-{object_format}.git"
+        clone = self.root / f"work-{object_format}"
+        flag = f"--object-format={object_format}"
+        subprocess.run(["git", "init", "--bare", flag, str(remote)], check=True, capture_output=True)
+        subprocess.run(["git", "init", flag, str(clone)], check=True, capture_output=True)
+        subprocess.run(["git", "-C", str(clone), "remote", "add", "origin", str(remote)],
+                       check=True, capture_output=True)
         old_cwd = os.getcwd()
         try:
             os.chdir(clone)
@@ -357,6 +365,7 @@ class MirrorTests(unittest.TestCase):
             first = deepcopy(self.empty)
             first["registry_revision"] = "first"
             commit = catalog.save(None, first)
+            self.assertEqual(len(commit), hash_length)
             self.assertEqual(catalog.load(), (commit, first))
             latest = {**first, "registry_revision": "latest"}
             second = catalog.save(commit, latest)
