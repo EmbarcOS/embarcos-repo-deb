@@ -327,6 +327,37 @@ class MirrorTests(unittest.TestCase):
         self.assertIn(first["binary"]["suite"], updated["entries"][0]["destinations"])
         self.assertEqual(set(self.api.collections), set(SUITES))
 
+    def test_timestamped_release_uses_short_filenames_and_preserves_existing_pins(self):
+        self.api.add_release(self.packages)
+        state = self.sync()
+        row = state["entries"][0]
+        binary = Binary(**row["binary"])
+        suite = binary.suite
+        destination = row["destinations"][suite]
+        assets = self.api.collections[suite][1]
+        old_asset = assets.pop(destination["name"])
+        legacy_name = f"boat_1.10-1.deb12u1_amd64_{'a' * 64}.deb"
+        legacy_url = f"https://github.com/{DESTINATION}/releases/download/{suite}/{legacy_name}"
+        assets[legacy_name] = dict(old_asset, name=legacy_name, browser_download_url=legacy_url)
+        destination.update(name=legacy_name, url=legacy_url)
+        self.assertEqual(self.sync(state), state)
+        self.assertEqual(self.api.uploads, len(self.packages))
+
+        timestamped = []
+        for previous in self.packages:
+            version = previous.version + "+202612021830"
+            package = build_package(self.root, version, previous.suite, previous.architecture, previous.package)
+            name = f"{package.package}_{version}_{package.architecture}.deb"
+            (self.root / package.asset).rename(self.root / name)
+            timestamped.append(replace(package, asset=name))
+        self.api.add_release(timestamped, "v2")
+        updated = self.sync(state)
+        self.assertEqual(updated["entries"][0]["destinations"][suite], destination)
+        active = [entry for entry in updated["entries"] if entry["active"]]
+        self.assertEqual({entry["destinations"][entry["binary"]["suite"]]["name"] for entry in active},
+                         {package.asset for package in timestamped})
+        self.assertEqual(self.sync(updated), updated)
+
     def test_flat_indexes_use_all_architectures_in_each_suite_release(self):
         self.api.add_release(self.packages)
         state = self.sync()
