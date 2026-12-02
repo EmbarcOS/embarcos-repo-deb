@@ -1,0 +1,367 @@
+"""Exercise the mirror with real Debian fixture binaries and a fake release service."""
+
+from copy import deepcopy
+from dataclasses import asdict, replace
+import json
+import os
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import ANY, patch
+import subprocess
+from tempfile import TemporaryDirectory
+import unittest
+
+from mirror import catalog
+from mirror import __main__ as cli
+from mirror.contract import (
+    ARCHITECTURES, MANIFEST, ROOT, SUITES, TARGETS, Binary, Invalid, Policy, Source,
+    compare_versions, file_digest, inspect_binary, load_policy, validate_manifest,
+)
+from mirror.importer import Release, select, synchronize
+
+
+DESTINATION = "EmbarcOS/embarcos-repo-deb"
+SOURCE = Source("https://github.com/acme/boat", 123, frozenset({"boat", "boat-session"}))
+COMMIT = "4" * 40
+REVISION = "5" * 40
+
+
+def build_package(root, version, suite, arch, package):
+    work = root / "tree"
+    control = work / "DEBIAN" / "control"
+    control.parent.mkdir(parents=True, exist_ok=True)
+    control.write_text(
+        f"Package: {package}\nVersion: {version}\nArchitecture: {arch}\n"
+        f"Maintainer: Tests <test@example.org>\nDescription: Fixture for {suite}\n",
+        encoding="utf-8",
+    )
+    path = root / f"{suite}-{package}-{arch}.deb"
+    subprocess.run(["dpkg-deb", "--build", "--root-owner-group", str(work), str(path)],
+                   check=True, capture_output=True)
+    return Binary(path.name, suite, package, version, arch, path.stat().st_size, file_digest(path))
+
+
+def manifest(binaries, repo=SOURCE.url, tag="v1"):
+    return json.dumps({"schema": 1, "repository": repo, "tag": tag, "source_commit": COMMIT,
+                       "packages": [asdict(binary) for binary in binaries]}).encode()
+
+
+class FakeGitHub:
+    def __init__(self, root):
+        self.root = root
+        self.repo_ids = {SOURCE.name: SOURCE.id}
+        self.listings = {}
+        self.files = {}
+        self.sequence = 10
+        self.collections = {}
+        self.downloads = []
+        self.uploads = 0
+        self.fail = False
+
+    def repository(self, repo):
+        return {"id": self.repo_ids[repo], "full_name": repo}
+
+    def releases(self, repo):
+        return [entry[0] for entry in self.listings.get(repo, {}).values()]
+
+    def assets(self, repo, release):
+        for row, assets in self.listings.get(repo, {}).values():
+            if row["id"] == release:
+                return dict(assets)
+        for row, assets in self.collections.values():
+            if row["id"] == release:
+                return dict(assets)
+        raise AssertionError(f"Unknown release {repo}/{release}")
+
+    def tag_commit(self, repo, tag):
+        return COMMIT
+
+    def asset(self, repo, tag, name, data, add_digest=True):
+        self.sequence += 1
+        self.files[self.sequence] = data
+        from hashlib import sha256
+        return {"name": name, "id": self.sequence, "state": "uploaded", "size": len(data),
+                "digest": f"sha256:{sha256(data).hexdigest()}" if add_digest else None,
+                "browser_download_url": f"https://github.com/{repo}/releases/download/{tag}/{name}"}
+
+    def add_release(self, binaries, tag="v1", *, source=SOURCE, state=None, manifest_bytes=None):
+        repo = source.name
+        self.repo_ids[repo] = source.id
+        self.sequence += 1
+        row = {"id": self.sequence, "tag_name": tag, "draft": False, "prerelease": False,
+               "published_at": "2020-02-03T00:00:00Z"}
+        row.update(state or {})
+        assets = {binary.asset: self.asset(repo, tag, binary.asset, (self.root / binary.asset).read_bytes())
+                  for binary in binaries}
+        if manifest_bytes != b"":
+            data = manifest(binaries, source.url, tag) if manifest_bytes is None else manifest_bytes
+            assets[MANIFEST] = self.asset(repo, tag, MANIFEST, data)
+        self.listings.setdefault(repo, {})[tag] = row, assets
+        return row, assets
+
+    def download(self, repo, asset, path, *, max_bytes, sha256=None):
+        self.downloads.append((repo, asset["name"]))
+        data = self.files[asset["id"]]
+        if len(data) > max_bytes or len(data) != asset["size"]:
+            raise Invalid("Download size mismatch")
+        path.write_bytes(data)
+        if sha256 and file_digest(path) != sha256:
+            raise Invalid("Download checksum mismatch")
+        return file_digest(path)
+
+    def find_release(self, repo, tag):
+        return self.collections[tag][0] if tag in self.collections else None
+
+    def ensure_release(self, repo, tag, branch):
+        if tag not in self.collections:
+            self.sequence += 1
+            self.collections[tag] = ({"id": self.sequence, "draft": False, "prerelease": False}, {})
+        return self.collections[tag][0]
+
+    def ensure_asset(self, repo, release, path, *, name, sha256):
+        for tag, (row, assets) in self.collections.items():
+            if row["id"] == release:
+                if name not in assets:
+                    self.uploads += 1
+                    assets[name] = self.asset(repo, tag, name, path.read_bytes(), add_digest=self.uploads % 2 == 0)
+                    if self.fail:
+                        raise Invalid("Upload committed before failure")
+                return assets[name]
+        raise AssertionError("No destination release")
+
+
+class MirrorTests(unittest.TestCase):
+    def setUp(self):
+        self.scratch = TemporaryDirectory()
+        self.addCleanup(self.scratch.cleanup)
+        self.root = Path(self.scratch.name)
+        self.api = FakeGitHub(self.root)
+        self.packages = tuple(
+            build_package(self.root, version, suite, architecture, package)
+            for suite, version in zip(SUITES, ("1.10-1+deb12u1", "1.10-1+deb13u1"))
+            for package, architectures in (("boat", ARCHITECTURES), ("boat-session", ("all",)))
+            for architecture in architectures
+        )
+        self.policy = Policy({SOURCE.url: SOURCE}, {}, frozenset(), 1024**2)
+        self.empty = {"schema": 1, "entries": [], "owners": {}, "registry_revision": None}
+        self.events = []
+
+    def sync(self, state=None, **kwargs):
+        return synchronize(self.api, self.policy, state or self.empty, self.root, DESTINATION,
+                           "main", REVISION, report=self.events.append, **kwargs)
+
+    def test_registry_validation_and_policy_ids(self):
+        policy = load_policy(ROOT / "repositories.txt", ROOT / "policy.json")
+        self.assertEqual({source.id for source in policy.sources.values()}, {1478584703, 1475070780})
+        scratch = self.root / "repositories.txt"
+        for text in ("https://evil.example/acme/boat\n", "https://github.com/acme/boat?x=y\n",
+                     f"{SOURCE.url}\n{SOURCE.url}\n", "https://github.com/acme/boat/\n"):
+            scratch.write_text(text)
+            with self.subTest(text=text), self.assertRaises(Invalid):
+                load_policy(scratch, ROOT / "policy.json")
+
+    def test_full_matrix_all_routing_and_untrusted_fields(self):
+        _, results = validate_manifest(manifest(self.packages), source=SOURCE)
+        self.assertEqual({target for binary in results for target in binary.targets}, set(TARGETS))
+        self.assertEqual(sum(binary.architecture == "all" for binary in results), 2)
+        self.assertTrue(all(len(binary.targets) == 3 for binary in results if binary.architecture == "all"))
+        for binaries in (self.packages[:-1], self.packages[1:], self.packages[:4]):
+            with self.assertRaises(Invalid):
+                validate_manifest(manifest(binaries), source=SOURCE)
+        for asset in ("../evil.deb", "https://evil.example/x.deb", "-bad.deb",
+                      "x;.deb", "x..deb", "x.deb\n"):
+            with self.subTest(asset=asset), self.assertRaises(Invalid):
+                validate_manifest(manifest((replace(self.packages[0], asset=asset), *self.packages[1:])))
+        with self.assertRaisesRegex(Invalid, "Duplicate JSON member"):
+            validate_manifest(b'{"schema":1,"schema":2}')
+
+    def test_control_metadata_and_checksum_validation(self):
+        first = self.packages[0]
+        path = self.root / first.asset
+        inspect_binary(first, path)  # Filename deliberately omits the internal version.
+        for changed in (replace(first, version="2.0"), replace(first, package="different"),
+                        replace(first, architecture="arm64"), replace(first, size=first.size + 1),
+                        replace(first, sha256="9" * 64)):
+            with self.assertRaises(Invalid):
+                inspect_binary(changed, path)
+
+    def test_discovery_skips_ineligible_and_dry_run_writes_nothing(self):
+        self.api.add_release(self.packages, "draft", state={"draft": True})
+        self.api.add_release(self.packages, "prerelease", state={"prerelease": True})
+        self.api.add_release(self.packages, "unpublished", state={"published_at": None})
+        self.api.add_release(self.packages, "unrelated", manifest_bytes=b"")
+        self.api.add_release(self.packages)
+        self.assertEqual(self.sync(dry_run=True), self.empty)
+        self.assertFalse(self.api.collections)
+        self.assertEqual(sum(name == MANIFEST for _, name in self.api.downloads), 1)
+        self.assertIn("Skipped 4", self.events[0])
+
+    def test_idempotence_and_resume_after_partial_upload(self):
+        self.api.add_release(self.packages)
+        self.api.fail = True
+        with self.assertRaisesRegex(Invalid, "Upload committed"):
+            self.sync()
+        self.assertEqual(self.empty["entries"], [])
+        self.api.fail = False
+        state = self.sync()
+        self.assertEqual(self.api.uploads, 12)
+        self.assertEqual(len(state["entries"]), 8)
+        self.assertEqual(set(self.api.collections), set(TARGETS))
+        self.assertEqual(self.sync(state), state)
+        self.assertEqual(self.api.uploads, 12)
+        first = state["entries"][0]
+        target, asset = next(iter(first["destinations"].items()))
+        del self.api.collections[target][1][asset["name"]]
+        repaired = self.sync(state)
+        self.assertEqual(self.api.uploads, 13)
+        self.assertNotEqual(repaired["entries"][0]["destinations"][target]["asset_id"], asset["asset_id"])
+
+    def test_incomplete_corrupt_and_destination_conflicts_keep_catalog(self):
+        _, assets = self.api.add_release(self.packages)
+        first = self.packages[0]
+        saved = assets.pop(first.asset)
+        with self.assertRaisesRegex(Invalid, "Missing"):
+            self.sync()
+        assets[first.asset] = saved
+        data = self.api.files[saved["id"]]
+        self.api.files[saved["id"]] = data[:-1]
+        with self.assertRaisesRegex(Invalid, "size"):
+            self.sync()
+        self.api.files[saved["id"]] = b"z" + data[1:]
+        with self.assertRaisesRegex(Invalid, "checksum"):
+            self.sync()
+        self.assertFalse(self.api.collections)
+        self.api.files[saved["id"]] = data
+        state = self.sync()
+        target = first.targets[0]
+        self.api.collections[target][1][first.filename]["digest"] = "sha256:" + "c" * 64
+        with self.assertRaisesRegex(Invalid, "conflicts"):
+            self.sync(state)
+        self.assertEqual(self.api.uploads, 12)
+
+    def test_ownership_and_repository_id_collision(self):
+        self.api.add_release(self.packages)
+        state = self.sync()
+        claimant = Source("https://github.com/second/boat", 456, SOURCE.packages)
+        self.api.add_release(self.packages, source=claimant)
+        self.policy = replace(self.policy, sources={claimant.url: claimant})
+        with self.assertRaisesRegex(Invalid, "Ownership conflict"):
+            self.sync(state)
+        self.api.repo_ids[claimant.name] = 789
+        with self.assertRaisesRegex(Invalid, "identity changed"):
+            self.sync(state)
+
+    def test_debian_version_order_and_conflicting_identity(self):
+        self.assertLess(compare_versions("1.9", "1.10"), 0)
+        self.assertLess(compare_versions("1.10~rc1", "1.10"), 0)
+        self.assertLess(compare_versions("0.4.1+ci21~bookworm", "0.4.2-1.deb12u1"), 0)
+        self.assertLess(compare_versions("0.1.4-1", "0.1.5-1.deb13u1"), 0)
+        current = Release(SOURCE, 1, "old-tag", COMMIT, self.packages, {})
+        old = Release(SOURCE, 20, "new-tag", COMMIT,
+                      tuple(replace(binary, version="1.9") for binary in self.packages), {})
+        self.assertEqual(select([old, current], self.empty, self.policy), current)
+        self.api.add_release(self.packages)
+        state = self.sync()
+        self.assertIsNone(select([old], state, self.policy))
+        conflicting = replace(current, release_id=2, packages=(
+            replace(self.packages[0], sha256="1" * 64), *self.packages[1:]))
+        with self.assertRaisesRegex(Invalid, "Different bytes"):
+            select([current, conflicting], self.empty, self.policy)
+
+    def test_equivalent_version_spellings_are_rejected_before_first_import(self):
+        current = Release(SOURCE, 1, "first", COMMIT,
+                          tuple(replace(binary, version="1.0") for binary in self.packages), {})
+        equivalent = Release(SOURCE, 2, "second", COMMIT,
+                             tuple(replace(binary, version="1.0-0") for binary in self.packages), {})
+        with self.assertRaisesRegex(Invalid, "Debian-equivalent"):
+            select([current, equivalent], self.empty, self.policy)
+
+    def test_capacity_is_checked_before_creating_or_uploading_releases(self):
+        self.api.add_release(self.packages)
+        with patch("mirror.importer.MAX_RELEASE_ASSETS", 1):
+            with self.assertRaisesRegex(Invalid, "capacity"):
+                self.sync()
+        self.assertFalse(self.api.collections)
+        self.assertEqual(self.api.uploads, 0)
+
+    def test_new_release_advances_active_versions_and_preserves_old_urls(self):
+        self.api.add_release(self.packages)
+        state = self.sync()
+        newer = tuple(build_package(self.root, "1.11", binary.suite, binary.architecture, binary.package)
+                      for binary in self.packages)
+        self.api.add_release(newer, "v2")
+        updated = self.sync(state)
+        self.assertEqual(self.api.uploads, 24)
+        self.assertEqual(len(updated["entries"]), 16)
+        for original, historical in zip(state["entries"], updated["entries"][:8]):
+            self.assertEqual(historical, {**original, "active": False})
+        self.assertTrue(all(row["active"] and row["binary"]["version"] == "1.11"
+                            for row in updated["entries"][8:]))
+
+    def test_withdrawal_allows_a_coherent_update_without_retired_package(self):
+        self.api.add_release(self.packages)
+        state = self.sync()
+        remaining = replace(SOURCE, packages=frozenset({"boat"}))
+        self.policy = replace(self.policy, sources={remaining.url: remaining},
+                              withdrawn=frozenset({"boat-session"}))
+        newer = tuple(build_package(self.root, "1.11", binary.suite, binary.architecture, binary.package)
+                      for binary in self.packages if binary.package == "boat")
+        self.api.add_release(newer, "v2", source=remaining)
+        updated = self.sync(state)
+        self.assertEqual(self.api.uploads, 18)
+        self.assertEqual(sum(row["active"] for row in updated["entries"]), 6)
+        self.assertEqual(len(updated["entries"]), 14)
+
+    def test_removal_retains_entries_and_explicit_withdrawal_only_changes_activity(self):
+        self.api.add_release(self.packages)
+        state = self.sync()
+        self.policy = replace(self.policy, sources={})
+        self.assertEqual(self.sync(state), state)
+        self.policy = replace(self.policy, withdrawn=frozenset({"boat-session"}))
+        withdrawn = self.sync(state)
+        self.assertEqual(len(withdrawn["entries"]), len(state["entries"]))
+        self.assertTrue(all(row["active"] == (row["binary"]["package"] == "boat")
+                            for row in withdrawn["entries"]))
+        self.assertEqual(self.api.uploads, 12)
+
+    def test_apt_refresh_uses_only_the_last_accepted_catalog(self):
+        self.api.add_release(self.packages)
+        state = self.sync()
+        args = SimpleNamespace(command="refresh-apt", registry=ROOT / "repositories.txt",
+                               policy=ROOT / "policy.json")
+        signer = object()
+        with (patch.dict(os.environ, {"GITHUB_TOKEN": "fixture-token"}),
+              patch.object(cli, "GitHub") as api,
+              patch.object(cli, "require_reviewed_checkout", return_value="main"),
+              patch.object(cli, "synchronize") as discover_and_import,
+              patch.object(cli, "publish_apt") as publish_metadata,
+              patch.object(cli.apt.Config, "from_environment", return_value=signer),
+              patch.object(catalog, "git", return_value=REVISION),
+              patch.object(catalog, "load", return_value=("accepted", state)),
+              patch.object(catalog, "head", return_value="accepted")):
+            api.return_value.repository.return_value = {
+                "id": cli.DESTINATION_ID, "default_branch": "main"}
+            cli.run(args)
+        discover_and_import.assert_not_called()
+        publish_metadata.assert_called_once_with(api.return_value, state, signer, ANY, ANY)
+
+    def test_catalog_exact_ref_lease_prevents_stale_promotion(self):
+        remote = self.root / "catalog.git"
+        clone = self.root / "clone"
+        subprocess.run(["git", "init", "--bare", str(remote)], check=True, capture_output=True)
+        subprocess.run(["git", "clone", str(remote), str(clone)], check=True, capture_output=True)
+        old_cwd = os.getcwd()
+        try:
+            os.chdir(clone)
+            self.assertEqual(catalog.load(), (None, self.empty))
+            first = deepcopy(self.empty)
+            first["registry_revision"] = "first"
+            commit = catalog.save(None, first)
+            self.assertEqual(catalog.load(), (commit, first))
+            latest = {**first, "registry_revision": "latest"}
+            second = catalog.save(commit, latest)
+            with self.assertRaisesRegex(Invalid, "git push failed"):
+                catalog.save(commit, {**first, "registry_revision": "stale"})
+            self.assertEqual(catalog.load(), (second, latest))
+        finally:
+            os.chdir(old_cwd)

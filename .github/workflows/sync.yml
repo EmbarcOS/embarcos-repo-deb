@@ -1,0 +1,78 @@
+name: Synchronize Debian releases
+
+on:
+  push:
+    paths: ['repositories.txt', 'policy.json', 'mirror/**', 'schema/**', '.github/workflows/sync.yml']
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Admitted GitHub owner/name or URL (leave empty for all)
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Install validator
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends python3-jsonschema
+      - name: Stage and verify without write permissions
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MIRROR_PROJECT: ${{ inputs.project }}
+        run: |
+          options=()
+          if [[ -n "$MIRROR_PROJECT" ]]; then options+=(--project "$MIRROR_PROJECT"); fi
+          /usr/bin/python3 -m mirror sync --dry-run "${options[@]}"
+
+  publish:
+    needs: verify
+    if: ${{ always() && (needs.verify.result == 'success' || needs.verify.result == 'failure') }}
+    concurrency:
+      group: publish-debian-releases-and-catalog
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Install validator and GnuPG
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends python3-jsonschema gnupg
+      - name: Revalidate and publish
+        id: sync
+        if: needs.verify.result == 'success'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MIRROR_PROJECT: ${{ inputs.project }}
+          APT_SIGNING_KEY: ${{ secrets.APT_SIGNING_KEY }}
+          APT_SIGNING_PASSPHRASE: ${{ secrets.APT_SIGNING_PASSPHRASE }}
+          APT_SIGNING_FINGERPRINT: ${{ vars.APT_SIGNING_FINGERPRINT }}
+        run: |
+          options=()
+          if [[ -n "$MIRROR_PROJECT" ]]; then options+=(--project "$MIRROR_PROJECT"); fi
+          /usr/bin/python3 -m mirror sync "${options[@]}"
+
+      - name: Refresh signed metadata for the last accepted catalog
+        if: ${{ !cancelled() && (needs.verify.result == 'failure' || steps.sync.outcome == 'failure') }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          APT_SIGNING_KEY: ${{ secrets.APT_SIGNING_KEY }}
+          APT_SIGNING_PASSPHRASE: ${{ secrets.APT_SIGNING_PASSPHRASE }}
+          APT_SIGNING_FINGERPRINT: ${{ vars.APT_SIGNING_FINGERPRINT }}
+        run: /usr/bin/python3 -m mirror refresh-apt
