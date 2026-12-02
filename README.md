@@ -3,20 +3,16 @@
 EmbarcOS distributes selected add-ons for official Debian installations. Each
 admitted upstream builds and tests its own packages in official Debian
 environments and publishes them in its GitHub Releases. This registry validates
-those packages and copies their exact bytes into persistent release collections
-for direct download or optional signed APT access.
+those packages and copies their exact bytes into two persistent GitHub
+Releases, one flat APT repository per Debian suite.
 
-| Debian suite | amd64 | arm64 | armhf |
-| --- | --- | --- | --- |
-| Bookworm (12) | [bookworm-amd64] | [bookworm-arm64] | [bookworm-armhf] |
-| Trixie (13) | [trixie-amd64] | [trixie-arm64] | [trixie-armhf] |
+| Debian suite | GitHub Release | Package architectures |
+| --- | --- | --- |
+| Bookworm (12) | [bookworm] | `amd64`, `arm64`, `armhf`, `all` |
+| Trixie (13) | [trixie] | `amd64`, `arm64`, `armhf`, `all` |
 
-[bookworm-amd64]: https://github.com/EmbarcOS/embarcos-repo-deb/releases/tag/bookworm-amd64
-[bookworm-arm64]: https://github.com/EmbarcOS/embarcos-repo-deb/releases/tag/bookworm-arm64
-[bookworm-armhf]: https://github.com/EmbarcOS/embarcos-repo-deb/releases/tag/bookworm-armhf
-[trixie-amd64]: https://github.com/EmbarcOS/embarcos-repo-deb/releases/tag/trixie-amd64
-[trixie-arm64]: https://github.com/EmbarcOS/embarcos-repo-deb/releases/tag/trixie-arm64
-[trixie-armhf]: https://github.com/EmbarcOS/embarcos-repo-deb/releases/tag/trixie-armhf
+[bookworm]: https://github.com/EmbarcOS/embarcos-repo-deb/releases/tag/bookworm
+[trixie]: https://github.com/EmbarcOS/embarcos-repo-deb/releases/tag/trixie
 
 Collections and the [catalog branch] come online at first successful import.
 Choose your suite from `VERSION_CODENAME` in `/etc/os-release` and your
@@ -30,8 +26,8 @@ for dependencies when installing a downloaded package with
 
 [catalog branch]: https://github.com/EmbarcOS/embarcos-repo-deb/tree/catalog
 
-See [optional signed APT setup](docs/apt.md) for authenticated repository access
-once a maintainer activates signing.
+Both releases contain `Packages` and `Packages.gz`. See the [APT setup](docs/apt.md)
+for authenticated repository access once a maintainer activates signing.
 
 ## Admit an upstream project
 
@@ -53,8 +49,8 @@ once a maintainer activates signing.
 
 Each manifest-bearing release covers both suites and all three target
 architectures for every distributed package. A package whose control
-architecture is `all` provides one artifact per suite and is copied to all
-three collections for that suite. The policy requires the full matrix for
+architecture is `all` provides one artifact per suite and is listed once in
+that suite's release and APT index. The policy requires the full matrix for
 every source. A target exception would require a reviewed contract and policy
 change. The marker identifies the one release EmbarcOS checks for each source.
 
@@ -85,14 +81,16 @@ reviewed PRs without a direct-push bypass. Allow the Actions repository token
 to create releases, tags and the generated `catalog` branch. Exclude the
 catalog branch from rules that would require a reviewed PR for its generated
 commits. Disable GitHub native release immutability before creating the
-persistent collections. Configure APT signing only if using the optional
-repository.
+persistent collections. Configure the Actions signing key and fingerprint
+to publish the metadata that authenticates both APT repositories.
 
 ## Catalog, updates and recovery
 
 For later updates, commit the new `release_tag` on upstream `main` and
 publish the tagged release. The registry picks it up on its next sync. A
-missing default-branch marker or unpublished tag keeps the source pending.
+missing default-branch marker, unpublished tag, or release awaiting its
+generated manifest keeps that source pending. Other ready projects can
+still import.
 The importer verifies repository IDs, the release tag and commit, declared
 assets, SHA-256 and size, and binary control fields. The advertised release
 advances only if it provides a coherent set at least as new as the
@@ -102,7 +100,7 @@ accepted versions using `dpkg --compare-versions`.
 registry revision, owners, and package history. Each entry records the
 package identity, digest and size, source repository/release/tag/commit/asset
 identity, the registry revision and timestamp at import, and each
-destination tag, release ID, asset ID, filename and URL. `active` denotes
+destination suite tag, release ID, asset ID, filename and URL. `active` denotes
 the currently selected entries. Older versions remain available by default.
 The Git ref advances once all packages in the intended import have verified
 central assets. The branch update uses an exact Git ref lease and retains its
@@ -132,7 +130,7 @@ its accepted versions. Historical catalog entries retain their origin.
 
 GitHub allows up to 1,000 assets per release and requires each asset to be
 under 2 GiB. The publisher checks capacity before uploading and reserves
-space for APT metadata when enabled. When a collection fills, review a
+space for APT metadata. When a collection fills, review a
 rotation to a new persistent tag and keep existing tag assets and catalog
-URLs available. Initial collections use the six tags above. See
+URLs available. Initial collections use the two suite tags above. See
 [GitHub release limits](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases#storage-and-bandwidth-quotas).

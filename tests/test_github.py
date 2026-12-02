@@ -13,7 +13,7 @@ from mirror.github import API, MAX_RELEASE_ASSETS, GitHub, GitHubError
 
 REPO = "test/project"
 RELEASE = 12
-TAG = "trixie-amd64"
+TAG = "trixie"
 NAME = "example_1.0+deb13_amd64.deb"
 PAYLOAD = b"!<arch>\ncompleted Debian build"
 DIGEST = hashlib.sha256(PAYLOAD).hexdigest()

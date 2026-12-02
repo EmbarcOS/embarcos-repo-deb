@@ -1,29 +1,25 @@
-# Optional signed APT repository
+# Flat APT repositories
 
-EmbarcOS can publish a signed flat APT repository in each target release. A
-configured signer publishes metadata for the active packages of that suite and
-target architecture, including packages whose control architecture is
-`all`. The versioned package assets remain available for direct downloads and
-catalog pins. APT uses relative package filenames and downloads the same release
-assets.
+EmbarcOS publishes one flat package index in each suite release. Each index
+contains active packages for `amd64`, `arm64`, and `armhf`, plus a single entry
+for each package whose architecture is `all`. A configured signer publishes the
+authenticated metadata required by APT. The versioned package assets remain
+available for direct downloads and catalog pins. APT uses relative package
+filenames and downloads the same release assets.
 
 ## Client setup
 
 Once a maintainer has activated APT, choose the collection that matches the
-`VERSION_CODENAME` in `/etc/os-release` and the output of
-`dpkg --print-architecture`.
+`VERSION_CODENAME` in `/etc/os-release`. Use the output of
+`dpkg --print-architecture` in your APT source entry.
 
-| Debian suite | Architecture | Release URI |
-| --- | --- | --- |
-| bookworm | amd64 | `https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm-amd64/` |
-| bookworm | arm64 | `https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm-arm64/` |
-| bookworm | armhf | `https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm-armhf/` |
-| trixie | amd64 | `https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie-amd64/` |
-| trixie | arm64 | `https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie-arm64/` |
-| trixie | armhf | `https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie-armhf/` |
+| Debian suite | Release URI |
+| --- | --- |
+| bookworm | `https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/` |
+| trixie | `https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/` |
 
 Obtain the expected primary fingerprint from the maintainers' trusted
-announcement. Each target publishes `embarcos-archive-key.asc` and
+announcement. Each suite publishes `embarcos-archive-key.asc` and
 `embarcos-archive-key.fingerprint` for discovery. Compare the downloaded key
 with the independently obtained fingerprint before installing it. In this
 example the target is Trixie arm64.
@@ -31,7 +27,7 @@ example the target is Trixie arm64.
 ```sh
 set -eu
 expected='REPLACE_WITH_THE_ANNOUNCED_40_HEX_FINGERPRINT'
-base='https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie-arm64'
+base='https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie'
 key=$(mktemp)
 trap 'rm -f "$key"' EXIT
 curl --fail --silent --show-error --location "$base/embarcos-archive-key.asc" -o "$key"
@@ -42,13 +38,13 @@ sudo install -d -m 0755 /etc/apt/keyrings
 sudo install -m 0644 "$key" /etc/apt/keyrings/embarcos-archive-key.asc
 ```
 
-Save this as `/etc/apt/sources.list.d/embarcos.sources`. Set `URIs` and
-`Architectures` to match the selected collection. The final slash in
+Save this as `/etc/apt/sources.list.d/embarcos.sources`. Set `URIs` to the
+selected suite and `Architectures` to your system's architecture. The final slash in
 `Suites: ./` tells APT to use the flat path.
 
 ```deb822
 Types: deb
-URIs: https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie-arm64/
+URIs: https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/
 Suites: ./
 Architectures: arm64
 Signed-By: /etc/apt/keyrings/embarcos-archive-key.asc
@@ -70,12 +66,13 @@ gpg --list-secret-keys --with-fingerprint
 gpg --armor --export-secret-keys YOUR_FULL_PRIMARY_FINGERPRINT > archive-signing-secret.asc
 ```
 
-Configure the protected synchronization job with these values.
+Configure the protected synchronization job in the repository's GitHub Actions
+secrets and variables settings. [Repository settings](https://github.com/EmbarcOS/embarcos-repo-deb/settings/secrets/actions)
 
 | Setting | Value |
 | --- | --- |
 | `APT_SIGNING_KEY` | Secret containing the contents of the ASCII-armored private key export |
-| `APT_SIGNING_FINGERPRINT` | Full 40-hex-character primary fingerprint of that key |
+| `APT_SIGNING_FINGERPRINT` | Repository variable with the full 40-hex-character primary fingerprint of that key |
 | `APT_SIGNING_PASSPHRASE` | Secret containing the key's passphrase, when applicable |
 
 Keep the private key export and passphrase confined to the signing
@@ -85,9 +82,11 @@ fingerprint through a trusted maintainer channel after verifying the generated
 metadata. Plan key changes so existing clients can install the new key and
 update `Signed-By` in advance of the switch.
 
-Unset `APT_SIGNING_KEY` to run core package mirroring with signing inactive.
-Any metadata already present will cease to refresh and expire. Packages remain
-downloadable from the release collections and catalog. A configured but
+With signing inactive, releases that have never been signed still publish
+`Packages` and `Packages.gz` for discovery. Standard APT clients require signing
+activation before those indexes can be used as a repository. If signing is
+withdrawn, existing signed generations are left intact and expire. Packages
+remain downloadable from the release collections and catalog. A configured but
 unusable signing key causes a reported APT failure.
 
 `Release` describes `Packages` and `Packages.gz` with SHA-256 and SHA-512
@@ -128,9 +127,10 @@ that same generation if an upload was interrupted.
 Run `python3 -m unittest discover -s tests -p test_apt.py -v` on Debian with
 APT, dpkg, and GnuPG installed. The release-like local HTTP fixture uses
 temporary signing keys, performs authenticated update and installation,
-rejects invalid signatures and hashes, and exercises interrupted publication and
-freshness refresh. GitHub Actions runs this command in Bookworm and Trixie
-containers.
+and checks binary selection for `amd64`, `arm64`, and `armhf` from the same
+suite index. It rejects invalid signatures and hashes and exercises
+interrupted publication and freshness refresh. GitHub Actions runs this
+command in Bookworm and Trixie containers.
 
 See the Debian documentation for
 [apt-secure](https://manpages.debian.org/trixie/apt/apt-secure.8.en.html) and

@@ -68,7 +68,7 @@ jobs:
           if [[ -n "$MIRROR_PROJECT" ]]; then options+=(--project "$MIRROR_PROJECT"); fi
           /usr/bin/python3 -m mirror sync "${options[@]}"
 
-      - name: Refresh signed metadata for the last accepted catalog
+      - name: Refresh APT metadata for the last accepted catalog
         if: ${{ !cancelled() && (needs.verify.result == 'failure' || steps.sync.outcome == 'failure') }}
         env:
           GITHUB_TOKEN: ${{ github.token }}

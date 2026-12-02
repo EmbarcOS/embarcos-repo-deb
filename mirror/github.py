@@ -361,7 +361,11 @@ class GitHub:
             "tag_name": tag,
             "target_commitish": target_commitish,
             "name": tag,
-            "body": "Persistent EmbarcOS Debian package collection. See the catalog branch for validated imports.",
+            "body": (
+                f"EmbarcOS supplemental packages for Debian {tag}. "
+                "This flat APT repository contains amd64, arm64, armhf, and architecture-independent packages. "
+                f"See [APT setup](https://github.com/{repo}/blob/{target_commitish}/docs/apt.md)."
+            ),
             "draft": False,
             "prerelease": False,
             "make_latest": "false",

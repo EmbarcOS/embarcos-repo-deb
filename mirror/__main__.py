@@ -8,7 +8,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from . import apt, catalog
-from .contract import Invalid, ROOT, TARGETS, inspect_binary, load_policy, validate_manifest, validate_source_spec
+from .contract import Invalid, ROOT, SUITES, inspect_binary, load_policy, validate_manifest, validate_source_spec
 from .github import GitHub, GitHubError, MAX_RELEASE_ASSETS
 from .importer import synchronize
 
@@ -47,40 +47,49 @@ class AptTarget:
 
 
 def publish_apt(api, state, config, maximum, directory):
-    for tag in TARGETS:
-        rows = [row for row in state["entries"] if row["active"] and tag in row["destinations"]]
-        with TemporaryDirectory(dir=directory) as target_directory:
-            target_path = Path(target_directory)
-            release = api.find_release(DESTINATION, tag)
+    metadata_names = apt.APT_ASSETS if config else apt.APT_INDEX_ASSETS
+    signed_names = apt.APT_ASSETS - apt.APT_INDEX_ASSETS
+    for suite in SUITES:
+        rows = [row for row in state["entries"] if row["active"] and suite in row["destinations"]]
+        with TemporaryDirectory(dir=directory) as suite_directory:
+            suite_path = Path(suite_directory)
+            release = api.find_release(DESTINATION, suite)
             if release is None:
                 if rows:
-                    raise Invalid(f"Cannot build APT metadata for missing collection {tag}")
+                    raise Invalid(f"Cannot build APT metadata for missing collection {suite}")
                 continue
-            api.writable_release(release, DESTINATION, tag)
+            api.writable_release(release, DESTINATION, suite)
             assets = api.assets(DESTINATION, release["id"])
-            if not rows and not apt.APT_ASSETS.intersection(assets):
+            if config is None and signed_names.intersection(assets):
+                report(f"Configure the signing key to refresh the signed APT indexes for {suite}")
                 continue
-            if len(assets) + len(apt.APT_ASSETS - assets.keys()) > MAX_RELEASE_ASSETS:
-                raise Invalid(f"Insufficient release capacity for signed metadata in {tag}")
+            if not rows and not metadata_names.intersection(assets):
+                continue
+            if len(assets) + len(metadata_names - assets.keys()) > MAX_RELEASE_ASSETS:
+                raise Invalid(f"Insufficient release capacity for APT metadata in {suite}")
             if sum(row["binary"]["size"] for row in rows) > maximum:
-                raise Invalid(f"APT staging exceeds the byte limit for {tag}")
+                raise Invalid(f"APT staging exceeds the byte limit for {suite}")
             packages = []
             for number, row in enumerate(rows):
                 binary = row["binary"]
-                destination = row["destinations"][tag]
+                destination = row["destinations"][suite]
                 asset = assets.get(destination["name"])
-                if (binary["suite"] != tag.split("-", 1)[0] or destination["release_id"] != release["id"]
+                if (binary["suite"] != suite or destination["release_id"] != release["id"]
                         or not asset or asset.get("id") != destination["asset_id"]):
-                    raise Invalid(f"Catalog asset is missing or changed in {tag}: {destination['name']}")
-                path = target_path / f"{number}.deb"
+                    raise Invalid(f"Catalog asset is missing or changed in {suite}: {destination['name']}")
+                path = suite_path / f"{number}.deb"
                 api.download(DESTINATION, asset, path, max_bytes=binary["size"], sha256=binary["sha256"])
                 packages.append(apt.IndexedPackage(
                     path, destination["name"], binary["package"], binary["version"],
                     binary["architecture"], binary["size"], binary["sha256"],
                 ))
-            target = AptTarget(api, release["id"], target_path)
-            fingerprint = apt.publish(tag, packages, target_path, config, target)
-            report(f"Signed APT metadata verified for {tag} ({fingerprint})")
+            target = AptTarget(api, release["id"], suite_path)
+            if config:
+                fingerprint = apt.publish(suite, packages, suite_path, config, target)
+                report(f"Signed APT metadata verified for {suite} ({fingerprint})")
+            else:
+                apt.publish_indexes(suite, packages, target)
+                report(f"Published flat package indexes for {suite}. Signed APT is inactive.")
 
 
 def require_reviewed_checkout(api, repository, revision):
@@ -141,17 +150,14 @@ def run(args):
     with TemporaryDirectory(prefix="embarcos-mirror-") as temporary:
         directory = Path(temporary)
         if refresh:
-            if config is None:
-                report("Signed APT is inactive")
-            elif catalog.head() != expected:
+            if catalog.head() != expected:
                 raise Invalid("Catalog changed before APT refresh; retry synchronization")
-            else:
-                publish_apt(api, previous, config, policy.max_stage_bytes, directory)
+            publish_apt(api, previous, config, policy.max_stage_bytes, directory)
             return
         state = synchronize(
             api, policy, previous, directory, DESTINATION, branch, revision,
             project=args.project, dry_run=args.dry_run, report=report,
-            apt_assets=apt.APT_ASSETS if config else (),
+            apt_assets=apt.APT_ASSETS if config else apt.APT_INDEX_ASSETS,
             require_source_specs=args.require_source_specs,
         )
         if args.dry_run:
@@ -162,15 +168,12 @@ def run(args):
             report(f"Published catalog {expected}")
         else:
             report("Catalog unchanged")
-        if config:
-            if catalog.head() != expected:
-                raise Invalid("Catalog changed before APT publication; retry synchronization")
-            # Release package staging is finished. Give APT its own byte budget.
-            for path in directory.glob("package-*.deb"):
-                path.unlink()
-            publish_apt(api, state, config, policy.max_stage_bytes, directory)
-        else:
-            report("Signed APT is inactive")
+        if catalog.head() != expected:
+            raise Invalid("Catalog changed before APT publication; retry synchronization")
+        # Release package staging is finished. Give APT its own byte budget.
+        for path in directory.glob("package-*.deb"):
+            path.unlink()
+        publish_apt(api, state, config, policy.max_stage_bytes, directory)
 
 
 def main():
@@ -189,7 +192,7 @@ def main():
     sync.add_argument("--dry-run", action="store_true", help="verify selected releases without writes")
     sync.add_argument("--require-source-specs", action="store_true",
                       help="fail if a source lacks the required default-branch declaration")
-    sub.add_parser("refresh-apt", help="refresh only the accepted catalog's signed metadata")
+    sub.add_parser("refresh-apt", help="refresh the accepted catalog's APT metadata")
     args = parser.parse_args()
     try:
         run(args)

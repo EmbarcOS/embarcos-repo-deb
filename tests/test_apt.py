@@ -15,8 +15,10 @@ from threading import Thread
 import unittest
 
 from mirror.apt import (
-    AptError, Config, IndexedPackage, JOURNAL, PUBLIC_KEY, FINGERPRINT, indexes, publish,
+    APT_INDEX_ASSETS, AptError, Config, IndexedPackage, JOURNAL, PUBLIC_KEY, FINGERPRINT,
+    indexes, publish, publish_indexes, release_file,
 )
+from mirror.contract import ARCHITECTURES
 
 
 class DirectoryTarget:
@@ -76,7 +78,7 @@ def run(*args, **kwargs):
 
 
 def fixture_deb(directory, name, architecture, version="1.0-1+deb12u1"):
-    tree = directory / (name + "-build")
+    tree = directory / f"{name}-{architecture}-build"
     (tree / "DEBIAN").mkdir(parents=True)
     (tree / "DEBIAN/control").write_text(
         f"Package: {name}\nVersion: {version}\nArchitecture: {architecture}\n"
@@ -163,20 +165,23 @@ class PackageFixture:
         self.arch = run("dpkg", "--print-architecture").stdout.strip()
         os_release = Path("/etc/os-release").read_text(encoding="utf-8")
         self.suite = "bookworm" if "VERSION_CODENAME=bookworm" in os_release else "trixie"
-        self.tag = f"{self.suite}-{self.arch}"
+        self.tag = self.suite
         self.target = DirectoryTarget(self.workdir / "web" / self.tag)
         suffix = "deb12u1" if self.suite == "bookworm" else "deb13u1"
-        self.native = fixture_deb(self.workdir, "em-apt-native", self.arch, f"1.0-1+{suffix}")
+        self.binaries = {
+            architecture: fixture_deb(self.workdir, "em-apt-native", architecture, f"1.0-1+{suffix}")
+            for architecture in ARCHITECTURES
+        }
+        self.native = self.binaries[self.arch]
         self.common = fixture_deb(self.workdir, "em-apt-common", "all", f"1.0-1+{suffix}")
-        self.packages = [self.native, self.common]
+        self.packages = [*self.binaries.values(), self.common]
         for package in self.packages:
             (self.target.path / package.filename).write_bytes(package.path.read_bytes())
 
 class IndexTest(PackageFixture, unittest.TestCase):
     def test_index_refuses_wrong_architecture_or_metadata(self):
-        other = "arm64" if self.arch != "arm64" else "amd64"
         with self.assertRaisesRegex(AptError, "incompatible architecture"):
-            indexes(self.tag, [fixture_deb(self.workdir, "em-apt-other", other)])
+            indexes(self.tag, [fixture_deb(self.workdir, "em-apt-other", "i386")])
         original = self.native
         for invalid, message in [
             (replace(original, filename="../x.deb"), "unsafe APT package filename"),
@@ -188,7 +193,7 @@ class IndexTest(PackageFixture, unittest.TestCase):
                     indexes(self.tag, [invalid])
 
 
-    def test_index_records_suite_architecture_and_literal_asset_name(self):
+    def test_index_records_all_architectures_and_literal_asset_names(self):
         result = indexes(self.tag, self.packages)
         self.assertEqual(gzip.decompress(result["Packages.gz"]), result["Packages"])
         assert_stanza = result["Packages"].decode("utf-8")
@@ -196,6 +201,18 @@ class IndexTest(PackageFixture, unittest.TestCase):
             self.assertIn(f"Filename: {package.filename}\n", assert_stanza)
             self.assertIn(f"SHA256: {package.sha256}\n", assert_stanza)
             self.assertIn(f"Architecture: {package.architecture}\n", assert_stanza)
+        self.assertEqual(assert_stanza.count("Architecture: all\n"), 1)
+        release = release_file(self.tag, result, datetime.now(timezone.utc))
+        self.assertIn(f"Suite: {self.tag}\n".encode(), release)
+        self.assertIn(b"Architectures: amd64 arm64 armhf all\n", release)
+
+    def test_publish_indexes_without_signing_creates_only_indexes_and_skips_identical_bytes(self):
+        publish_indexes(self.tag, self.packages, self.target)
+        self.assertEqual(set(self.target.writes), APT_INDEX_ASSETS)
+        self.assertEqual(gzip.decompress(self.target.read("Packages.gz")), self.target.read("Packages"))
+        self.target.writes.clear()
+        publish_indexes(self.tag, self.packages, self.target)
+        self.assertEqual(self.target.writes, [])
 
 
 class AptTest(PackageFixture, unittest.TestCase):
@@ -229,7 +246,7 @@ class AptTest(PackageFixture, unittest.TestCase):
             )
             apt.get("update", "--error-on=any")
             apt.get("install", "--yes", "--no-install-recommends", self.native.package, self.common.package)
-            for package in self.packages:
+            for package in (self.native, self.common):
                 self.assertEqual(
                     (apt.root / "usr/share" / package.package / "marker").read_text(encoding="utf-8"),
                     "EmbarcOS APT fixture\n",
@@ -266,6 +283,24 @@ class AptTest(PackageFixture, unittest.TestCase):
             self.target.replace("Packages", b"invalid uncompressed index")
             result = corrupt.get("update", "--error-on=any", success=False)
             self.assertRegex(result, r"Hash Sum mismatch|unexpected size")
+
+    def test_signed_index_selects_matching_binary_on_each_architecture(self):
+        self.publish()
+        with serve(self.target.path.parent) as url:
+            for architecture, package in self.binaries.items():
+                with self.subTest(architecture=architecture):
+                    apt = IsolatedAPT(
+                        self.workdir / f"apt-{architecture}", f"{url}/{self.tag}",
+                        self.target.read(PUBLIC_KEY), architecture,
+                    )
+                    apt.get("update", "--error-on=any")
+                    apt.get("install", "--download-only", "--yes", package.package, self.common.package)
+                    downloads = {
+                        item.name: item.read_bytes() for item in (apt.root / "archives").glob("*.deb")
+                    }
+                    self.assertEqual(downloads, {
+                        expected.filename: expected.path.read_bytes() for expected in (package, self.common)
+                    })
 
     def test_resume_changed_index_after_interrupted_replacement(self):
         now = datetime.now(timezone.utc).replace(microsecond=0)
