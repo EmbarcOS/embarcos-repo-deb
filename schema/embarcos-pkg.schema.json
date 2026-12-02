@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EmbarcOS package marker, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "url", "release_tag", "name", "description"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "url": { "type": "string", "pattern": "^https://github\\.com/[a-z0-9-]+/[a-z0-9_.-]+$", "maxLength": 160 },
+    "release_tag": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "name": { "type": "string", "pattern": "\\S", "maxLength": 120 },
+    "description": { "type": "string", "pattern": "\\S", "maxLength": 1000 }
+  }
+}

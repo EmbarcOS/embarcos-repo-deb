@@ -16,15 +16,18 @@ ARCHITECTURES = ("amd64", "arm64", "armhf")
 TARGETS = tuple(f"{suite}-{arch}" for suite in SUITES for arch in ARCHITECTURES)
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = ROOT / "schema" / "debian-packages.schema.json"
+SPEC_SCHEMA = ROOT / "schema" / "embarcos-pkg.schema.json"
 REPO_URL = re.compile(
     r"https://github\.com/([a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?)/([a-z0-9_.-]{1,100})"
 )
 PACKAGE = re.compile(r"[a-z0-9][a-z0-9+.-]+")
 ASSET = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+-]*\.deb")
 HASH = re.compile(r"[0-9a-f]{64}")
-COMMIT = re.compile(r"[0-9a-f]{40}")
+GIT_OBJECT_ID = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})")
 MANIFEST = "debian-packages.json"
+SOURCE_SPEC = "embarcos-pkg.json"
 MAX_MANIFEST_BYTES = 1024 * 1024
+MAX_SPEC_BYTES = 16 * 1024
 
 
 class Invalid(ValueError):
@@ -139,8 +142,36 @@ def load_policy(registry, configuration):
 
 
 @cache
-def _validator():
-    return Draft202012Validator(read_json(SCHEMA.read_bytes()))
+def _validator(schema):
+    return Draft202012Validator(read_json(schema.read_bytes()))
+
+
+def _validate_json(data, schema, label):
+    raw = read_json(data)
+    error = next(_validator(schema).iter_errors(raw), None)
+    if error is not None:
+        location = ".".join(map(str, error.absolute_path)) or label
+        raise Invalid(f"{location}: {error.message[:300]}")
+    return raw
+
+
+def validate_source_spec(data, *, source=None, tag=None):
+    if len(data) > MAX_SPEC_BYTES:
+        raise Invalid(f"{SOURCE_SPEC} exceeds 16 KiB")
+    raw = _validate_json(data, SPEC_SCHEMA, SOURCE_SPEC)
+    if type(raw["schema_version"]) is not int:
+        raise Invalid(f"{SOURCE_SPEC} requires an integer schema_version")
+    repository_name(raw["url"])
+    if source and raw["url"] != source.url:
+        raise Invalid(f"{SOURCE_SPEC} URL does not match {source.url}")
+    declared_tag = raw["release_tag"]
+    if "\0" in declared_tag or subprocess.run(
+            ["git", "check-ref-format", f"refs/tags/{declared_tag}"],
+            capture_output=True, timeout=10, check=False).returncode:
+        raise Invalid(f"{SOURCE_SPEC} has an invalid release_tag")
+    if tag is not None and declared_tag != tag:
+        raise Invalid(f"{SOURCE_SPEC} release_tag does not match {tag!r}")
+    return raw
 
 
 @lru_cache(maxsize=8192)
@@ -199,13 +230,9 @@ class Binary:
 def validate_manifest(data, *, source=None, tag=None, commit=None):
     if len(data) > MAX_MANIFEST_BYTES:
         raise Invalid("Manifest exceeds 1 MiB")
-    raw = read_json(data)
-    error = next(_validator().iter_errors(raw), None)
-    if error is not None:
-        location = ".".join(map(str, error.absolute_path)) or "manifest"
-        raise Invalid(f"{location}: {error.message[:300]}")
+    raw = _validate_json(data, SCHEMA, "manifest")
     repository_name(raw["repository"])
-    if type(raw["schema"]) is not int or not COMMIT.fullmatch(raw["source_commit"]):
+    if type(raw["schema"]) is not int or not GIT_OBJECT_ID.fullmatch(raw["source_commit"]):
         raise Invalid("Invalid source commit")
     if ((source and raw["repository"] != source.url)
             or (tag is not None and raw["tag"] != tag)

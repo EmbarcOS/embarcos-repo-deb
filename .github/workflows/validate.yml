@@ -45,4 +45,4 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           /usr/bin/python3 -m mirror validate-registry
-          /usr/bin/python3 -m mirror sync --dry-run
+          /usr/bin/python3 -m mirror sync --dry-run --require-source-specs
