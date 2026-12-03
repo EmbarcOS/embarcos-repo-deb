@@ -49,6 +49,10 @@
     "https://github.com/bareboat-necessities/stdcdec": {
       "id": 1482504670,
       "packages": ["stdcdec", "stdcdec-src"]
+    },
+    "https://github.com/bareboat-necessities/noaa-apt": {
+      "id": 321409029,
+      "packages": ["noaa-apt", "noaa-apt-src"]
     }
   },
   "ownership_transfers": {},
