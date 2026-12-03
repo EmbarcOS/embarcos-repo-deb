@@ -30,6 +30,10 @@
       "id": 1139887281,
       "packages": ["dist2land", "dist2land-src"]
     },
+    "https://github.com/bareboat-necessities/lightning-detect": {
+      "id": 1482422592,
+      "packages": ["lightning-detect", "lightning-detect-src"]
+    },
     "https://github.com/bareboat-necessities/i2c-scan": {
       "id": 1482435495,
       "packages": ["i2c-scan", "i2c-scan-src"]
