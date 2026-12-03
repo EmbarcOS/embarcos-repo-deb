@@ -6,3 +6,4 @@ https://github.com/bareboat-necessities/evdev-right-click-emulation
 https://github.com/bareboat-necessities/kplex
 https://github.com/bareboat-necessities/modbus-wind
 https://github.com/bareboat-necessities/dist2land
+https://github.com/bareboat-necessities/lightning-detect

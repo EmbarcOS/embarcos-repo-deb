@@ -29,6 +29,10 @@
     "https://github.com/bareboat-necessities/dist2land": {
       "id": 1139887281,
       "packages": ["dist2land", "dist2land-src"]
+    },
+    "https://github.com/bareboat-necessities/lightning-detect": {
+      "id": 1482422592,
+      "packages": ["lightning-detect", "lightning-detect-src"]
     }
   },
   "ownership_transfers": {},
