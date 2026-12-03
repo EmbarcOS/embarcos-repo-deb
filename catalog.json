@@ -2879,6 +2879,518 @@
         "repository_id": 1139887281,
         "tag": "debian-release-v0.9.9"
       }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "lightning-detect_0.1.0+deb12u1+202612031712_amd64.deb",
+        "package": "lightning-detect",
+        "sha256": "c1826de65b288bf354350d9f19b01d6293e94c8ec1d6a1506c1e171dda106110",
+        "size": 20488,
+        "suite": "bookworm",
+        "version": "0.1.0+deb12u1+202612031712"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828238105,
+          "name": "lightning-detect_0.1.0+deb12u1+202612031712_amd64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/lightning-detect_0.1.0%2Bdeb12u1%2B202612031712_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:27:28+00:00",
+      "registry_revision": "123fb8771da14d3c39569fa198ea14e7138995b879ed87eda313f3226543cec7",
+      "source": {
+        "asset_id": 828210020,
+        "asset_url": "https://github.com/bareboat-necessities/lightning-detect/releases/download/v0.1.0/lightning-detect_0.1.0%2Bdeb12u1%2B202612031712_amd64.deb",
+        "commit": "24735d30e981eaaee8b176340fa7943a7173b88dae600d575a4edbc6e360a006",
+        "release_id": 468088381,
+        "repository": "https://github.com/bareboat-necessities/lightning-detect",
+        "repository_id": 1482422592,
+        "tag": "v0.1.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "lightning-detect_0.1.0+deb12u1+202612031712_arm64.deb",
+        "package": "lightning-detect",
+        "sha256": "1444362d38953166fcbcfb4321acce604c46c3658e7ed22eaa56220f8ea613f7",
+        "size": 18932,
+        "suite": "bookworm",
+        "version": "0.1.0+deb12u1+202612031712"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828238171,
+          "name": "lightning-detect_0.1.0+deb12u1+202612031712_arm64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/lightning-detect_0.1.0%2Bdeb12u1%2B202612031712_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:27:28+00:00",
+      "registry_revision": "123fb8771da14d3c39569fa198ea14e7138995b879ed87eda313f3226543cec7",
+      "source": {
+        "asset_id": 828210413,
+        "asset_url": "https://github.com/bareboat-necessities/lightning-detect/releases/download/v0.1.0/lightning-detect_0.1.0%2Bdeb12u1%2B202612031712_arm64.deb",
+        "commit": "24735d30e981eaaee8b176340fa7943a7173b88dae600d575a4edbc6e360a006",
+        "release_id": 468088381,
+        "repository": "https://github.com/bareboat-necessities/lightning-detect",
+        "repository_id": 1482422592,
+        "tag": "v0.1.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "lightning-detect_0.1.0+deb12u1+202612031712_armhf.deb",
+        "package": "lightning-detect",
+        "sha256": "faa57f6bcc3b11ea9b18e1818206992f042aebf5d53297ccb102d8ba91ee7082",
+        "size": 18052,
+        "suite": "bookworm",
+        "version": "0.1.0+deb12u1+202612031712"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828238235,
+          "name": "lightning-detect_0.1.0+deb12u1+202612031712_armhf.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/lightning-detect_0.1.0%2Bdeb12u1%2B202612031712_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:27:28+00:00",
+      "registry_revision": "123fb8771da14d3c39569fa198ea14e7138995b879ed87eda313f3226543cec7",
+      "source": {
+        "asset_id": 828210709,
+        "asset_url": "https://github.com/bareboat-necessities/lightning-detect/releases/download/v0.1.0/lightning-detect_0.1.0%2Bdeb12u1%2B202612031712_armhf.deb",
+        "commit": "24735d30e981eaaee8b176340fa7943a7173b88dae600d575a4edbc6e360a006",
+        "release_id": 468088381,
+        "repository": "https://github.com/bareboat-necessities/lightning-detect",
+        "repository_id": 1482422592,
+        "tag": "v0.1.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "lightning-detect-src_0.1.0+deb12u1+202612031712_all.deb",
+        "package": "lightning-detect-src",
+        "sha256": "72063e51dc0f072ec5fa793ad3eacc0d89f09a8b5b318523fbbc3d788b436f4e",
+        "size": 28656,
+        "suite": "bookworm",
+        "version": "0.1.0+deb12u1+202612031712"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828238287,
+          "name": "lightning-detect-src_0.1.0+deb12u1+202612031712_all.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/lightning-detect-src_0.1.0%2Bdeb12u1%2B202612031712_all.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:27:28+00:00",
+      "registry_revision": "123fb8771da14d3c39569fa198ea14e7138995b879ed87eda313f3226543cec7",
+      "source": {
+        "asset_id": 828209345,
+        "asset_url": "https://github.com/bareboat-necessities/lightning-detect/releases/download/v0.1.0/lightning-detect-src_0.1.0%2Bdeb12u1%2B202612031712_all.deb",
+        "commit": "24735d30e981eaaee8b176340fa7943a7173b88dae600d575a4edbc6e360a006",
+        "release_id": 468088381,
+        "repository": "https://github.com/bareboat-necessities/lightning-detect",
+        "repository_id": 1482422592,
+        "tag": "v0.1.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "lightning-detect_0.1.0+deb13u1+202612031712_amd64.deb",
+        "package": "lightning-detect",
+        "sha256": "77a4ebb5697d2d1f0b3cab798abef9bac5b4930e7b21ed53648042a2c61e6bca",
+        "size": 23588,
+        "suite": "trixie",
+        "version": "0.1.0+deb13u1+202612031712"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828238376,
+          "name": "lightning-detect_0.1.0+deb13u1+202612031712_amd64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/lightning-detect_0.1.0%2Bdeb13u1%2B202612031712_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:27:28+00:00",
+      "registry_revision": "123fb8771da14d3c39569fa198ea14e7138995b879ed87eda313f3226543cec7",
+      "source": {
+        "asset_id": 828211304,
+        "asset_url": "https://github.com/bareboat-necessities/lightning-detect/releases/download/v0.1.0/lightning-detect_0.1.0%2Bdeb13u1%2B202612031712_amd64.deb",
+        "commit": "24735d30e981eaaee8b176340fa7943a7173b88dae600d575a4edbc6e360a006",
+        "release_id": 468088381,
+        "repository": "https://github.com/bareboat-necessities/lightning-detect",
+        "repository_id": 1482422592,
+        "tag": "v0.1.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "lightning-detect_0.1.0+deb13u1+202612031712_arm64.deb",
+        "package": "lightning-detect",
+        "sha256": "d901df732e79a504d6a4eaa1dec789561803badb1e6f1a840c2c51494c521508",
+        "size": 21216,
+        "suite": "trixie",
+        "version": "0.1.0+deb13u1+202612031712"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828238443,
+          "name": "lightning-detect_0.1.0+deb13u1+202612031712_arm64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/lightning-detect_0.1.0%2Bdeb13u1%2B202612031712_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:27:28+00:00",
+      "registry_revision": "123fb8771da14d3c39569fa198ea14e7138995b879ed87eda313f3226543cec7",
+      "source": {
+        "asset_id": 828211623,
+        "asset_url": "https://github.com/bareboat-necessities/lightning-detect/releases/download/v0.1.0/lightning-detect_0.1.0%2Bdeb13u1%2B202612031712_arm64.deb",
+        "commit": "24735d30e981eaaee8b176340fa7943a7173b88dae600d575a4edbc6e360a006",
+        "release_id": 468088381,
+        "repository": "https://github.com/bareboat-necessities/lightning-detect",
+        "repository_id": 1482422592,
+        "tag": "v0.1.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "lightning-detect_0.1.0+deb13u1+202612031712_armhf.deb",
+        "package": "lightning-detect",
+        "sha256": "4f85562eb65c96980918dccf2e603ed00a0568b28f175922f71374b041275db3",
+        "size": 20088,
+        "suite": "trixie",
+        "version": "0.1.0+deb13u1+202612031712"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828238492,
+          "name": "lightning-detect_0.1.0+deb13u1+202612031712_armhf.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/lightning-detect_0.1.0%2Bdeb13u1%2B202612031712_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:27:28+00:00",
+      "registry_revision": "123fb8771da14d3c39569fa198ea14e7138995b879ed87eda313f3226543cec7",
+      "source": {
+        "asset_id": 828212028,
+        "asset_url": "https://github.com/bareboat-necessities/lightning-detect/releases/download/v0.1.0/lightning-detect_0.1.0%2Bdeb13u1%2B202612031712_armhf.deb",
+        "commit": "24735d30e981eaaee8b176340fa7943a7173b88dae600d575a4edbc6e360a006",
+        "release_id": 468088381,
+        "repository": "https://github.com/bareboat-necessities/lightning-detect",
+        "repository_id": 1482422592,
+        "tag": "v0.1.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "lightning-detect-src_0.1.0+deb13u1+202612031712_all.deb",
+        "package": "lightning-detect-src",
+        "sha256": "e4565d5ea30e16561d8431c672d34afd25db54b8c4d41c4a5979bdbd91da20d8",
+        "size": 28660,
+        "suite": "trixie",
+        "version": "0.1.0+deb13u1+202612031712"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828238546,
+          "name": "lightning-detect-src_0.1.0+deb13u1+202612031712_all.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/lightning-detect-src_0.1.0%2Bdeb13u1%2B202612031712_all.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:27:28+00:00",
+      "registry_revision": "123fb8771da14d3c39569fa198ea14e7138995b879ed87eda313f3226543cec7",
+      "source": {
+        "asset_id": 828209459,
+        "asset_url": "https://github.com/bareboat-necessities/lightning-detect/releases/download/v0.1.0/lightning-detect-src_0.1.0%2Bdeb13u1%2B202612031712_all.deb",
+        "commit": "24735d30e981eaaee8b176340fa7943a7173b88dae600d575a4edbc6e360a006",
+        "release_id": 468088381,
+        "repository": "https://github.com/bareboat-necessities/lightning-detect",
+        "repository_id": 1482422592,
+        "tag": "v0.1.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "i2c-scan_0.1.0+deb12u1+202612031716_amd64.deb",
+        "package": "i2c-scan",
+        "sha256": "d66fef36c0a8e6262a8ed5f0e18ffb45f19aeb488c58e358a59c17f72b1e519b",
+        "size": 19640,
+        "suite": "bookworm",
+        "version": "0.1.0+deb12u1+202612031716"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828248437,
+          "name": "i2c-scan_0.1.0+deb12u1+202612031716_amd64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/i2c-scan_0.1.0%2Bdeb12u1%2B202612031716_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:27:28+00:00",
+      "registry_revision": "123fb8771da14d3c39569fa198ea14e7138995b879ed87eda313f3226543cec7",
+      "source": {
+        "asset_id": 828220431,
+        "asset_url": "https://github.com/bareboat-necessities/i2c-scan/releases/download/debian-release-v0.1.0/i2c-scan_0.1.0%2Bdeb12u1%2B202612031716_amd64.deb",
+        "commit": "a710524c068e13688993236a8e21eb5561a654a51dd013c9b3db7ce63b5171a8",
+        "release_id": 468091416,
+        "repository": "https://github.com/bareboat-necessities/i2c-scan",
+        "repository_id": 1482435495,
+        "tag": "debian-release-v0.1.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "i2c-scan_0.1.0+deb12u1+202612031716_arm64.deb",
+        "package": "i2c-scan",
+        "sha256": "460d519f902f85f463f5bf10e3c3e7d29556b545ffdef7dc3c4cd16aade8883c",
+        "size": 18600,
+        "suite": "bookworm",
+        "version": "0.1.0+deb12u1+202612031716"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828248526,
+          "name": "i2c-scan_0.1.0+deb12u1+202612031716_arm64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/i2c-scan_0.1.0%2Bdeb12u1%2B202612031716_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:27:28+00:00",
+      "registry_revision": "123fb8771da14d3c39569fa198ea14e7138995b879ed87eda313f3226543cec7",
+      "source": {
+        "asset_id": 828220928,
+        "asset_url": "https://github.com/bareboat-necessities/i2c-scan/releases/download/debian-release-v0.1.0/i2c-scan_0.1.0%2Bdeb12u1%2B202612031716_arm64.deb",
+        "commit": "a710524c068e13688993236a8e21eb5561a654a51dd013c9b3db7ce63b5171a8",
+        "release_id": 468091416,
+        "repository": "https://github.com/bareboat-necessities/i2c-scan",
+        "repository_id": 1482435495,
+        "tag": "debian-release-v0.1.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "i2c-scan_0.1.0+deb12u1+202612031716_armhf.deb",
+        "package": "i2c-scan",
+        "sha256": "be9c34722d86a447f58c24c44f8afa9c9736117603234d67364debdb9f35d2dd",
+        "size": 17172,
+        "suite": "bookworm",
+        "version": "0.1.0+deb12u1+202612031716"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828248608,
+          "name": "i2c-scan_0.1.0+deb12u1+202612031716_armhf.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/i2c-scan_0.1.0%2Bdeb12u1%2B202612031716_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:27:28+00:00",
+      "registry_revision": "123fb8771da14d3c39569fa198ea14e7138995b879ed87eda313f3226543cec7",
+      "source": {
+        "asset_id": 828221359,
+        "asset_url": "https://github.com/bareboat-necessities/i2c-scan/releases/download/debian-release-v0.1.0/i2c-scan_0.1.0%2Bdeb12u1%2B202612031716_armhf.deb",
+        "commit": "a710524c068e13688993236a8e21eb5561a654a51dd013c9b3db7ce63b5171a8",
+        "release_id": 468091416,
+        "repository": "https://github.com/bareboat-necessities/i2c-scan",
+        "repository_id": 1482435495,
+        "tag": "debian-release-v0.1.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "i2c-scan-src_0.1.0+deb12u1+202612031716_all.deb",
+        "package": "i2c-scan-src",
+        "sha256": "4ec8154e85b958e004ec1f3cde7b2bffdafa1b7645d43e78d514b94b4c194653",
+        "size": 31696,
+        "suite": "bookworm",
+        "version": "0.1.0+deb12u1+202612031716"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828248711,
+          "name": "i2c-scan-src_0.1.0+deb12u1+202612031716_all.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/i2c-scan-src_0.1.0%2Bdeb12u1%2B202612031716_all.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:27:28+00:00",
+      "registry_revision": "123fb8771da14d3c39569fa198ea14e7138995b879ed87eda313f3226543cec7",
+      "source": {
+        "asset_id": 828219593,
+        "asset_url": "https://github.com/bareboat-necessities/i2c-scan/releases/download/debian-release-v0.1.0/i2c-scan-src_0.1.0%2Bdeb12u1%2B202612031716_all.deb",
+        "commit": "a710524c068e13688993236a8e21eb5561a654a51dd013c9b3db7ce63b5171a8",
+        "release_id": 468091416,
+        "repository": "https://github.com/bareboat-necessities/i2c-scan",
+        "repository_id": 1482435495,
+        "tag": "debian-release-v0.1.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "i2c-scan_0.1.0+deb13u1+202612031716_amd64.deb",
+        "package": "i2c-scan",
+        "sha256": "dcb18ef78350b4f45aef51f30a4d9fc7f87856a70c5596e202a3432f6d74bde0",
+        "size": 21060,
+        "suite": "trixie",
+        "version": "0.1.0+deb13u1+202612031716"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828248819,
+          "name": "i2c-scan_0.1.0+deb13u1+202612031716_amd64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/i2c-scan_0.1.0%2Bdeb13u1%2B202612031716_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:27:28+00:00",
+      "registry_revision": "123fb8771da14d3c39569fa198ea14e7138995b879ed87eda313f3226543cec7",
+      "source": {
+        "asset_id": 828221969,
+        "asset_url": "https://github.com/bareboat-necessities/i2c-scan/releases/download/debian-release-v0.1.0/i2c-scan_0.1.0%2Bdeb13u1%2B202612031716_amd64.deb",
+        "commit": "a710524c068e13688993236a8e21eb5561a654a51dd013c9b3db7ce63b5171a8",
+        "release_id": 468091416,
+        "repository": "https://github.com/bareboat-necessities/i2c-scan",
+        "repository_id": 1482435495,
+        "tag": "debian-release-v0.1.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "i2c-scan_0.1.0+deb13u1+202612031716_arm64.deb",
+        "package": "i2c-scan",
+        "sha256": "b94f38c2c91bd23591cd1047cc80fe04d8f55319babadeea07ea52d7d024962e",
+        "size": 19688,
+        "suite": "trixie",
+        "version": "0.1.0+deb13u1+202612031716"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828248893,
+          "name": "i2c-scan_0.1.0+deb13u1+202612031716_arm64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/i2c-scan_0.1.0%2Bdeb13u1%2B202612031716_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:27:28+00:00",
+      "registry_revision": "123fb8771da14d3c39569fa198ea14e7138995b879ed87eda313f3226543cec7",
+      "source": {
+        "asset_id": 828222445,
+        "asset_url": "https://github.com/bareboat-necessities/i2c-scan/releases/download/debian-release-v0.1.0/i2c-scan_0.1.0%2Bdeb13u1%2B202612031716_arm64.deb",
+        "commit": "a710524c068e13688993236a8e21eb5561a654a51dd013c9b3db7ce63b5171a8",
+        "release_id": 468091416,
+        "repository": "https://github.com/bareboat-necessities/i2c-scan",
+        "repository_id": 1482435495,
+        "tag": "debian-release-v0.1.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "i2c-scan_0.1.0+deb13u1+202612031716_armhf.deb",
+        "package": "i2c-scan",
+        "sha256": "fa040ef73fdd0d83111d7f49a6d47f3ae6f58c4fcf6e52faf93598177bd5eb6a",
+        "size": 17668,
+        "suite": "trixie",
+        "version": "0.1.0+deb13u1+202612031716"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828248974,
+          "name": "i2c-scan_0.1.0+deb13u1+202612031716_armhf.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/i2c-scan_0.1.0%2Bdeb13u1%2B202612031716_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:27:28+00:00",
+      "registry_revision": "123fb8771da14d3c39569fa198ea14e7138995b879ed87eda313f3226543cec7",
+      "source": {
+        "asset_id": 828222879,
+        "asset_url": "https://github.com/bareboat-necessities/i2c-scan/releases/download/debian-release-v0.1.0/i2c-scan_0.1.0%2Bdeb13u1%2B202612031716_armhf.deb",
+        "commit": "a710524c068e13688993236a8e21eb5561a654a51dd013c9b3db7ce63b5171a8",
+        "release_id": 468091416,
+        "repository": "https://github.com/bareboat-necessities/i2c-scan",
+        "repository_id": 1482435495,
+        "tag": "debian-release-v0.1.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "i2c-scan-src_0.1.0+deb13u1+202612031716_all.deb",
+        "package": "i2c-scan-src",
+        "sha256": "983eca5782bb682498d56367c665e6cf75e33eb9dcc84e7ec25f72065b2be836",
+        "size": 31700,
+        "suite": "trixie",
+        "version": "0.1.0+deb13u1+202612031716"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828249045,
+          "name": "i2c-scan-src_0.1.0+deb13u1+202612031716_all.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/i2c-scan-src_0.1.0%2Bdeb13u1%2B202612031716_all.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:27:28+00:00",
+      "registry_revision": "123fb8771da14d3c39569fa198ea14e7138995b879ed87eda313f3226543cec7",
+      "source": {
+        "asset_id": 828219811,
+        "asset_url": "https://github.com/bareboat-necessities/i2c-scan/releases/download/debian-release-v0.1.0/i2c-scan-src_0.1.0%2Bdeb13u1%2B202612031716_all.deb",
+        "commit": "a710524c068e13688993236a8e21eb5561a654a51dd013c9b3db7ce63b5171a8",
+        "release_id": 468091416,
+        "repository": "https://github.com/bareboat-necessities/i2c-scan",
+        "repository_id": 1482435495,
+        "tag": "debian-release-v0.1.0"
+      }
     }
   ],
   "owners": {
@@ -2886,8 +3398,12 @@
     "dist2land-src": 1139887281,
     "evdev-rce": 303191244,
     "evdev-rce-src": 303191244,
+    "i2c-scan": 1482435495,
+    "i2c-scan-src": 1482435495,
     "kplex": 309329478,
     "kplex-src": 309329478,
+    "lightning-detect": 1482422592,
+    "lightning-detect-src": 1482422592,
     "onboard-cpp": 1475070780,
     "onboard-cpp-src": 1475070780,
     "openbox-budgie": 1478584703,
@@ -2898,6 +3414,6 @@
     "twofing": 401524335,
     "twofing-src": 401524335
   },
-  "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
+  "registry_revision": "123fb8771da14d3c39569fa198ea14e7138995b879ed87eda313f3226543cec7",
   "schema": 1
 }
