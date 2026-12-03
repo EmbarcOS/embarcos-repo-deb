@@ -197,6 +197,7 @@ class MirrorTests(unittest.TestCase):
             "bareboat-necessities/lightning-detect": 1482422592,
             "bareboat-necessities/i2c-scan": 1482435495,
             "bareboat-necessities/xtide-nearest": 1140198004,
+            "bareboat-necessities/pc-navtex": 373339051,
         })
         scratch = self.root / "repositories.txt"
         for text in ("https://evil.example/acme/boat\n", "https://github.com/acme/boat?x=y\n",
