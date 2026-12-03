@@ -1855,11 +1855,269 @@
         "repository_id": 1478584703,
         "tag": "v0.1.9"
       }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "kplex_1.4.1.6+deb12u1+202612031612_amd64.deb",
+        "package": "kplex",
+        "sha256": "25de11c9204171f86cd1c6056b5a171678fa45c4e666337b38fbc12b85284df1",
+        "size": 61740,
+        "suite": "bookworm",
+        "version": "1.4.1.6+deb12u1+202612031612"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828091254,
+          "name": "kplex_1.4.1.6+deb12u1+202612031612_amd64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/kplex_1.4.1.6%2Bdeb12u1%2B202612031612_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T16:45:06+00:00",
+      "registry_revision": "87abb360631e3841d5f624f842c463caf3f2469a8864fe7089c72e8a2e77fb1b",
+      "source": {
+        "asset_id": 828082966,
+        "asset_url": "https://github.com/bareboat-necessities/kplex/releases/download/v1.4.1.6/kplex_1.4.1.6%2Bdeb12u1%2B202612031612_amd64.deb",
+        "commit": "528f884e5dd707f9c9e9c1be5c4a8dd640e0969e",
+        "release_id": 468046227,
+        "repository": "https://github.com/bareboat-necessities/kplex",
+        "repository_id": 309329478,
+        "tag": "v1.4.1.6"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "kplex_1.4.1.6+deb12u1+202612031612_arm64.deb",
+        "package": "kplex",
+        "sha256": "c1e4e24bd0ddbdb481956713b6b8ce23f57619e0fb76ba5dca9bb236bc684ada",
+        "size": 58608,
+        "suite": "bookworm",
+        "version": "1.4.1.6+deb12u1+202612031612"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828091310,
+          "name": "kplex_1.4.1.6+deb12u1+202612031612_arm64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/kplex_1.4.1.6%2Bdeb12u1%2B202612031612_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T16:45:06+00:00",
+      "registry_revision": "87abb360631e3841d5f624f842c463caf3f2469a8864fe7089c72e8a2e77fb1b",
+      "source": {
+        "asset_id": 828083323,
+        "asset_url": "https://github.com/bareboat-necessities/kplex/releases/download/v1.4.1.6/kplex_1.4.1.6%2Bdeb12u1%2B202612031612_arm64.deb",
+        "commit": "528f884e5dd707f9c9e9c1be5c4a8dd640e0969e",
+        "release_id": 468046227,
+        "repository": "https://github.com/bareboat-necessities/kplex",
+        "repository_id": 309329478,
+        "tag": "v1.4.1.6"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "kplex_1.4.1.6+deb12u1+202612031612_armhf.deb",
+        "package": "kplex",
+        "sha256": "594731d9e274adf57b9f056891b77337784829678e4b55381dce15d78aeebee3",
+        "size": 56232,
+        "suite": "bookworm",
+        "version": "1.4.1.6+deb12u1+202612031612"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828091348,
+          "name": "kplex_1.4.1.6+deb12u1+202612031612_armhf.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/kplex_1.4.1.6%2Bdeb12u1%2B202612031612_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-03T16:45:06+00:00",
+      "registry_revision": "87abb360631e3841d5f624f842c463caf3f2469a8864fe7089c72e8a2e77fb1b",
+      "source": {
+        "asset_id": 828083606,
+        "asset_url": "https://github.com/bareboat-necessities/kplex/releases/download/v1.4.1.6/kplex_1.4.1.6%2Bdeb12u1%2B202612031612_armhf.deb",
+        "commit": "528f884e5dd707f9c9e9c1be5c4a8dd640e0969e",
+        "release_id": 468046227,
+        "repository": "https://github.com/bareboat-necessities/kplex",
+        "repository_id": 309329478,
+        "tag": "v1.4.1.6"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "kplex-src_1.4.1.6+deb12u1+202612031612_all.deb",
+        "package": "kplex-src",
+        "sha256": "dcc26866ab72c053db4d9a281dbca3edf4fbec71f56a06b2079878fba31a87f2",
+        "size": 86704,
+        "suite": "bookworm",
+        "version": "1.4.1.6+deb12u1+202612031612"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828091398,
+          "name": "kplex-src_1.4.1.6+deb12u1+202612031612_all.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/kplex-src_1.4.1.6%2Bdeb12u1%2B202612031612_all.deb"
+        }
+      },
+      "imported_at": "2026-12-03T16:45:06+00:00",
+      "registry_revision": "87abb360631e3841d5f624f842c463caf3f2469a8864fe7089c72e8a2e77fb1b",
+      "source": {
+        "asset_id": 828082352,
+        "asset_url": "https://github.com/bareboat-necessities/kplex/releases/download/v1.4.1.6/kplex-src_1.4.1.6%2Bdeb12u1%2B202612031612_all.deb",
+        "commit": "528f884e5dd707f9c9e9c1be5c4a8dd640e0969e",
+        "release_id": 468046227,
+        "repository": "https://github.com/bareboat-necessities/kplex",
+        "repository_id": 309329478,
+        "tag": "v1.4.1.6"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "kplex_1.4.1.6+deb13u1+202612031612_amd64.deb",
+        "package": "kplex",
+        "sha256": "8da304db580e2fd9c41557237d202c289efd1f37775f95809a270c047fc1a9c5",
+        "size": 62000,
+        "suite": "trixie",
+        "version": "1.4.1.6+deb13u1+202612031612"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828091473,
+          "name": "kplex_1.4.1.6+deb13u1+202612031612_amd64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/kplex_1.4.1.6%2Bdeb13u1%2B202612031612_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T16:45:06+00:00",
+      "registry_revision": "87abb360631e3841d5f624f842c463caf3f2469a8864fe7089c72e8a2e77fb1b",
+      "source": {
+        "asset_id": 828084207,
+        "asset_url": "https://github.com/bareboat-necessities/kplex/releases/download/v1.4.1.6/kplex_1.4.1.6%2Bdeb13u1%2B202612031612_amd64.deb",
+        "commit": "528f884e5dd707f9c9e9c1be5c4a8dd640e0969e",
+        "release_id": 468046227,
+        "repository": "https://github.com/bareboat-necessities/kplex",
+        "repository_id": 309329478,
+        "tag": "v1.4.1.6"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "kplex_1.4.1.6+deb13u1+202612031612_arm64.deb",
+        "package": "kplex",
+        "sha256": "c75266a06ab214c9a141423dfd2e00b4bbc3569596f37d9865658a9054f43d9c",
+        "size": 58720,
+        "suite": "trixie",
+        "version": "1.4.1.6+deb13u1+202612031612"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828091546,
+          "name": "kplex_1.4.1.6+deb13u1+202612031612_arm64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/kplex_1.4.1.6%2Bdeb13u1%2B202612031612_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T16:45:06+00:00",
+      "registry_revision": "87abb360631e3841d5f624f842c463caf3f2469a8864fe7089c72e8a2e77fb1b",
+      "source": {
+        "asset_id": 828084612,
+        "asset_url": "https://github.com/bareboat-necessities/kplex/releases/download/v1.4.1.6/kplex_1.4.1.6%2Bdeb13u1%2B202612031612_arm64.deb",
+        "commit": "528f884e5dd707f9c9e9c1be5c4a8dd640e0969e",
+        "release_id": 468046227,
+        "repository": "https://github.com/bareboat-necessities/kplex",
+        "repository_id": 309329478,
+        "tag": "v1.4.1.6"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "kplex_1.4.1.6+deb13u1+202612031612_armhf.deb",
+        "package": "kplex",
+        "sha256": "30e42f42a1caa0ab2da1a6d9855a90fbd25f7f57a954bae3f83eff5558ad05d7",
+        "size": 56760,
+        "suite": "trixie",
+        "version": "1.4.1.6+deb13u1+202612031612"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828091602,
+          "name": "kplex_1.4.1.6+deb13u1+202612031612_armhf.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/kplex_1.4.1.6%2Bdeb13u1%2B202612031612_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-03T16:45:06+00:00",
+      "registry_revision": "87abb360631e3841d5f624f842c463caf3f2469a8864fe7089c72e8a2e77fb1b",
+      "source": {
+        "asset_id": 828084947,
+        "asset_url": "https://github.com/bareboat-necessities/kplex/releases/download/v1.4.1.6/kplex_1.4.1.6%2Bdeb13u1%2B202612031612_armhf.deb",
+        "commit": "528f884e5dd707f9c9e9c1be5c4a8dd640e0969e",
+        "release_id": 468046227,
+        "repository": "https://github.com/bareboat-necessities/kplex",
+        "repository_id": 309329478,
+        "tag": "v1.4.1.6"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "kplex-src_1.4.1.6+deb13u1+202612031612_all.deb",
+        "package": "kplex-src",
+        "sha256": "aca527090dd7043fed8c120977badc7885ca01bb9a32f5199e3137c4546d6aeb",
+        "size": 86708,
+        "suite": "trixie",
+        "version": "1.4.1.6+deb13u1+202612031612"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828091735,
+          "name": "kplex-src_1.4.1.6+deb13u1+202612031612_all.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/kplex-src_1.4.1.6%2Bdeb13u1%2B202612031612_all.deb"
+        }
+      },
+      "imported_at": "2026-12-03T16:45:06+00:00",
+      "registry_revision": "87abb360631e3841d5f624f842c463caf3f2469a8864fe7089c72e8a2e77fb1b",
+      "source": {
+        "asset_id": 828082494,
+        "asset_url": "https://github.com/bareboat-necessities/kplex/releases/download/v1.4.1.6/kplex-src_1.4.1.6%2Bdeb13u1%2B202612031612_all.deb",
+        "commit": "528f884e5dd707f9c9e9c1be5c4a8dd640e0969e",
+        "release_id": 468046227,
+        "repository": "https://github.com/bareboat-necessities/kplex",
+        "repository_id": 309329478,
+        "tag": "v1.4.1.6"
+      }
     }
   ],
   "owners": {
     "evdev-rce": 303191244,
     "evdev-rce-src": 303191244,
+    "kplex": 309329478,
+    "kplex-src": 309329478,
     "onboard-cpp": 1475070780,
     "onboard-cpp-src": 1475070780,
     "openbox-budgie": 1478584703,
