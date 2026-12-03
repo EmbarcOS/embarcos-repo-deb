@@ -3391,6 +3391,262 @@
         "repository_id": 1482435495,
         "tag": "debian-release-v0.1.0"
       }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "pc-navtex_1.0.1+deb12u1+202612031759_amd64.deb",
+        "package": "pc-navtex",
+        "sha256": "2f4e5ddc000692ae478b0a6ceeaab886a45d8d6a68fd91908a48688bd37ee46f",
+        "size": 189472,
+        "suite": "bookworm",
+        "version": "1.0.1+deb12u1+202612031759"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828437012,
+          "name": "pc-navtex_1.0.1+deb12u1+202612031759_amd64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/pc-navtex_1.0.1%2Bdeb12u1%2B202612031759_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T18:17:00+00:00",
+      "registry_revision": "2a0014e29186d03a062847ce2f20aa5152a8dd76c683808e2dd4415063bfa47e",
+      "source": {
+        "asset_id": 828405356,
+        "asset_url": "https://github.com/bareboat-necessities/pc-navtex/releases/download/v1.0.1/pc-navtex_1.0.1%2Bdeb12u1%2B202612031759_amd64.deb",
+        "commit": "bc401a19a422d5c026de073dbebefbea43f7c6b4",
+        "release_id": 468147644,
+        "repository": "https://github.com/bareboat-necessities/pc-navtex",
+        "repository_id": 373339051,
+        "tag": "v1.0.1"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "pc-navtex_1.0.1+deb12u1+202612031759_arm64.deb",
+        "package": "pc-navtex",
+        "sha256": "fb49921204d0e45a589aa5610ae6bf040b207a16031c90e21ad29974e5435073",
+        "size": 183532,
+        "suite": "bookworm",
+        "version": "1.0.1+deb12u1+202612031759"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828437079,
+          "name": "pc-navtex_1.0.1+deb12u1+202612031759_arm64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/pc-navtex_1.0.1%2Bdeb12u1%2B202612031759_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T18:17:00+00:00",
+      "registry_revision": "2a0014e29186d03a062847ce2f20aa5152a8dd76c683808e2dd4415063bfa47e",
+      "source": {
+        "asset_id": 828405692,
+        "asset_url": "https://github.com/bareboat-necessities/pc-navtex/releases/download/v1.0.1/pc-navtex_1.0.1%2Bdeb12u1%2B202612031759_arm64.deb",
+        "commit": "bc401a19a422d5c026de073dbebefbea43f7c6b4",
+        "release_id": 468147644,
+        "repository": "https://github.com/bareboat-necessities/pc-navtex",
+        "repository_id": 373339051,
+        "tag": "v1.0.1"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "pc-navtex_1.0.1+deb12u1+202612031759_armhf.deb",
+        "package": "pc-navtex",
+        "sha256": "bb37ee7479a7904b4137a9fafcf6aad946f0f6347cda4a666edfc7e39c6eb78d",
+        "size": 180680,
+        "suite": "bookworm",
+        "version": "1.0.1+deb12u1+202612031759"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828437153,
+          "name": "pc-navtex_1.0.1+deb12u1+202612031759_armhf.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/pc-navtex_1.0.1%2Bdeb12u1%2B202612031759_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-03T18:17:00+00:00",
+      "registry_revision": "2a0014e29186d03a062847ce2f20aa5152a8dd76c683808e2dd4415063bfa47e",
+      "source": {
+        "asset_id": 828406071,
+        "asset_url": "https://github.com/bareboat-necessities/pc-navtex/releases/download/v1.0.1/pc-navtex_1.0.1%2Bdeb12u1%2B202612031759_armhf.deb",
+        "commit": "bc401a19a422d5c026de073dbebefbea43f7c6b4",
+        "release_id": 468147644,
+        "repository": "https://github.com/bareboat-necessities/pc-navtex",
+        "repository_id": 373339051,
+        "tag": "v1.0.1"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "pc-navtex-src_1.0.1+deb12u1+202612031759_all.deb",
+        "package": "pc-navtex-src",
+        "sha256": "0a686b003e8aba9af42c26921d82d289a776913d049dc7bf1160a735b6200688",
+        "size": 167280,
+        "suite": "bookworm",
+        "version": "1.0.1+deb12u1+202612031759"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828437248,
+          "name": "pc-navtex-src_1.0.1+deb12u1+202612031759_all.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/pc-navtex-src_1.0.1%2Bdeb12u1%2B202612031759_all.deb"
+        }
+      },
+      "imported_at": "2026-12-03T18:17:00+00:00",
+      "registry_revision": "2a0014e29186d03a062847ce2f20aa5152a8dd76c683808e2dd4415063bfa47e",
+      "source": {
+        "asset_id": 828404738,
+        "asset_url": "https://github.com/bareboat-necessities/pc-navtex/releases/download/v1.0.1/pc-navtex-src_1.0.1%2Bdeb12u1%2B202612031759_all.deb",
+        "commit": "bc401a19a422d5c026de073dbebefbea43f7c6b4",
+        "release_id": 468147644,
+        "repository": "https://github.com/bareboat-necessities/pc-navtex",
+        "repository_id": 373339051,
+        "tag": "v1.0.1"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "pc-navtex_1.0.1+deb13u1+202612031759_amd64.deb",
+        "package": "pc-navtex",
+        "sha256": "76ffb739af7fea5bfb20b7462853a9519a56f5b79e937ddb77840413f9b6b3f8",
+        "size": 191720,
+        "suite": "trixie",
+        "version": "1.0.1+deb13u1+202612031759"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828437318,
+          "name": "pc-navtex_1.0.1+deb13u1+202612031759_amd64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/pc-navtex_1.0.1%2Bdeb13u1%2B202612031759_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T18:17:00+00:00",
+      "registry_revision": "2a0014e29186d03a062847ce2f20aa5152a8dd76c683808e2dd4415063bfa47e",
+      "source": {
+        "asset_id": 828406564,
+        "asset_url": "https://github.com/bareboat-necessities/pc-navtex/releases/download/v1.0.1/pc-navtex_1.0.1%2Bdeb13u1%2B202612031759_amd64.deb",
+        "commit": "bc401a19a422d5c026de073dbebefbea43f7c6b4",
+        "release_id": 468147644,
+        "repository": "https://github.com/bareboat-necessities/pc-navtex",
+        "repository_id": 373339051,
+        "tag": "v1.0.1"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "pc-navtex_1.0.1+deb13u1+202612031759_arm64.deb",
+        "package": "pc-navtex",
+        "sha256": "cbc426b619f5df3eda143785ff0a8c74f1447714083c08e5ad5829387ed34a7d",
+        "size": 185628,
+        "suite": "trixie",
+        "version": "1.0.1+deb13u1+202612031759"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828437408,
+          "name": "pc-navtex_1.0.1+deb13u1+202612031759_arm64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/pc-navtex_1.0.1%2Bdeb13u1%2B202612031759_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T18:17:00+00:00",
+      "registry_revision": "2a0014e29186d03a062847ce2f20aa5152a8dd76c683808e2dd4415063bfa47e",
+      "source": {
+        "asset_id": 828406851,
+        "asset_url": "https://github.com/bareboat-necessities/pc-navtex/releases/download/v1.0.1/pc-navtex_1.0.1%2Bdeb13u1%2B202612031759_arm64.deb",
+        "commit": "bc401a19a422d5c026de073dbebefbea43f7c6b4",
+        "release_id": 468147644,
+        "repository": "https://github.com/bareboat-necessities/pc-navtex",
+        "repository_id": 373339051,
+        "tag": "v1.0.1"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "pc-navtex_1.0.1+deb13u1+202612031759_armhf.deb",
+        "package": "pc-navtex",
+        "sha256": "cf1de0e31d7dc07add2b9c017921b2c5cb7321cce098cec472705749eaa697dd",
+        "size": 184916,
+        "suite": "trixie",
+        "version": "1.0.1+deb13u1+202612031759"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828437472,
+          "name": "pc-navtex_1.0.1+deb13u1+202612031759_armhf.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/pc-navtex_1.0.1%2Bdeb13u1%2B202612031759_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-03T18:17:00+00:00",
+      "registry_revision": "2a0014e29186d03a062847ce2f20aa5152a8dd76c683808e2dd4415063bfa47e",
+      "source": {
+        "asset_id": 828407105,
+        "asset_url": "https://github.com/bareboat-necessities/pc-navtex/releases/download/v1.0.1/pc-navtex_1.0.1%2Bdeb13u1%2B202612031759_armhf.deb",
+        "commit": "bc401a19a422d5c026de073dbebefbea43f7c6b4",
+        "release_id": 468147644,
+        "repository": "https://github.com/bareboat-necessities/pc-navtex",
+        "repository_id": 373339051,
+        "tag": "v1.0.1"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "pc-navtex-src_1.0.1+deb13u1+202612031759_all.deb",
+        "package": "pc-navtex-src",
+        "sha256": "664f659d1a16d20968f43e5347f877cb3720cd83ce301c77cd3fdd560d634d7e",
+        "size": 167272,
+        "suite": "trixie",
+        "version": "1.0.1+deb13u1+202612031759"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828437548,
+          "name": "pc-navtex-src_1.0.1+deb13u1+202612031759_all.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/pc-navtex-src_1.0.1%2Bdeb13u1%2B202612031759_all.deb"
+        }
+      },
+      "imported_at": "2026-12-03T18:17:00+00:00",
+      "registry_revision": "2a0014e29186d03a062847ce2f20aa5152a8dd76c683808e2dd4415063bfa47e",
+      "source": {
+        "asset_id": 828404826,
+        "asset_url": "https://github.com/bareboat-necessities/pc-navtex/releases/download/v1.0.1/pc-navtex-src_1.0.1%2Bdeb13u1%2B202612031759_all.deb",
+        "commit": "bc401a19a422d5c026de073dbebefbea43f7c6b4",
+        "release_id": 468147644,
+        "repository": "https://github.com/bareboat-necessities/pc-navtex",
+        "repository_id": 373339051,
+        "tag": "v1.0.1"
+      }
     }
   ],
   "owners": {
@@ -3409,11 +3665,13 @@
     "openbox-budgie": 1478584703,
     "openbox-budgie-session": 1478584703,
     "openbox-budgie-src": 1478584703,
+    "pc-navtex": 373339051,
+    "pc-navtex-src": 373339051,
     "sen0658-pc": 1256711878,
     "sen0658-pc-src": 1256711878,
     "twofing": 401524335,
     "twofing-src": 401524335
   },
-  "registry_revision": "07b927f4dbd481ba054d684dc0a378e20def798ae9712310617605dad0379864",
+  "registry_revision": "2a0014e29186d03a062847ce2f20aa5152a8dd76c683808e2dd4415063bfa47e",
   "schema": 1
 }
