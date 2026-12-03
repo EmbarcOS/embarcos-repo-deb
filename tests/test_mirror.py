@@ -199,6 +199,7 @@ class MirrorTests(unittest.TestCase):
             "bareboat-necessities/xtide-nearest": 1140198004,
             "bareboat-necessities/pc-navtex": 373339051,
             "bareboat-necessities/stdcdec": 1482504670,
+            "bareboat-necessities/noaa-apt": 321409029,
         })
         scratch = self.root / "repositories.txt"
         for text in ("https://evil.example/acme/boat\n", "https://github.com/acme/boat?x=y\n",
