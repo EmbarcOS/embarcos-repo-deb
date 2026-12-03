@@ -45,6 +45,10 @@
     "https://github.com/bareboat-necessities/pc-navtex": {
       "id": 373339051,
       "packages": ["pc-navtex", "pc-navtex-src"]
+    },
+    "https://github.com/bareboat-necessities/stdcdec": {
+      "id": 1482504670,
+      "packages": ["stdcdec", "stdcdec-src"]
     }
   },
   "ownership_transfers": {},
