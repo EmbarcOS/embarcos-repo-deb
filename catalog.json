@@ -3903,6 +3903,262 @@
         "repository_id": 1482504670,
         "tag": "debian-release-v0.1.0"
       }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "xtide-nearest_1.0.1-1+deb12u1+202612031752_amd64.deb",
+        "package": "xtide-nearest",
+        "sha256": "6a5373439d5d0a1eccaedae08b4f7defebfc861e8251f5fec31eed6b0edd5d08",
+        "size": 368584,
+        "suite": "bookworm",
+        "version": "1.0.1-1+deb12u1+202612031752"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828616706,
+          "name": "xtide-nearest_1.0.1-1+deb12u1+202612031752_amd64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/xtide-nearest_1.0.1-1%2Bdeb12u1%2B202612031752_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T19:07:50+00:00",
+      "registry_revision": "7d0f340195b4b969a9c30b440f1ab39371be421eb0d3c6326041217febd39e0d",
+      "source": {
+        "asset_id": 828610416,
+        "asset_url": "https://github.com/bareboat-necessities/xtide-nearest/releases/download/debian-v1.0.1/xtide-nearest_1.0.1-1%2Bdeb12u1%2B202612031752_amd64.deb",
+        "commit": "0c0a96f561578fe335c7bfc0ca2775d385f0ba44",
+        "release_id": 468214499,
+        "repository": "https://github.com/bareboat-necessities/xtide-nearest",
+        "repository_id": 1140198004,
+        "tag": "debian-v1.0.1"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "xtide-nearest_1.0.1-1+deb12u1+202612031752_arm64.deb",
+        "package": "xtide-nearest",
+        "sha256": "c0263edda49a9579d5044788dac56c351b70acd473e2cd59ae5648b1b11dcec5",
+        "size": 318692,
+        "suite": "bookworm",
+        "version": "1.0.1-1+deb12u1+202612031752"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828616762,
+          "name": "xtide-nearest_1.0.1-1+deb12u1+202612031752_arm64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/xtide-nearest_1.0.1-1%2Bdeb12u1%2B202612031752_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T19:07:50+00:00",
+      "registry_revision": "7d0f340195b4b969a9c30b440f1ab39371be421eb0d3c6326041217febd39e0d",
+      "source": {
+        "asset_id": 828610734,
+        "asset_url": "https://github.com/bareboat-necessities/xtide-nearest/releases/download/debian-v1.0.1/xtide-nearest_1.0.1-1%2Bdeb12u1%2B202612031752_arm64.deb",
+        "commit": "0c0a96f561578fe335c7bfc0ca2775d385f0ba44",
+        "release_id": 468214499,
+        "repository": "https://github.com/bareboat-necessities/xtide-nearest",
+        "repository_id": 1140198004,
+        "tag": "debian-v1.0.1"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "xtide-nearest_1.0.1-1+deb12u1+202612031752_armhf.deb",
+        "package": "xtide-nearest",
+        "sha256": "b0daed1e01970c5cf072faea8bcee434399ea0600aeea4a536a7260402f31b2a",
+        "size": 312824,
+        "suite": "bookworm",
+        "version": "1.0.1-1+deb12u1+202612031752"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828616816,
+          "name": "xtide-nearest_1.0.1-1+deb12u1+202612031752_armhf.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/xtide-nearest_1.0.1-1%2Bdeb12u1%2B202612031752_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-03T19:07:50+00:00",
+      "registry_revision": "7d0f340195b4b969a9c30b440f1ab39371be421eb0d3c6326041217febd39e0d",
+      "source": {
+        "asset_id": 828611021,
+        "asset_url": "https://github.com/bareboat-necessities/xtide-nearest/releases/download/debian-v1.0.1/xtide-nearest_1.0.1-1%2Bdeb12u1%2B202612031752_armhf.deb",
+        "commit": "0c0a96f561578fe335c7bfc0ca2775d385f0ba44",
+        "release_id": 468214499,
+        "repository": "https://github.com/bareboat-necessities/xtide-nearest",
+        "repository_id": 1140198004,
+        "tag": "debian-v1.0.1"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "xtide-nearest-src_1.0.1-1+deb12u1+202612031752_all.deb",
+        "package": "xtide-nearest-src",
+        "sha256": "1d669ae16428ab50a60bb77295c14b4466f8a3d5b065cddd3abb56af3865dd11",
+        "size": 897548,
+        "suite": "bookworm",
+        "version": "1.0.1-1+deb12u1+202612031752"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828616861,
+          "name": "xtide-nearest-src_1.0.1-1+deb12u1+202612031752_all.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/xtide-nearest-src_1.0.1-1%2Bdeb12u1%2B202612031752_all.deb"
+        }
+      },
+      "imported_at": "2026-12-03T19:07:50+00:00",
+      "registry_revision": "7d0f340195b4b969a9c30b440f1ab39371be421eb0d3c6326041217febd39e0d",
+      "source": {
+        "asset_id": 828609811,
+        "asset_url": "https://github.com/bareboat-necessities/xtide-nearest/releases/download/debian-v1.0.1/xtide-nearest-src_1.0.1-1%2Bdeb12u1%2B202612031752_all.deb",
+        "commit": "0c0a96f561578fe335c7bfc0ca2775d385f0ba44",
+        "release_id": 468214499,
+        "repository": "https://github.com/bareboat-necessities/xtide-nearest",
+        "repository_id": 1140198004,
+        "tag": "debian-v1.0.1"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "xtide-nearest_1.0.1-1+deb13u1+202612031752_amd64.deb",
+        "package": "xtide-nearest",
+        "sha256": "2f923deaa8b1af61dccfb6263f658779e0069e4b7517f2e17a2375bfd82a21ac",
+        "size": 401036,
+        "suite": "trixie",
+        "version": "1.0.1-1+deb13u1+202612031752"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828616924,
+          "name": "xtide-nearest_1.0.1-1+deb13u1+202612031752_amd64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/xtide-nearest_1.0.1-1%2Bdeb13u1%2B202612031752_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T19:07:50+00:00",
+      "registry_revision": "7d0f340195b4b969a9c30b440f1ab39371be421eb0d3c6326041217febd39e0d",
+      "source": {
+        "asset_id": 828611545,
+        "asset_url": "https://github.com/bareboat-necessities/xtide-nearest/releases/download/debian-v1.0.1/xtide-nearest_1.0.1-1%2Bdeb13u1%2B202612031752_amd64.deb",
+        "commit": "0c0a96f561578fe335c7bfc0ca2775d385f0ba44",
+        "release_id": 468214499,
+        "repository": "https://github.com/bareboat-necessities/xtide-nearest",
+        "repository_id": 1140198004,
+        "tag": "debian-v1.0.1"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "xtide-nearest_1.0.1-1+deb13u1+202612031752_arm64.deb",
+        "package": "xtide-nearest",
+        "sha256": "0429a26e78dd46bba6121c331af31c2afb1f9e18905fa421dc286070e3641270",
+        "size": 339232,
+        "suite": "trixie",
+        "version": "1.0.1-1+deb13u1+202612031752"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828616973,
+          "name": "xtide-nearest_1.0.1-1+deb13u1+202612031752_arm64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/xtide-nearest_1.0.1-1%2Bdeb13u1%2B202612031752_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T19:07:50+00:00",
+      "registry_revision": "7d0f340195b4b969a9c30b440f1ab39371be421eb0d3c6326041217febd39e0d",
+      "source": {
+        "asset_id": 828611947,
+        "asset_url": "https://github.com/bareboat-necessities/xtide-nearest/releases/download/debian-v1.0.1/xtide-nearest_1.0.1-1%2Bdeb13u1%2B202612031752_arm64.deb",
+        "commit": "0c0a96f561578fe335c7bfc0ca2775d385f0ba44",
+        "release_id": 468214499,
+        "repository": "https://github.com/bareboat-necessities/xtide-nearest",
+        "repository_id": 1140198004,
+        "tag": "debian-v1.0.1"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "xtide-nearest_1.0.1-1+deb13u1+202612031752_armhf.deb",
+        "package": "xtide-nearest",
+        "sha256": "ef6a6bc48d450846cd904446810341337b50d855a0192f85fc531daef037a890",
+        "size": 336044,
+        "suite": "trixie",
+        "version": "1.0.1-1+deb13u1+202612031752"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828617030,
+          "name": "xtide-nearest_1.0.1-1+deb13u1+202612031752_armhf.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/xtide-nearest_1.0.1-1%2Bdeb13u1%2B202612031752_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-03T19:07:50+00:00",
+      "registry_revision": "7d0f340195b4b969a9c30b440f1ab39371be421eb0d3c6326041217febd39e0d",
+      "source": {
+        "asset_id": 828612314,
+        "asset_url": "https://github.com/bareboat-necessities/xtide-nearest/releases/download/debian-v1.0.1/xtide-nearest_1.0.1-1%2Bdeb13u1%2B202612031752_armhf.deb",
+        "commit": "0c0a96f561578fe335c7bfc0ca2775d385f0ba44",
+        "release_id": 468214499,
+        "repository": "https://github.com/bareboat-necessities/xtide-nearest",
+        "repository_id": 1140198004,
+        "tag": "debian-v1.0.1"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "xtide-nearest-src_1.0.1-1+deb13u1+202612031752_all.deb",
+        "package": "xtide-nearest-src",
+        "sha256": "5dd90b4239fb131334ffd35acdfe4573cb229f70dc5c4634d8cbb27f1a8ad391",
+        "size": 897540,
+        "suite": "trixie",
+        "version": "1.0.1-1+deb13u1+202612031752"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828617086,
+          "name": "xtide-nearest-src_1.0.1-1+deb13u1+202612031752_all.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/xtide-nearest-src_1.0.1-1%2Bdeb13u1%2B202612031752_all.deb"
+        }
+      },
+      "imported_at": "2026-12-03T19:07:50+00:00",
+      "registry_revision": "7d0f340195b4b969a9c30b440f1ab39371be421eb0d3c6326041217febd39e0d",
+      "source": {
+        "asset_id": 828609894,
+        "asset_url": "https://github.com/bareboat-necessities/xtide-nearest/releases/download/debian-v1.0.1/xtide-nearest-src_1.0.1-1%2Bdeb13u1%2B202612031752_all.deb",
+        "commit": "0c0a96f561578fe335c7bfc0ca2775d385f0ba44",
+        "release_id": 468214499,
+        "repository": "https://github.com/bareboat-necessities/xtide-nearest",
+        "repository_id": 1140198004,
+        "tag": "debian-v1.0.1"
+      }
     }
   ],
   "owners": {
@@ -3928,7 +4184,9 @@
     "stdcdec": 1482504670,
     "stdcdec-src": 1482504670,
     "twofing": 401524335,
-    "twofing-src": 401524335
+    "twofing-src": 401524335,
+    "xtide-nearest": 1140198004,
+    "xtide-nearest-src": 1140198004
   },
   "registry_revision": "7d0f340195b4b969a9c30b440f1ab39371be421eb0d3c6326041217febd39e0d",
   "schema": 1
