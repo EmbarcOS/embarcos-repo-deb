@@ -17,6 +17,10 @@
     "https://github.com/bareboat-necessities/evdev-right-click-emulation": {
       "id": 303191244,
       "packages": ["evdev-rce", "evdev-rce-src"]
+    },
+    "https://github.com/bareboat-necessities/kplex": {
+      "id": 309329478,
+      "packages": ["kplex", "kplex-src"]
     }
   },
   "ownership_transfers": {},

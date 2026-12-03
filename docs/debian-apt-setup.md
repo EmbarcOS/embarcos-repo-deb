@@ -93,4 +93,6 @@ Run `apt-cache policy onboard-cpp` to check the candidate version and its
 repository. The install commands also accept `openbox-budgie`,
 `openbox-budgie-session`, `twofing`, and `evdev-rce`. The corresponding
 source packages are `openbox-budgie-src`, `onboard-cpp-src`, `twofing-src`,
-and `evdev-rce-src`.
+and `evdev-rce-src`. Once the advertised kplex release is mirrored,
+`apt-cache policy kplex` shows the version available to install. The matching
+source package is `kplex-src`.
