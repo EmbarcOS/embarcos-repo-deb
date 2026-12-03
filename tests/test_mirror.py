@@ -191,6 +191,7 @@ class MirrorTests(unittest.TestCase):
             "bareboat-necessities/onboard-cpp": 1475070780,
             "bareboat-necessities/twofing": 401524335,
             "bareboat-necessities/evdev-right-click-emulation": 303191244,
+            "bareboat-necessities/kplex": 309329478,
         })
         scratch = self.root / "repositories.txt"
         for text in ("https://evil.example/acme/boat\n", "https://github.com/acme/boat?x=y\n",
