@@ -10,3 +10,4 @@ https://github.com/bareboat-necessities/lightning-detect
 https://github.com/bareboat-necessities/i2c-scan
 https://github.com/bareboat-necessities/xtide-nearest
 https://github.com/bareboat-necessities/pc-navtex
+https://github.com/bareboat-necessities/stdcdec
