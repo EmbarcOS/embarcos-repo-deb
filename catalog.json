@@ -4159,6 +4159,262 @@
         "repository_id": 1140198004,
         "tag": "debian-v1.0.1"
       }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "noaa-apt_1.4.1-3+deb12u1+202612031825_amd64.deb",
+        "package": "noaa-apt",
+        "sha256": "56520a0a7708263b74c82e9016ada96e066b53b4e72356a8a8b2ba8ced3172cb",
+        "size": 36094168,
+        "suite": "bookworm",
+        "version": "1.4.1-3+deb12u1+202612031825"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828728073,
+          "name": "noaa-apt_1.4.1-3+deb12u1+202612031825_amd64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/noaa-apt_1.4.1-3%2Bdeb12u1%2B202612031825_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T19:39:19+00:00",
+      "registry_revision": "ccd16ef084c83e66101261521c82f865aec446e1fb6cf470113c26fb34f71f50",
+      "source": {
+        "asset_id": 828699890,
+        "asset_url": "https://github.com/bareboat-necessities/noaa-apt/releases/download/v1.4.1-3/noaa-apt_1.4.1-3%2Bdeb12u1%2B202612031825_amd64.deb",
+        "commit": "9d62ac86e923e53b821a5684e95ec78d16604b53",
+        "release_id": 468242707,
+        "repository": "https://github.com/bareboat-necessities/noaa-apt",
+        "repository_id": 321409029,
+        "tag": "v1.4.1-3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "noaa-apt_1.4.1-3+deb12u1+202612031825_arm64.deb",
+        "package": "noaa-apt",
+        "sha256": "6a3f9ef9a4283b23843994e8a92f9ce8cc736f20f757fd67b632b19a79ede6af",
+        "size": 35888608,
+        "suite": "bookworm",
+        "version": "1.4.1-3+deb12u1+202612031825"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828728237,
+          "name": "noaa-apt_1.4.1-3+deb12u1+202612031825_arm64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/noaa-apt_1.4.1-3%2Bdeb12u1%2B202612031825_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T19:39:19+00:00",
+      "registry_revision": "ccd16ef084c83e66101261521c82f865aec446e1fb6cf470113c26fb34f71f50",
+      "source": {
+        "asset_id": 828700172,
+        "asset_url": "https://github.com/bareboat-necessities/noaa-apt/releases/download/v1.4.1-3/noaa-apt_1.4.1-3%2Bdeb12u1%2B202612031825_arm64.deb",
+        "commit": "9d62ac86e923e53b821a5684e95ec78d16604b53",
+        "release_id": 468242707,
+        "repository": "https://github.com/bareboat-necessities/noaa-apt",
+        "repository_id": 321409029,
+        "tag": "v1.4.1-3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "noaa-apt_1.4.1-3+deb12u1+202612031825_armhf.deb",
+        "package": "noaa-apt",
+        "sha256": "cfea36661eee4d21039c751a3c588fcab2d7f0cfc59d9957dcc2b4795e39638f",
+        "size": 35849708,
+        "suite": "bookworm",
+        "version": "1.4.1-3+deb12u1+202612031825"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828728384,
+          "name": "noaa-apt_1.4.1-3+deb12u1+202612031825_armhf.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/noaa-apt_1.4.1-3%2Bdeb12u1%2B202612031825_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-03T19:39:19+00:00",
+      "registry_revision": "ccd16ef084c83e66101261521c82f865aec446e1fb6cf470113c26fb34f71f50",
+      "source": {
+        "asset_id": 828700526,
+        "asset_url": "https://github.com/bareboat-necessities/noaa-apt/releases/download/v1.4.1-3/noaa-apt_1.4.1-3%2Bdeb12u1%2B202612031825_armhf.deb",
+        "commit": "9d62ac86e923e53b821a5684e95ec78d16604b53",
+        "release_id": 468242707,
+        "repository": "https://github.com/bareboat-necessities/noaa-apt",
+        "repository_id": 321409029,
+        "tag": "v1.4.1-3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "noaa-apt-src_1.4.1-3+deb12u1+202612031825_all.deb",
+        "package": "noaa-apt-src",
+        "sha256": "b0decfd2a091be3eae5c57ef780e42e2a4e89c4d2cb1f2376a677f9ec9e57a59",
+        "size": 102951452,
+        "suite": "bookworm",
+        "version": "1.4.1-3+deb12u1+202612031825"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828728520,
+          "name": "noaa-apt-src_1.4.1-3+deb12u1+202612031825_all.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/noaa-apt-src_1.4.1-3%2Bdeb12u1%2B202612031825_all.deb"
+        }
+      },
+      "imported_at": "2026-12-03T19:39:19+00:00",
+      "registry_revision": "ccd16ef084c83e66101261521c82f865aec446e1fb6cf470113c26fb34f71f50",
+      "source": {
+        "asset_id": 828698936,
+        "asset_url": "https://github.com/bareboat-necessities/noaa-apt/releases/download/v1.4.1-3/noaa-apt-src_1.4.1-3%2Bdeb12u1%2B202612031825_all.deb",
+        "commit": "9d62ac86e923e53b821a5684e95ec78d16604b53",
+        "release_id": 468242707,
+        "repository": "https://github.com/bareboat-necessities/noaa-apt",
+        "repository_id": 321409029,
+        "tag": "v1.4.1-3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "noaa-apt_1.4.1-3+deb13u1+202612031825_amd64.deb",
+        "package": "noaa-apt",
+        "sha256": "47f071901eeba4235fed9f7d5d38bca6d28f78f317cf903b915a420cbeff673f",
+        "size": 36150528,
+        "suite": "trixie",
+        "version": "1.4.1-3+deb13u1+202612031825"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828728750,
+          "name": "noaa-apt_1.4.1-3+deb13u1+202612031825_amd64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/noaa-apt_1.4.1-3%2Bdeb13u1%2B202612031825_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T19:39:19+00:00",
+      "registry_revision": "ccd16ef084c83e66101261521c82f865aec446e1fb6cf470113c26fb34f71f50",
+      "source": {
+        "asset_id": 828701014,
+        "asset_url": "https://github.com/bareboat-necessities/noaa-apt/releases/download/v1.4.1-3/noaa-apt_1.4.1-3%2Bdeb13u1%2B202612031825_amd64.deb",
+        "commit": "9d62ac86e923e53b821a5684e95ec78d16604b53",
+        "release_id": 468242707,
+        "repository": "https://github.com/bareboat-necessities/noaa-apt",
+        "repository_id": 321409029,
+        "tag": "v1.4.1-3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "noaa-apt_1.4.1-3+deb13u1+202612031825_arm64.deb",
+        "package": "noaa-apt",
+        "sha256": "525d7f91b1314c6cdc9176263626e342d58b07f8922b8a9e0bba4e85213b7321",
+        "size": 35935720,
+        "suite": "trixie",
+        "version": "1.4.1-3+deb13u1+202612031825"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828728889,
+          "name": "noaa-apt_1.4.1-3+deb13u1+202612031825_arm64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/noaa-apt_1.4.1-3%2Bdeb13u1%2B202612031825_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T19:39:19+00:00",
+      "registry_revision": "ccd16ef084c83e66101261521c82f865aec446e1fb6cf470113c26fb34f71f50",
+      "source": {
+        "asset_id": 828701300,
+        "asset_url": "https://github.com/bareboat-necessities/noaa-apt/releases/download/v1.4.1-3/noaa-apt_1.4.1-3%2Bdeb13u1%2B202612031825_arm64.deb",
+        "commit": "9d62ac86e923e53b821a5684e95ec78d16604b53",
+        "release_id": 468242707,
+        "repository": "https://github.com/bareboat-necessities/noaa-apt",
+        "repository_id": 321409029,
+        "tag": "v1.4.1-3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "noaa-apt_1.4.1-3+deb13u1+202612031825_armhf.deb",
+        "package": "noaa-apt",
+        "sha256": "856540411f6cd82dc425c82fb28f54edee0405990f1d1c4f64f55d41d2f05bf2",
+        "size": 35911276,
+        "suite": "trixie",
+        "version": "1.4.1-3+deb13u1+202612031825"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828728996,
+          "name": "noaa-apt_1.4.1-3+deb13u1+202612031825_armhf.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/noaa-apt_1.4.1-3%2Bdeb13u1%2B202612031825_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-03T19:39:19+00:00",
+      "registry_revision": "ccd16ef084c83e66101261521c82f865aec446e1fb6cf470113c26fb34f71f50",
+      "source": {
+        "asset_id": 828701627,
+        "asset_url": "https://github.com/bareboat-necessities/noaa-apt/releases/download/v1.4.1-3/noaa-apt_1.4.1-3%2Bdeb13u1%2B202612031825_armhf.deb",
+        "commit": "9d62ac86e923e53b821a5684e95ec78d16604b53",
+        "release_id": 468242707,
+        "repository": "https://github.com/bareboat-necessities/noaa-apt",
+        "repository_id": 321409029,
+        "tag": "v1.4.1-3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "noaa-apt-src_1.4.1-3+deb13u1+202612031825_all.deb",
+        "package": "noaa-apt-src",
+        "sha256": "12826f65e1cb95e0d9c83dae9d9ae2832a87b4e9e2f9132fec7e669606d07fc5",
+        "size": 102951456,
+        "suite": "trixie",
+        "version": "1.4.1-3+deb13u1+202612031825"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828729098,
+          "name": "noaa-apt-src_1.4.1-3+deb13u1+202612031825_all.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/noaa-apt-src_1.4.1-3%2Bdeb13u1%2B202612031825_all.deb"
+        }
+      },
+      "imported_at": "2026-12-03T19:39:19+00:00",
+      "registry_revision": "ccd16ef084c83e66101261521c82f865aec446e1fb6cf470113c26fb34f71f50",
+      "source": {
+        "asset_id": 828699251,
+        "asset_url": "https://github.com/bareboat-necessities/noaa-apt/releases/download/v1.4.1-3/noaa-apt-src_1.4.1-3%2Bdeb13u1%2B202612031825_all.deb",
+        "commit": "9d62ac86e923e53b821a5684e95ec78d16604b53",
+        "release_id": 468242707,
+        "repository": "https://github.com/bareboat-necessities/noaa-apt",
+        "repository_id": 321409029,
+        "tag": "v1.4.1-3"
+      }
     }
   ],
   "owners": {
@@ -4172,6 +4428,8 @@
     "kplex-src": 309329478,
     "lightning-detect": 1482422592,
     "lightning-detect-src": 1482422592,
+    "noaa-apt": 321409029,
+    "noaa-apt-src": 321409029,
     "onboard-cpp": 1475070780,
     "onboard-cpp-src": 1475070780,
     "openbox-budgie": 1478584703,
@@ -4188,6 +4446,6 @@
     "xtide-nearest": 1140198004,
     "xtide-nearest-src": 1140198004
   },
-  "registry_revision": "7d0f340195b4b969a9c30b440f1ab39371be421eb0d3c6326041217febd39e0d",
+  "registry_revision": "ccd16ef084c83e66101261521c82f865aec446e1fb6cf470113c26fb34f71f50",
   "schema": 1
 }
