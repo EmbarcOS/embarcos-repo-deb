@@ -37,6 +37,10 @@
     "https://github.com/bareboat-necessities/i2c-scan": {
       "id": 1482435495,
       "packages": ["i2c-scan", "i2c-scan-src"]
+    },
+    "https://github.com/bareboat-necessities/xtide-nearest": {
+      "id": 1140198004,
+      "packages": ["xtide-nearest", "xtide-nearest-src"]
     }
   },
   "ownership_transfers": {},

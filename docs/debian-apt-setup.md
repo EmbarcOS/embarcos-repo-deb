@@ -101,3 +101,4 @@ repository. Use these package names with `apt install` or `apt-get install`.
 | kplex | `kplex` | `kplex-src` |
 | modbus-wind | `sen0658-pc` | `sen0658-pc-src` |
 | dist2land | `dist2land` | `dist2land-src` |
+| xtide-nearest | `xtide-nearest` | `xtide-nearest-src` |

@@ -8,3 +8,4 @@ https://github.com/bareboat-necessities/modbus-wind
 https://github.com/bareboat-necessities/dist2land
 https://github.com/bareboat-necessities/lightning-detect
 https://github.com/bareboat-necessities/i2c-scan
+https://github.com/bareboat-necessities/xtide-nearest
