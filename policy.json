@@ -21,6 +21,10 @@
     "https://github.com/bareboat-necessities/kplex": {
       "id": 309329478,
       "packages": ["kplex", "kplex-src"]
+    },
+    "https://github.com/bareboat-necessities/lightning-detect": {
+      "id": 1482422592,
+      "packages": ["lightning-detect", "lightning-detect-src"]
     }
   },
   "ownership_transfers": {},
