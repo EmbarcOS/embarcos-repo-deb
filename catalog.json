@@ -449,7 +449,7 @@
       }
     },
     {
-      "active": true,
+      "active": false,
       "binary": {
         "architecture": "all",
         "asset": "onboard-cpp-src_0.4.3+deb12u1+202612022012_all.deb",
@@ -481,7 +481,7 @@
       }
     },
     {
-      "active": true,
+      "active": false,
       "binary": {
         "architecture": "all",
         "asset": "onboard-cpp-src_0.4.3+deb13u1+202612022012_all.deb",
@@ -513,7 +513,7 @@
       }
     },
     {
-      "active": true,
+      "active": false,
       "binary": {
         "architecture": "amd64",
         "asset": "onboard-cpp_0.4.3+deb12u1+202612022012_amd64.deb",
@@ -545,7 +545,7 @@
       }
     },
     {
-      "active": true,
+      "active": false,
       "binary": {
         "architecture": "arm64",
         "asset": "onboard-cpp_0.4.3+deb12u1+202612022012_arm64.deb",
@@ -577,7 +577,7 @@
       }
     },
     {
-      "active": true,
+      "active": false,
       "binary": {
         "architecture": "armhf",
         "asset": "onboard-cpp_0.4.3+deb12u1+202612022012_armhf.deb",
@@ -609,7 +609,7 @@
       }
     },
     {
-      "active": true,
+      "active": false,
       "binary": {
         "architecture": "amd64",
         "asset": "onboard-cpp_0.4.3+deb13u1+202612022012_amd64.deb",
@@ -641,7 +641,7 @@
       }
     },
     {
-      "active": true,
+      "active": false,
       "binary": {
         "architecture": "arm64",
         "asset": "onboard-cpp_0.4.3+deb13u1+202612022012_arm64.deb",
@@ -673,7 +673,7 @@
       }
     },
     {
-      "active": true,
+      "active": false,
       "binary": {
         "architecture": "armhf",
         "asset": "onboard-cpp_0.4.3+deb13u1+202612022012_armhf.deb",
@@ -2111,9 +2111,779 @@
         "repository_id": 309329478,
         "tag": "v1.4.1.6"
       }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "onboard-cpp-src_0.4.4+deb12u1+202612031558_all.deb",
+        "package": "onboard-cpp-src",
+        "sha256": "2be355c2fcddd71503fc993de5147cf03bc3bf95ac25d47a65d4c8d2e04dbe2c",
+        "size": 5052492,
+        "suite": "bookworm",
+        "version": "0.4.4+deb12u1+202612031558"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828218858,
+          "name": "onboard-cpp-src_0.4.4+deb12u1+202612031558_all.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/onboard-cpp-src_0.4.4%2Bdeb12u1%2B202612031558_all.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:19:54+00:00",
+      "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
+      "source": {
+        "asset_id": 828023489,
+        "asset_url": "https://github.com/bareboat-necessities/onboard-cpp/releases/download/v0.4.4/onboard-cpp-src_0.4.4%2Bdeb12u1%2B202612031558_all.deb",
+        "commit": "630d03ec2ffad3b8eb9ce0bafc6c132b406293c2",
+        "release_id": 468028825,
+        "repository": "https://github.com/bareboat-necessities/onboard-cpp",
+        "repository_id": 1475070780,
+        "tag": "v0.4.4"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "onboard-cpp-src_0.4.4+deb13u1+202612031558_all.deb",
+        "package": "onboard-cpp-src",
+        "sha256": "2588e2401d6129068092cb650e239cd9c74b1b931f9c82e1a13ea09f8c300b2d",
+        "size": 5052480,
+        "suite": "trixie",
+        "version": "0.4.4+deb13u1+202612031558"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828218933,
+          "name": "onboard-cpp-src_0.4.4+deb13u1+202612031558_all.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/onboard-cpp-src_0.4.4%2Bdeb13u1%2B202612031558_all.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:19:54+00:00",
+      "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
+      "source": {
+        "asset_id": 828023547,
+        "asset_url": "https://github.com/bareboat-necessities/onboard-cpp/releases/download/v0.4.4/onboard-cpp-src_0.4.4%2Bdeb13u1%2B202612031558_all.deb",
+        "commit": "630d03ec2ffad3b8eb9ce0bafc6c132b406293c2",
+        "release_id": 468028825,
+        "repository": "https://github.com/bareboat-necessities/onboard-cpp",
+        "repository_id": 1475070780,
+        "tag": "v0.4.4"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "onboard-cpp_0.4.4+deb12u1+202612031558_amd64.deb",
+        "package": "onboard-cpp",
+        "sha256": "627c540bf94eed7d9d794c578c53cc638bbb5ad101f468353b22b5aa2c9ee322",
+        "size": 5569708,
+        "suite": "bookworm",
+        "version": "0.4.4+deb12u1+202612031558"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828218998,
+          "name": "onboard-cpp_0.4.4+deb12u1+202612031558_amd64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/onboard-cpp_0.4.4%2Bdeb12u1%2B202612031558_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:19:54+00:00",
+      "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
+      "source": {
+        "asset_id": 828023852,
+        "asset_url": "https://github.com/bareboat-necessities/onboard-cpp/releases/download/v0.4.4/onboard-cpp_0.4.4%2Bdeb12u1%2B202612031558_amd64.deb",
+        "commit": "630d03ec2ffad3b8eb9ce0bafc6c132b406293c2",
+        "release_id": 468028825,
+        "repository": "https://github.com/bareboat-necessities/onboard-cpp",
+        "repository_id": 1475070780,
+        "tag": "v0.4.4"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "onboard-cpp_0.4.4+deb12u1+202612031558_arm64.deb",
+        "package": "onboard-cpp",
+        "sha256": "843e89862a2118d6a438b4a668a5a4645f055055ff89464b0c3d227d20c7555c",
+        "size": 5530948,
+        "suite": "bookworm",
+        "version": "0.4.4+deb12u1+202612031558"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828219077,
+          "name": "onboard-cpp_0.4.4+deb12u1+202612031558_arm64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/onboard-cpp_0.4.4%2Bdeb12u1%2B202612031558_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:19:54+00:00",
+      "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
+      "source": {
+        "asset_id": 828024006,
+        "asset_url": "https://github.com/bareboat-necessities/onboard-cpp/releases/download/v0.4.4/onboard-cpp_0.4.4%2Bdeb12u1%2B202612031558_arm64.deb",
+        "commit": "630d03ec2ffad3b8eb9ce0bafc6c132b406293c2",
+        "release_id": 468028825,
+        "repository": "https://github.com/bareboat-necessities/onboard-cpp",
+        "repository_id": 1475070780,
+        "tag": "v0.4.4"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "onboard-cpp_0.4.4+deb12u1+202612031558_armhf.deb",
+        "package": "onboard-cpp",
+        "sha256": "58cee36ca1d0c2530437ada3d2fc2474a6f2588e3656e9915f00c24e40a03fb0",
+        "size": 5417676,
+        "suite": "bookworm",
+        "version": "0.4.4+deb12u1+202612031558"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828219145,
+          "name": "onboard-cpp_0.4.4+deb12u1+202612031558_armhf.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/onboard-cpp_0.4.4%2Bdeb12u1%2B202612031558_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:19:54+00:00",
+      "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
+      "source": {
+        "asset_id": 828024192,
+        "asset_url": "https://github.com/bareboat-necessities/onboard-cpp/releases/download/v0.4.4/onboard-cpp_0.4.4%2Bdeb12u1%2B202612031558_armhf.deb",
+        "commit": "630d03ec2ffad3b8eb9ce0bafc6c132b406293c2",
+        "release_id": 468028825,
+        "repository": "https://github.com/bareboat-necessities/onboard-cpp",
+        "repository_id": 1475070780,
+        "tag": "v0.4.4"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "onboard-cpp_0.4.4+deb13u1+202612031558_amd64.deb",
+        "package": "onboard-cpp",
+        "sha256": "8081ce57461a6a1e57899afa8f25222cf49961a7d77a9669a2fb482862e32dbf",
+        "size": 5586888,
+        "suite": "trixie",
+        "version": "0.4.4+deb13u1+202612031558"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828219216,
+          "name": "onboard-cpp_0.4.4+deb13u1+202612031558_amd64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/onboard-cpp_0.4.4%2Bdeb13u1%2B202612031558_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:19:54+00:00",
+      "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
+      "source": {
+        "asset_id": 828024595,
+        "asset_url": "https://github.com/bareboat-necessities/onboard-cpp/releases/download/v0.4.4/onboard-cpp_0.4.4%2Bdeb13u1%2B202612031558_amd64.deb",
+        "commit": "630d03ec2ffad3b8eb9ce0bafc6c132b406293c2",
+        "release_id": 468028825,
+        "repository": "https://github.com/bareboat-necessities/onboard-cpp",
+        "repository_id": 1475070780,
+        "tag": "v0.4.4"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "onboard-cpp_0.4.4+deb13u1+202612031558_arm64.deb",
+        "package": "onboard-cpp",
+        "sha256": "fb305421d4ee78522f6851a8eed735393e133a88129378a6fa9b36f2679e3557",
+        "size": 5516396,
+        "suite": "trixie",
+        "version": "0.4.4+deb13u1+202612031558"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828219378,
+          "name": "onboard-cpp_0.4.4+deb13u1+202612031558_arm64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/onboard-cpp_0.4.4%2Bdeb13u1%2B202612031558_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:19:54+00:00",
+      "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
+      "source": {
+        "asset_id": 828024737,
+        "asset_url": "https://github.com/bareboat-necessities/onboard-cpp/releases/download/v0.4.4/onboard-cpp_0.4.4%2Bdeb13u1%2B202612031558_arm64.deb",
+        "commit": "630d03ec2ffad3b8eb9ce0bafc6c132b406293c2",
+        "release_id": 468028825,
+        "repository": "https://github.com/bareboat-necessities/onboard-cpp",
+        "repository_id": 1475070780,
+        "tag": "v0.4.4"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "onboard-cpp_0.4.4+deb13u1+202612031558_armhf.deb",
+        "package": "onboard-cpp",
+        "sha256": "5af0f904618e1fabff1a1920f1d499f72b01f2efaf6c726dce4f02ca3d094358",
+        "size": 5485388,
+        "suite": "trixie",
+        "version": "0.4.4+deb13u1+202612031558"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828219460,
+          "name": "onboard-cpp_0.4.4+deb13u1+202612031558_armhf.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/onboard-cpp_0.4.4%2Bdeb13u1%2B202612031558_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:19:54+00:00",
+      "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
+      "source": {
+        "asset_id": 828024898,
+        "asset_url": "https://github.com/bareboat-necessities/onboard-cpp/releases/download/v0.4.4/onboard-cpp_0.4.4%2Bdeb13u1%2B202612031558_armhf.deb",
+        "commit": "630d03ec2ffad3b8eb9ce0bafc6c132b406293c2",
+        "release_id": 468028825,
+        "repository": "https://github.com/bareboat-necessities/onboard-cpp",
+        "repository_id": 1475070780,
+        "tag": "v0.4.4"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "sen0658-pc-src_0.3.3+deb12u1+202612031656_all.deb",
+        "package": "sen0658-pc-src",
+        "sha256": "8f2dfbdc9f0ef35dc8e43e4d12350b953d2718cca9ffb91208b6e310834d9148",
+        "size": 632800,
+        "suite": "bookworm",
+        "version": "0.3.3+deb12u1+202612031656"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828219569,
+          "name": "sen0658-pc-src_0.3.3+deb12u1+202612031656_all.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/sen0658-pc-src_0.3.3%2Bdeb12u1%2B202612031656_all.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:19:54+00:00",
+      "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
+      "source": {
+        "asset_id": 828162593,
+        "asset_url": "https://github.com/bareboat-necessities/modbus-wind/releases/download/v0.3.3/sen0658-pc-src_0.3.3%2Bdeb12u1%2B202612031656_all.deb",
+        "commit": "509fad6c928de847ed2efd09cd53f38126e55684",
+        "release_id": 468072896,
+        "repository": "https://github.com/bareboat-necessities/modbus-wind",
+        "repository_id": 1256711878,
+        "tag": "v0.3.3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "sen0658-pc_0.3.3+deb12u1+202612031656_amd64.deb",
+        "package": "sen0658-pc",
+        "sha256": "618bb48119ac95fa9d90f44d0e72e1adbb8113e5cec26e6b266b4e2bd001d8fd",
+        "size": 26740,
+        "suite": "bookworm",
+        "version": "0.3.3+deb12u1+202612031656"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828219602,
+          "name": "sen0658-pc_0.3.3+deb12u1+202612031656_amd64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/sen0658-pc_0.3.3%2Bdeb12u1%2B202612031656_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:19:54+00:00",
+      "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
+      "source": {
+        "asset_id": 828163218,
+        "asset_url": "https://github.com/bareboat-necessities/modbus-wind/releases/download/v0.3.3/sen0658-pc_0.3.3%2Bdeb12u1%2B202612031656_amd64.deb",
+        "commit": "509fad6c928de847ed2efd09cd53f38126e55684",
+        "release_id": 468072896,
+        "repository": "https://github.com/bareboat-necessities/modbus-wind",
+        "repository_id": 1256711878,
+        "tag": "v0.3.3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "sen0658-pc_0.3.3+deb12u1+202612031656_arm64.deb",
+        "package": "sen0658-pc",
+        "sha256": "8e318f650ef1b0dc432c3caadb91d3daaa9d8437bfe9abe86a0f46cfd7749169",
+        "size": 24328,
+        "suite": "bookworm",
+        "version": "0.3.3+deb12u1+202612031656"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828219664,
+          "name": "sen0658-pc_0.3.3+deb12u1+202612031656_arm64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/sen0658-pc_0.3.3%2Bdeb12u1%2B202612031656_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:19:54+00:00",
+      "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
+      "source": {
+        "asset_id": 828163492,
+        "asset_url": "https://github.com/bareboat-necessities/modbus-wind/releases/download/v0.3.3/sen0658-pc_0.3.3%2Bdeb12u1%2B202612031656_arm64.deb",
+        "commit": "509fad6c928de847ed2efd09cd53f38126e55684",
+        "release_id": 468072896,
+        "repository": "https://github.com/bareboat-necessities/modbus-wind",
+        "repository_id": 1256711878,
+        "tag": "v0.3.3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "sen0658-pc_0.3.3+deb12u1+202612031656_armhf.deb",
+        "package": "sen0658-pc",
+        "sha256": "7f40d71a9a6fb4f20f123c9448e6b2c985047037540e09b818a35288917d9caf",
+        "size": 23780,
+        "suite": "bookworm",
+        "version": "0.3.3+deb12u1+202612031656"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828219805,
+          "name": "sen0658-pc_0.3.3+deb12u1+202612031656_armhf.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/sen0658-pc_0.3.3%2Bdeb12u1%2B202612031656_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:19:54+00:00",
+      "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
+      "source": {
+        "asset_id": 828163757,
+        "asset_url": "https://github.com/bareboat-necessities/modbus-wind/releases/download/v0.3.3/sen0658-pc_0.3.3%2Bdeb12u1%2B202612031656_armhf.deb",
+        "commit": "509fad6c928de847ed2efd09cd53f38126e55684",
+        "release_id": 468072896,
+        "repository": "https://github.com/bareboat-necessities/modbus-wind",
+        "repository_id": 1256711878,
+        "tag": "v0.3.3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "sen0658-pc-src_0.3.3+deb13u1+202612031656_all.deb",
+        "package": "sen0658-pc-src",
+        "sha256": "ad94b834eafe77d8d78f74125147dd6c7de3581b291d4dc9cdec6af93830e118",
+        "size": 632756,
+        "suite": "trixie",
+        "version": "0.3.3+deb13u1+202612031656"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828219854,
+          "name": "sen0658-pc-src_0.3.3+deb13u1+202612031656_all.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/sen0658-pc-src_0.3.3%2Bdeb13u1%2B202612031656_all.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:19:54+00:00",
+      "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
+      "source": {
+        "asset_id": 828162712,
+        "asset_url": "https://github.com/bareboat-necessities/modbus-wind/releases/download/v0.3.3/sen0658-pc-src_0.3.3%2Bdeb13u1%2B202612031656_all.deb",
+        "commit": "509fad6c928de847ed2efd09cd53f38126e55684",
+        "release_id": 468072896,
+        "repository": "https://github.com/bareboat-necessities/modbus-wind",
+        "repository_id": 1256711878,
+        "tag": "v0.3.3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "sen0658-pc_0.3.3+deb13u1+202612031656_amd64.deb",
+        "package": "sen0658-pc",
+        "sha256": "eb39de49c27fd2d084cbf7b88734da435d624af1ec7a527e9adefc7d3bb88187",
+        "size": 27972,
+        "suite": "trixie",
+        "version": "0.3.3+deb13u1+202612031656"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828219920,
+          "name": "sen0658-pc_0.3.3+deb13u1+202612031656_amd64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/sen0658-pc_0.3.3%2Bdeb13u1%2B202612031656_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:19:54+00:00",
+      "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
+      "source": {
+        "asset_id": 828164220,
+        "asset_url": "https://github.com/bareboat-necessities/modbus-wind/releases/download/v0.3.3/sen0658-pc_0.3.3%2Bdeb13u1%2B202612031656_amd64.deb",
+        "commit": "509fad6c928de847ed2efd09cd53f38126e55684",
+        "release_id": 468072896,
+        "repository": "https://github.com/bareboat-necessities/modbus-wind",
+        "repository_id": 1256711878,
+        "tag": "v0.3.3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "sen0658-pc_0.3.3+deb13u1+202612031656_arm64.deb",
+        "package": "sen0658-pc",
+        "sha256": "84022d84c8defa9d4b9d88a51eefa4307e78f898d470ab3c93e879ba985709af",
+        "size": 25140,
+        "suite": "trixie",
+        "version": "0.3.3+deb13u1+202612031656"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828219969,
+          "name": "sen0658-pc_0.3.3+deb13u1+202612031656_arm64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/sen0658-pc_0.3.3%2Bdeb13u1%2B202612031656_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:19:54+00:00",
+      "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
+      "source": {
+        "asset_id": 828164575,
+        "asset_url": "https://github.com/bareboat-necessities/modbus-wind/releases/download/v0.3.3/sen0658-pc_0.3.3%2Bdeb13u1%2B202612031656_arm64.deb",
+        "commit": "509fad6c928de847ed2efd09cd53f38126e55684",
+        "release_id": 468072896,
+        "repository": "https://github.com/bareboat-necessities/modbus-wind",
+        "repository_id": 1256711878,
+        "tag": "v0.3.3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "sen0658-pc_0.3.3+deb13u1+202612031656_armhf.deb",
+        "package": "sen0658-pc",
+        "sha256": "631792a988cfaf8178b0445a38ddb9210003b2d93fd115177a1ee68b93bf2a00",
+        "size": 23960,
+        "suite": "trixie",
+        "version": "0.3.3+deb13u1+202612031656"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828220033,
+          "name": "sen0658-pc_0.3.3+deb13u1+202612031656_armhf.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/sen0658-pc_0.3.3%2Bdeb13u1%2B202612031656_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:19:54+00:00",
+      "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
+      "source": {
+        "asset_id": 828164894,
+        "asset_url": "https://github.com/bareboat-necessities/modbus-wind/releases/download/v0.3.3/sen0658-pc_0.3.3%2Bdeb13u1%2B202612031656_armhf.deb",
+        "commit": "509fad6c928de847ed2efd09cd53f38126e55684",
+        "release_id": 468072896,
+        "repository": "https://github.com/bareboat-necessities/modbus-wind",
+        "repository_id": 1256711878,
+        "tag": "v0.3.3"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "dist2land_0.9.9+deb12u1+202612031700_amd64.deb",
+        "package": "dist2land",
+        "sha256": "7b45dfe68fd7c3d684b685a324a30899b92b4ae916490829c735f5c23783f9e2",
+        "size": 46224,
+        "suite": "bookworm",
+        "version": "0.9.9+deb12u1+202612031700"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828220106,
+          "name": "dist2land_0.9.9+deb12u1+202612031700_amd64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/dist2land_0.9.9%2Bdeb12u1%2B202612031700_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:19:54+00:00",
+      "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
+      "source": {
+        "asset_id": 828194339,
+        "asset_url": "https://github.com/bareboat-necessities/dist2land/releases/download/debian-release-v0.9.9/dist2land_0.9.9%2Bdeb12u1%2B202612031700_amd64.deb",
+        "commit": "8bd14d15c70be8839e3aff0b2b2e8030af021a30",
+        "release_id": 468083400,
+        "repository": "https://github.com/bareboat-necessities/dist2land",
+        "repository_id": 1139887281,
+        "tag": "debian-release-v0.9.9"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "dist2land_0.9.9+deb12u1+202612031700_arm64.deb",
+        "package": "dist2land",
+        "sha256": "2a405ba54ef5f2bfdfbf8b1735bc08ff84663f3341b87bbafe9bdd67e4bb68f3",
+        "size": 41008,
+        "suite": "bookworm",
+        "version": "0.9.9+deb12u1+202612031700"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828220168,
+          "name": "dist2land_0.9.9+deb12u1+202612031700_arm64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/dist2land_0.9.9%2Bdeb12u1%2B202612031700_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:19:54+00:00",
+      "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
+      "source": {
+        "asset_id": 828194624,
+        "asset_url": "https://github.com/bareboat-necessities/dist2land/releases/download/debian-release-v0.9.9/dist2land_0.9.9%2Bdeb12u1%2B202612031700_arm64.deb",
+        "commit": "8bd14d15c70be8839e3aff0b2b2e8030af021a30",
+        "release_id": 468083400,
+        "repository": "https://github.com/bareboat-necessities/dist2land",
+        "repository_id": 1139887281,
+        "tag": "debian-release-v0.9.9"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "dist2land_0.9.9+deb12u1+202612031700_armhf.deb",
+        "package": "dist2land",
+        "sha256": "0589ca5c5cb06cefa02ee9ca563f5fe15d8fb7d72e4be7602991af32fdbbe4a6",
+        "size": 39288,
+        "suite": "bookworm",
+        "version": "0.9.9+deb12u1+202612031700"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828220236,
+          "name": "dist2land_0.9.9+deb12u1+202612031700_armhf.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/dist2land_0.9.9%2Bdeb12u1%2B202612031700_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:19:54+00:00",
+      "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
+      "source": {
+        "asset_id": 828194888,
+        "asset_url": "https://github.com/bareboat-necessities/dist2land/releases/download/debian-release-v0.9.9/dist2land_0.9.9%2Bdeb12u1%2B202612031700_armhf.deb",
+        "commit": "8bd14d15c70be8839e3aff0b2b2e8030af021a30",
+        "release_id": 468083400,
+        "repository": "https://github.com/bareboat-necessities/dist2land",
+        "repository_id": 1139887281,
+        "tag": "debian-release-v0.9.9"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "dist2land-src_0.9.9+deb12u1+202612031700_all.deb",
+        "package": "dist2land-src",
+        "sha256": "643a2af6995f27dcb1b9f7fa30eb348f0fdec8f5322b21fb1b26a736bf268631",
+        "size": 30536,
+        "suite": "bookworm",
+        "version": "0.9.9+deb12u1+202612031700"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828220309,
+          "name": "dist2land-src_0.9.9+deb12u1+202612031700_all.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/dist2land-src_0.9.9%2Bdeb12u1%2B202612031700_all.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:19:54+00:00",
+      "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
+      "source": {
+        "asset_id": 828193791,
+        "asset_url": "https://github.com/bareboat-necessities/dist2land/releases/download/debian-release-v0.9.9/dist2land-src_0.9.9%2Bdeb12u1%2B202612031700_all.deb",
+        "commit": "8bd14d15c70be8839e3aff0b2b2e8030af021a30",
+        "release_id": 468083400,
+        "repository": "https://github.com/bareboat-necessities/dist2land",
+        "repository_id": 1139887281,
+        "tag": "debian-release-v0.9.9"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "dist2land_0.9.9+deb13u1+202612031700_amd64.deb",
+        "package": "dist2land",
+        "sha256": "b5c4702c633e5ff5c46eb664c082256e6b2b75feb7489ff3b39ae938a761491c",
+        "size": 52740,
+        "suite": "trixie",
+        "version": "0.9.9+deb13u1+202612031700"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828220382,
+          "name": "dist2land_0.9.9+deb13u1+202612031700_amd64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/dist2land_0.9.9%2Bdeb13u1%2B202612031700_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:19:54+00:00",
+      "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
+      "source": {
+        "asset_id": 828195353,
+        "asset_url": "https://github.com/bareboat-necessities/dist2land/releases/download/debian-release-v0.9.9/dist2land_0.9.9%2Bdeb13u1%2B202612031700_amd64.deb",
+        "commit": "8bd14d15c70be8839e3aff0b2b2e8030af021a30",
+        "release_id": 468083400,
+        "repository": "https://github.com/bareboat-necessities/dist2land",
+        "repository_id": 1139887281,
+        "tag": "debian-release-v0.9.9"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "dist2land_0.9.9+deb13u1+202612031700_arm64.deb",
+        "package": "dist2land",
+        "sha256": "c321813bd43be06db5e8507b59798a0389fb906cbc85819b4730ce4d1ee145a1",
+        "size": 43672,
+        "suite": "trixie",
+        "version": "0.9.9+deb13u1+202612031700"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828220476,
+          "name": "dist2land_0.9.9+deb13u1+202612031700_arm64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/dist2land_0.9.9%2Bdeb13u1%2B202612031700_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:19:54+00:00",
+      "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
+      "source": {
+        "asset_id": 828195610,
+        "asset_url": "https://github.com/bareboat-necessities/dist2land/releases/download/debian-release-v0.9.9/dist2land_0.9.9%2Bdeb13u1%2B202612031700_arm64.deb",
+        "commit": "8bd14d15c70be8839e3aff0b2b2e8030af021a30",
+        "release_id": 468083400,
+        "repository": "https://github.com/bareboat-necessities/dist2land",
+        "repository_id": 1139887281,
+        "tag": "debian-release-v0.9.9"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "dist2land_0.9.9+deb13u1+202612031700_armhf.deb",
+        "package": "dist2land",
+        "sha256": "383b21beeec462a133c4c4ddfd65255c41ccee6024f0d7bdb5b20f79b8cff32e",
+        "size": 42340,
+        "suite": "trixie",
+        "version": "0.9.9+deb13u1+202612031700"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828220546,
+          "name": "dist2land_0.9.9+deb13u1+202612031700_armhf.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/dist2land_0.9.9%2Bdeb13u1%2B202612031700_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:19:54+00:00",
+      "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
+      "source": {
+        "asset_id": 828195783,
+        "asset_url": "https://github.com/bareboat-necessities/dist2land/releases/download/debian-release-v0.9.9/dist2land_0.9.9%2Bdeb13u1%2B202612031700_armhf.deb",
+        "commit": "8bd14d15c70be8839e3aff0b2b2e8030af021a30",
+        "release_id": 468083400,
+        "repository": "https://github.com/bareboat-necessities/dist2land",
+        "repository_id": 1139887281,
+        "tag": "debian-release-v0.9.9"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "dist2land-src_0.9.9+deb13u1+202612031700_all.deb",
+        "package": "dist2land-src",
+        "sha256": "2b5bddf14d105b4ec5e5a294aff56c55a4e6be41824eae1016f624241352ce50",
+        "size": 30528,
+        "suite": "trixie",
+        "version": "0.9.9+deb13u1+202612031700"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828220590,
+          "name": "dist2land-src_0.9.9+deb13u1+202612031700_all.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/dist2land-src_0.9.9%2Bdeb13u1%2B202612031700_all.deb"
+        }
+      },
+      "imported_at": "2026-12-03T17:19:54+00:00",
+      "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
+      "source": {
+        "asset_id": 828193854,
+        "asset_url": "https://github.com/bareboat-necessities/dist2land/releases/download/debian-release-v0.9.9/dist2land-src_0.9.9%2Bdeb13u1%2B202612031700_all.deb",
+        "commit": "8bd14d15c70be8839e3aff0b2b2e8030af021a30",
+        "release_id": 468083400,
+        "repository": "https://github.com/bareboat-necessities/dist2land",
+        "repository_id": 1139887281,
+        "tag": "debian-release-v0.9.9"
+      }
     }
   ],
   "owners": {
+    "dist2land": 1139887281,
+    "dist2land-src": 1139887281,
     "evdev-rce": 303191244,
     "evdev-rce-src": 303191244,
     "kplex": 309329478,
@@ -2123,9 +2893,11 @@
     "openbox-budgie": 1478584703,
     "openbox-budgie-session": 1478584703,
     "openbox-budgie-src": 1478584703,
+    "sen0658-pc": 1256711878,
+    "sen0658-pc-src": 1256711878,
     "twofing": 401524335,
     "twofing-src": 401524335
   },
-  "registry_revision": "87abb360631e3841d5f624f842c463caf3f2469a8864fe7089c72e8a2e77fb1b",
+  "registry_revision": "60ddb48db844af4d48385a42d636f3592148274481f74c95b220a67ea4cab634",
   "schema": 1
 }
