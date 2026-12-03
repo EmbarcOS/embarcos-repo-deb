@@ -3647,6 +3647,262 @@
         "repository_id": 373339051,
         "tag": "v1.0.1"
       }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "stdcdec_0.1.0+deb12u1+202612031814_amd64.deb",
+        "package": "stdcdec",
+        "sha256": "0b8537bbcbf1b0b006b9a337cf278be97e4d38b5d35c32acb0090abff4c3dec1",
+        "size": 88852,
+        "suite": "bookworm",
+        "version": "0.1.0+deb12u1+202612031814"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828467750,
+          "name": "stdcdec_0.1.0+deb12u1+202612031814_amd64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/stdcdec_0.1.0%2Bdeb12u1%2B202612031814_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T18:25:41+00:00",
+      "registry_revision": "7d0f340195b4b969a9c30b440f1ab39371be421eb0d3c6326041217febd39e0d",
+      "source": {
+        "asset_id": 828444836,
+        "asset_url": "https://github.com/bareboat-necessities/stdcdec/releases/download/debian-release-v0.1.0/stdcdec_0.1.0%2Bdeb12u1%2B202612031814_amd64.deb",
+        "commit": "5270fd014ae722ed8258e53788f7e480eb966d62",
+        "release_id": 468160490,
+        "repository": "https://github.com/bareboat-necessities/stdcdec",
+        "repository_id": 1482504670,
+        "tag": "debian-release-v0.1.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "stdcdec_0.1.0+deb12u1+202612031814_arm64.deb",
+        "package": "stdcdec",
+        "sha256": "499c8e4fef117d077be25175260e7f7f03dafa301b1626eec9289c149a3e87b3",
+        "size": 78608,
+        "suite": "bookworm",
+        "version": "0.1.0+deb12u1+202612031814"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828467865,
+          "name": "stdcdec_0.1.0+deb12u1+202612031814_arm64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/stdcdec_0.1.0%2Bdeb12u1%2B202612031814_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T18:25:41+00:00",
+      "registry_revision": "7d0f340195b4b969a9c30b440f1ab39371be421eb0d3c6326041217febd39e0d",
+      "source": {
+        "asset_id": 828445051,
+        "asset_url": "https://github.com/bareboat-necessities/stdcdec/releases/download/debian-release-v0.1.0/stdcdec_0.1.0%2Bdeb12u1%2B202612031814_arm64.deb",
+        "commit": "5270fd014ae722ed8258e53788f7e480eb966d62",
+        "release_id": 468160490,
+        "repository": "https://github.com/bareboat-necessities/stdcdec",
+        "repository_id": 1482504670,
+        "tag": "debian-release-v0.1.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "stdcdec_0.1.0+deb12u1+202612031814_armhf.deb",
+        "package": "stdcdec",
+        "sha256": "4e6335f30fb6fb5e1072f14a074001234477a8fdf6cb433cf0080694d19a3eb4",
+        "size": 78016,
+        "suite": "bookworm",
+        "version": "0.1.0+deb12u1+202612031814"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828467942,
+          "name": "stdcdec_0.1.0+deb12u1+202612031814_armhf.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/stdcdec_0.1.0%2Bdeb12u1%2B202612031814_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-03T18:25:41+00:00",
+      "registry_revision": "7d0f340195b4b969a9c30b440f1ab39371be421eb0d3c6326041217febd39e0d",
+      "source": {
+        "asset_id": 828445296,
+        "asset_url": "https://github.com/bareboat-necessities/stdcdec/releases/download/debian-release-v0.1.0/stdcdec_0.1.0%2Bdeb12u1%2B202612031814_armhf.deb",
+        "commit": "5270fd014ae722ed8258e53788f7e480eb966d62",
+        "release_id": 468160490,
+        "repository": "https://github.com/bareboat-necessities/stdcdec",
+        "repository_id": 1482504670,
+        "tag": "debian-release-v0.1.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "stdcdec-src_0.1.0+deb12u1+202612031814_all.deb",
+        "package": "stdcdec-src",
+        "sha256": "48f85e934482e7bd662ce68ea0c37a8483be7dce9adf2b44701a5b1d3476f24c",
+        "size": 167072,
+        "suite": "bookworm",
+        "version": "0.1.0+deb12u1+202612031814"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 828468022,
+          "name": "stdcdec-src_0.1.0+deb12u1+202612031814_all.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/stdcdec-src_0.1.0%2Bdeb12u1%2B202612031814_all.deb"
+        }
+      },
+      "imported_at": "2026-12-03T18:25:41+00:00",
+      "registry_revision": "7d0f340195b4b969a9c30b440f1ab39371be421eb0d3c6326041217febd39e0d",
+      "source": {
+        "asset_id": 828444378,
+        "asset_url": "https://github.com/bareboat-necessities/stdcdec/releases/download/debian-release-v0.1.0/stdcdec-src_0.1.0%2Bdeb12u1%2B202612031814_all.deb",
+        "commit": "5270fd014ae722ed8258e53788f7e480eb966d62",
+        "release_id": 468160490,
+        "repository": "https://github.com/bareboat-necessities/stdcdec",
+        "repository_id": 1482504670,
+        "tag": "debian-release-v0.1.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "stdcdec_0.1.0+deb13u1+202612031814_amd64.deb",
+        "package": "stdcdec",
+        "sha256": "0fbb8ce04702475eca70187f2c85082e66b286571708e6c689ec299bd022959f",
+        "size": 92904,
+        "suite": "trixie",
+        "version": "0.1.0+deb13u1+202612031814"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828468110,
+          "name": "stdcdec_0.1.0+deb13u1+202612031814_amd64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/stdcdec_0.1.0%2Bdeb13u1%2B202612031814_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T18:25:41+00:00",
+      "registry_revision": "7d0f340195b4b969a9c30b440f1ab39371be421eb0d3c6326041217febd39e0d",
+      "source": {
+        "asset_id": 828445656,
+        "asset_url": "https://github.com/bareboat-necessities/stdcdec/releases/download/debian-release-v0.1.0/stdcdec_0.1.0%2Bdeb13u1%2B202612031814_amd64.deb",
+        "commit": "5270fd014ae722ed8258e53788f7e480eb966d62",
+        "release_id": 468160490,
+        "repository": "https://github.com/bareboat-necessities/stdcdec",
+        "repository_id": 1482504670,
+        "tag": "debian-release-v0.1.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "stdcdec_0.1.0+deb13u1+202612031814_arm64.deb",
+        "package": "stdcdec",
+        "sha256": "a80e9830e254dee3291a5aecf7bc1cbb92b3796bdd9ed9f2a36d95a33b642d84",
+        "size": 81300,
+        "suite": "trixie",
+        "version": "0.1.0+deb13u1+202612031814"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828468184,
+          "name": "stdcdec_0.1.0+deb13u1+202612031814_arm64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/stdcdec_0.1.0%2Bdeb13u1%2B202612031814_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T18:25:41+00:00",
+      "registry_revision": "7d0f340195b4b969a9c30b440f1ab39371be421eb0d3c6326041217febd39e0d",
+      "source": {
+        "asset_id": 828445833,
+        "asset_url": "https://github.com/bareboat-necessities/stdcdec/releases/download/debian-release-v0.1.0/stdcdec_0.1.0%2Bdeb13u1%2B202612031814_arm64.deb",
+        "commit": "5270fd014ae722ed8258e53788f7e480eb966d62",
+        "release_id": 468160490,
+        "repository": "https://github.com/bareboat-necessities/stdcdec",
+        "repository_id": 1482504670,
+        "tag": "debian-release-v0.1.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "stdcdec_0.1.0+deb13u1+202612031814_armhf.deb",
+        "package": "stdcdec",
+        "sha256": "03702c64b444d92585b2b1431941f77861edda398eb2c52f6439508318feff2a",
+        "size": 79928,
+        "suite": "trixie",
+        "version": "0.1.0+deb13u1+202612031814"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828468265,
+          "name": "stdcdec_0.1.0+deb13u1+202612031814_armhf.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/stdcdec_0.1.0%2Bdeb13u1%2B202612031814_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-03T18:25:41+00:00",
+      "registry_revision": "7d0f340195b4b969a9c30b440f1ab39371be421eb0d3c6326041217febd39e0d",
+      "source": {
+        "asset_id": 828446041,
+        "asset_url": "https://github.com/bareboat-necessities/stdcdec/releases/download/debian-release-v0.1.0/stdcdec_0.1.0%2Bdeb13u1%2B202612031814_armhf.deb",
+        "commit": "5270fd014ae722ed8258e53788f7e480eb966d62",
+        "release_id": 468160490,
+        "repository": "https://github.com/bareboat-necessities/stdcdec",
+        "repository_id": 1482504670,
+        "tag": "debian-release-v0.1.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "stdcdec-src_0.1.0+deb13u1+202612031814_all.deb",
+        "package": "stdcdec-src",
+        "sha256": "12bb9d41eede82538bb5d6649421c09ea346c330c7bfb053234eced3bb236832",
+        "size": 167012,
+        "suite": "trixie",
+        "version": "0.1.0+deb13u1+202612031814"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 828468347,
+          "name": "stdcdec-src_0.1.0+deb13u1+202612031814_all.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/stdcdec-src_0.1.0%2Bdeb13u1%2B202612031814_all.deb"
+        }
+      },
+      "imported_at": "2026-12-03T18:25:41+00:00",
+      "registry_revision": "7d0f340195b4b969a9c30b440f1ab39371be421eb0d3c6326041217febd39e0d",
+      "source": {
+        "asset_id": 828444454,
+        "asset_url": "https://github.com/bareboat-necessities/stdcdec/releases/download/debian-release-v0.1.0/stdcdec-src_0.1.0%2Bdeb13u1%2B202612031814_all.deb",
+        "commit": "5270fd014ae722ed8258e53788f7e480eb966d62",
+        "release_id": 468160490,
+        "repository": "https://github.com/bareboat-necessities/stdcdec",
+        "repository_id": 1482504670,
+        "tag": "debian-release-v0.1.0"
+      }
     }
   ],
   "owners": {
@@ -3669,9 +3925,11 @@
     "pc-navtex-src": 373339051,
     "sen0658-pc": 1256711878,
     "sen0658-pc-src": 1256711878,
+    "stdcdec": 1482504670,
+    "stdcdec-src": 1482504670,
     "twofing": 401524335,
     "twofing-src": 401524335
   },
-  "registry_revision": "2a0014e29186d03a062847ce2f20aa5152a8dd76c683808e2dd4415063bfa47e",
+  "registry_revision": "7d0f340195b4b969a9c30b440f1ab39371be421eb0d3c6326041217febd39e0d",
   "schema": 1
 }
