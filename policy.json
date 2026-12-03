@@ -41,6 +41,10 @@
     "https://github.com/bareboat-necessities/xtide-nearest": {
       "id": 1140198004,
       "packages": ["xtide-nearest", "xtide-nearest-src"]
+    },
+    "https://github.com/bareboat-necessities/pc-navtex": {
+      "id": 373339051,
+      "packages": ["pc-navtex", "pc-navtex-src"]
     }
   },
   "ownership_transfers": {},
