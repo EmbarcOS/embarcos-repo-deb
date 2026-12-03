@@ -705,7 +705,7 @@
       }
     },
     {
-      "active": true,
+      "active": false,
       "binary": {
         "architecture": "all",
         "asset": "openbox-budgie-session_0.1.6-1+deb12u1+202612022022_all.deb",
@@ -737,7 +737,7 @@
       }
     },
     {
-      "active": true,
+      "active": false,
       "binary": {
         "architecture": "all",
         "asset": "openbox-budgie-session_0.1.6-1+deb13u1+202612022022_all.deb",
@@ -769,7 +769,7 @@
       }
     },
     {
-      "active": true,
+      "active": false,
       "binary": {
         "architecture": "all",
         "asset": "openbox-budgie-src_0.1.6-1+deb12u1+202612022022_all.deb",
@@ -801,7 +801,7 @@
       }
     },
     {
-      "active": true,
+      "active": false,
       "binary": {
         "architecture": "all",
         "asset": "openbox-budgie-src_0.1.6-1+deb13u1+202612022022_all.deb",
@@ -833,7 +833,7 @@
       }
     },
     {
-      "active": true,
+      "active": false,
       "binary": {
         "architecture": "amd64",
         "asset": "openbox-budgie_0.1.6-1+deb12u1+202612022022_amd64.deb",
@@ -865,7 +865,7 @@
       }
     },
     {
-      "active": true,
+      "active": false,
       "binary": {
         "architecture": "arm64",
         "asset": "openbox-budgie_0.1.6-1+deb12u1+202612022022_arm64.deb",
@@ -897,7 +897,7 @@
       }
     },
     {
-      "active": true,
+      "active": false,
       "binary": {
         "architecture": "armhf",
         "asset": "openbox-budgie_0.1.6-1+deb12u1+202612022022_armhf.deb",
@@ -929,7 +929,7 @@
       }
     },
     {
-      "active": true,
+      "active": false,
       "binary": {
         "architecture": "amd64",
         "asset": "openbox-budgie_0.1.6-1+deb13u1+202612022022_amd64.deb",
@@ -961,7 +961,7 @@
       }
     },
     {
-      "active": true,
+      "active": false,
       "binary": {
         "architecture": "arm64",
         "asset": "openbox-budgie_0.1.6-1+deb13u1+202612022022_arm64.deb",
@@ -993,7 +993,7 @@
       }
     },
     {
-      "active": true,
+      "active": false,
       "binary": {
         "architecture": "armhf",
         "asset": "openbox-budgie_0.1.6-1+deb13u1+202612022022_armhf.deb",
@@ -1535,6 +1535,326 @@
         "repository_id": 303191244,
         "tag": "v1.0.3"
       }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "openbox-budgie-session_0.1.9-1+deb12u1+202612031352_all.deb",
+        "package": "openbox-budgie-session",
+        "sha256": "0142fa8c985f4f1923880201ae0eb0b17d3654de8ad20da46867cf5c55b0eba7",
+        "size": 30560,
+        "suite": "bookworm",
+        "version": "0.1.9-1+deb12u1+202612031352"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 827677411,
+          "name": "openbox-budgie-session_0.1.9-1+deb12u1+202612031352_all.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/openbox-budgie-session_0.1.9-1%2Bdeb12u1%2B202612031352_all.deb"
+        }
+      },
+      "imported_at": "2026-12-03T15:01:07+00:00",
+      "registry_revision": "04ae914207b6f1f767da0036ead87fabf276d9601e74e68579b75366c5b90a84",
+      "source": {
+        "asset_id": 827568934,
+        "asset_url": "https://github.com/bareboat-necessities/openbox-budgie/releases/download/v0.1.9/openbox-budgie-session_0.1.9-1%2Bdeb12u1%2B202612031352_all.deb",
+        "commit": "61e0901215bc0ff744813dc5392aa193beadc2bb",
+        "release_id": 467870100,
+        "repository": "https://github.com/bareboat-necessities/openbox-budgie",
+        "repository_id": 1478584703,
+        "tag": "v0.1.9"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "openbox-budgie-session_0.1.9-1+deb13u1+202612031352_all.deb",
+        "package": "openbox-budgie-session",
+        "sha256": "1209240246e022a03d5147abfd0f3b2de4e167d5d11633db2af5b73ce2edf9e1",
+        "size": 30552,
+        "suite": "trixie",
+        "version": "0.1.9-1+deb13u1+202612031352"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 827677527,
+          "name": "openbox-budgie-session_0.1.9-1+deb13u1+202612031352_all.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/openbox-budgie-session_0.1.9-1%2Bdeb13u1%2B202612031352_all.deb"
+        }
+      },
+      "imported_at": "2026-12-03T15:01:07+00:00",
+      "registry_revision": "04ae914207b6f1f767da0036ead87fabf276d9601e74e68579b75366c5b90a84",
+      "source": {
+        "asset_id": 827569020,
+        "asset_url": "https://github.com/bareboat-necessities/openbox-budgie/releases/download/v0.1.9/openbox-budgie-session_0.1.9-1%2Bdeb13u1%2B202612031352_all.deb",
+        "commit": "61e0901215bc0ff744813dc5392aa193beadc2bb",
+        "release_id": 467870100,
+        "repository": "https://github.com/bareboat-necessities/openbox-budgie",
+        "repository_id": 1478584703,
+        "tag": "v0.1.9"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "openbox-budgie-src_0.1.9-1+deb12u1+202612031352_all.deb",
+        "package": "openbox-budgie-src",
+        "sha256": "ea6ac5961ee0db1d9be7c65bf2bffceed63bcaf3e57372c0dc33e9b728ffb3a4",
+        "size": 486988,
+        "suite": "bookworm",
+        "version": "0.1.9-1+deb12u1+202612031352"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 827677637,
+          "name": "openbox-budgie-src_0.1.9-1+deb12u1+202612031352_all.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/openbox-budgie-src_0.1.9-1%2Bdeb12u1%2B202612031352_all.deb"
+        }
+      },
+      "imported_at": "2026-12-03T15:01:07+00:00",
+      "registry_revision": "04ae914207b6f1f767da0036ead87fabf276d9601e74e68579b75366c5b90a84",
+      "source": {
+        "asset_id": 827569061,
+        "asset_url": "https://github.com/bareboat-necessities/openbox-budgie/releases/download/v0.1.9/openbox-budgie-src_0.1.9-1%2Bdeb12u1%2B202612031352_all.deb",
+        "commit": "61e0901215bc0ff744813dc5392aa193beadc2bb",
+        "release_id": 467870100,
+        "repository": "https://github.com/bareboat-necessities/openbox-budgie",
+        "repository_id": 1478584703,
+        "tag": "v0.1.9"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "openbox-budgie-src_0.1.9-1+deb13u1+202612031352_all.deb",
+        "package": "openbox-budgie-src",
+        "sha256": "8887fb0845cfc7613116b19df92028da0cfb290f457fffa6d52f40c855b2cbfd",
+        "size": 486984,
+        "suite": "trixie",
+        "version": "0.1.9-1+deb13u1+202612031352"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 827677736,
+          "name": "openbox-budgie-src_0.1.9-1+deb13u1+202612031352_all.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/openbox-budgie-src_0.1.9-1%2Bdeb13u1%2B202612031352_all.deb"
+        }
+      },
+      "imported_at": "2026-12-03T15:01:07+00:00",
+      "registry_revision": "04ae914207b6f1f767da0036ead87fabf276d9601e74e68579b75366c5b90a84",
+      "source": {
+        "asset_id": 827569149,
+        "asset_url": "https://github.com/bareboat-necessities/openbox-budgie/releases/download/v0.1.9/openbox-budgie-src_0.1.9-1%2Bdeb13u1%2B202612031352_all.deb",
+        "commit": "61e0901215bc0ff744813dc5392aa193beadc2bb",
+        "release_id": 467870100,
+        "repository": "https://github.com/bareboat-necessities/openbox-budgie",
+        "repository_id": 1478584703,
+        "tag": "v0.1.9"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "openbox-budgie_0.1.9-1+deb12u1+202612031352_amd64.deb",
+        "package": "openbox-budgie",
+        "sha256": "fff117cc0dd7252bcd0b57a49da5dfbeba197088ca10d02b515fd4a9a0891da9",
+        "size": 351612,
+        "suite": "bookworm",
+        "version": "0.1.9-1+deb12u1+202612031352"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 827677874,
+          "name": "openbox-budgie_0.1.9-1+deb12u1+202612031352_amd64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/openbox-budgie_0.1.9-1%2Bdeb12u1%2B202612031352_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T15:01:07+00:00",
+      "registry_revision": "04ae914207b6f1f767da0036ead87fabf276d9601e74e68579b75366c5b90a84",
+      "source": {
+        "asset_id": 827569476,
+        "asset_url": "https://github.com/bareboat-necessities/openbox-budgie/releases/download/v0.1.9/openbox-budgie_0.1.9-1%2Bdeb12u1%2B202612031352_amd64.deb",
+        "commit": "61e0901215bc0ff744813dc5392aa193beadc2bb",
+        "release_id": 467870100,
+        "repository": "https://github.com/bareboat-necessities/openbox-budgie",
+        "repository_id": 1478584703,
+        "tag": "v0.1.9"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "openbox-budgie_0.1.9-1+deb12u1+202612031352_arm64.deb",
+        "package": "openbox-budgie",
+        "sha256": "c9cf933365de0c7b26435a5374cd2fde0fb4feee6c75ccf5989e3e25e78dc255",
+        "size": 329528,
+        "suite": "bookworm",
+        "version": "0.1.9-1+deb12u1+202612031352"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 827677980,
+          "name": "openbox-budgie_0.1.9-1+deb12u1+202612031352_arm64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/openbox-budgie_0.1.9-1%2Bdeb12u1%2B202612031352_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T15:01:07+00:00",
+      "registry_revision": "04ae914207b6f1f767da0036ead87fabf276d9601e74e68579b75366c5b90a84",
+      "source": {
+        "asset_id": 827569548,
+        "asset_url": "https://github.com/bareboat-necessities/openbox-budgie/releases/download/v0.1.9/openbox-budgie_0.1.9-1%2Bdeb12u1%2B202612031352_arm64.deb",
+        "commit": "61e0901215bc0ff744813dc5392aa193beadc2bb",
+        "release_id": 467870100,
+        "repository": "https://github.com/bareboat-necessities/openbox-budgie",
+        "repository_id": 1478584703,
+        "tag": "v0.1.9"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "openbox-budgie_0.1.9-1+deb12u1+202612031352_armhf.deb",
+        "package": "openbox-budgie",
+        "sha256": "456ad6907aead70b601affc8ae9e736112fa5ef849477234874b3b2253a0cbc6",
+        "size": 315616,
+        "suite": "bookworm",
+        "version": "0.1.9-1+deb12u1+202612031352"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 827678084,
+          "name": "openbox-budgie_0.1.9-1+deb12u1+202612031352_armhf.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/openbox-budgie_0.1.9-1%2Bdeb12u1%2B202612031352_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-03T15:01:07+00:00",
+      "registry_revision": "04ae914207b6f1f767da0036ead87fabf276d9601e74e68579b75366c5b90a84",
+      "source": {
+        "asset_id": 827569623,
+        "asset_url": "https://github.com/bareboat-necessities/openbox-budgie/releases/download/v0.1.9/openbox-budgie_0.1.9-1%2Bdeb12u1%2B202612031352_armhf.deb",
+        "commit": "61e0901215bc0ff744813dc5392aa193beadc2bb",
+        "release_id": 467870100,
+        "repository": "https://github.com/bareboat-necessities/openbox-budgie",
+        "repository_id": 1478584703,
+        "tag": "v0.1.9"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "openbox-budgie_0.1.9-1+deb13u1+202612031352_amd64.deb",
+        "package": "openbox-budgie",
+        "sha256": "f615a3feca098efef144470323dc4d07b556acc8d3659da5095d16a080f3ed27",
+        "size": 354052,
+        "suite": "trixie",
+        "version": "0.1.9-1+deb13u1+202612031352"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 827678161,
+          "name": "openbox-budgie_0.1.9-1+deb13u1+202612031352_amd64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/openbox-budgie_0.1.9-1%2Bdeb13u1%2B202612031352_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T15:01:07+00:00",
+      "registry_revision": "04ae914207b6f1f767da0036ead87fabf276d9601e74e68579b75366c5b90a84",
+      "source": {
+        "asset_id": 827569732,
+        "asset_url": "https://github.com/bareboat-necessities/openbox-budgie/releases/download/v0.1.9/openbox-budgie_0.1.9-1%2Bdeb13u1%2B202612031352_amd64.deb",
+        "commit": "61e0901215bc0ff744813dc5392aa193beadc2bb",
+        "release_id": 467870100,
+        "repository": "https://github.com/bareboat-necessities/openbox-budgie",
+        "repository_id": 1478584703,
+        "tag": "v0.1.9"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "openbox-budgie_0.1.9-1+deb13u1+202612031352_arm64.deb",
+        "package": "openbox-budgie",
+        "sha256": "57fa7bc16f5575e14b0d4aa4f09cbda0d97a22225880786019d396a5be81f77a",
+        "size": 333888,
+        "suite": "trixie",
+        "version": "0.1.9-1+deb13u1+202612031352"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 827678261,
+          "name": "openbox-budgie_0.1.9-1+deb13u1+202612031352_arm64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/openbox-budgie_0.1.9-1%2Bdeb13u1%2B202612031352_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-03T15:01:07+00:00",
+      "registry_revision": "04ae914207b6f1f767da0036ead87fabf276d9601e74e68579b75366c5b90a84",
+      "source": {
+        "asset_id": 827569813,
+        "asset_url": "https://github.com/bareboat-necessities/openbox-budgie/releases/download/v0.1.9/openbox-budgie_0.1.9-1%2Bdeb13u1%2B202612031352_arm64.deb",
+        "commit": "61e0901215bc0ff744813dc5392aa193beadc2bb",
+        "release_id": 467870100,
+        "repository": "https://github.com/bareboat-necessities/openbox-budgie",
+        "repository_id": 1478584703,
+        "tag": "v0.1.9"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "openbox-budgie_0.1.9-1+deb13u1+202612031352_armhf.deb",
+        "package": "openbox-budgie",
+        "sha256": "666cf4649caa960a48f8a07c50b2011af9b48844b7087dcfb9c86a4ce7def46f",
+        "size": 319556,
+        "suite": "trixie",
+        "version": "0.1.9-1+deb13u1+202612031352"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 827678354,
+          "name": "openbox-budgie_0.1.9-1+deb13u1+202612031352_armhf.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/openbox-budgie_0.1.9-1%2Bdeb13u1%2B202612031352_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-03T15:01:07+00:00",
+      "registry_revision": "04ae914207b6f1f767da0036ead87fabf276d9601e74e68579b75366c5b90a84",
+      "source": {
+        "asset_id": 827569905,
+        "asset_url": "https://github.com/bareboat-necessities/openbox-budgie/releases/download/v0.1.9/openbox-budgie_0.1.9-1%2Bdeb13u1%2B202612031352_armhf.deb",
+        "commit": "61e0901215bc0ff744813dc5392aa193beadc2bb",
+        "release_id": 467870100,
+        "repository": "https://github.com/bareboat-necessities/openbox-budgie",
+        "repository_id": 1478584703,
+        "tag": "v0.1.9"
+      }
     }
   ],
   "owners": {
@@ -1548,6 +1868,6 @@
     "twofing": 401524335,
     "twofing-src": 401524335
   },
-  "registry_revision": "cc31e2113cac87efb51820e7fefb66a9668c6f4bf0b026f85666b469d578da60",
+  "registry_revision": "04ae914207b6f1f767da0036ead87fabf276d9601e74e68579b75366c5b90a84",
   "schema": 1
 }
