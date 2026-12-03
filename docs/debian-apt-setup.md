@@ -89,10 +89,15 @@ sudo apt-get update --error-on=any
 sudo apt-get install onboard-cpp
 ```
 
-Run `apt-cache policy onboard-cpp` to check the candidate version and its
-repository. The install commands also accept `openbox-budgie`,
-`openbox-budgie-session`, `twofing`, and `evdev-rce`. The corresponding
-source packages are `openbox-budgie-src`, `onboard-cpp-src`, `twofing-src`,
-and `evdev-rce-src`. Once the advertised kplex release is mirrored,
-`apt-cache policy kplex` shows the version available to install. The matching
-source package is `kplex-src`.
+Run `apt-cache policy <package>` to check the candidate version and its
+repository. Use these package names with `apt install` or `apt-get install`.
+
+| Upstream project | Runtime packages | Debian source companion |
+| --- | --- | --- |
+| Openbox Budgie | `openbox-budgie`, `openbox-budgie-session` | `openbox-budgie-src` |
+| Onboard C++ | `onboard-cpp` | `onboard-cpp-src` |
+| Twofing | `twofing` | `twofing-src` |
+| evdev right-click emulation | `evdev-rce` | `evdev-rce-src` |
+| kplex | `kplex` | `kplex-src` |
+| modbus-wind | `sen0658-pc` | `sen0658-pc-src` |
+| dist2land | `dist2land` | `dist2land-src` |

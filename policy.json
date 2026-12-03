@@ -21,6 +21,14 @@
     "https://github.com/bareboat-necessities/kplex": {
       "id": 309329478,
       "packages": ["kplex", "kplex-src"]
+    },
+    "https://github.com/bareboat-necessities/modbus-wind": {
+      "id": 1256711878,
+      "packages": ["sen0658-pc", "sen0658-pc-src"]
+    },
+    "https://github.com/bareboat-necessities/dist2land": {
+      "id": 1139887281,
+      "packages": ["dist2land", "dist2land-src"]
     }
   },
   "ownership_transfers": {},
