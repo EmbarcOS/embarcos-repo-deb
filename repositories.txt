@@ -12,3 +12,4 @@ https://github.com/bareboat-necessities/xtide-nearest
 https://github.com/bareboat-necessities/pc-navtex
 https://github.com/bareboat-necessities/stdcdec
 https://github.com/bareboat-necessities/noaa-apt
+https://github.com/bareboat-necessities/desk-topper
