@@ -4415,9 +4415,267 @@
         "repository_id": 321409029,
         "tag": "v1.4.1-3"
       }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "desk-topper-src_0.4.0+deb12u1+202612072357_all.deb",
+        "package": "desk-topper-src",
+        "sha256": "3cf0b0d8fbbaa6652bdec75a3b8cd85b1394442066134581a7a791923a7e2aa7",
+        "size": 314412,
+        "suite": "bookworm",
+        "version": "0.4.0+deb12u1+202612072357"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 847987051,
+          "name": "desk-topper-src_0.4.0+deb12u1+202612072357_all.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/desk-topper-src_0.4.0%2Bdeb12u1%2B202612072357_all.deb"
+        }
+      },
+      "imported_at": "2026-12-08T00:20:03+00:00",
+      "registry_revision": "5a57afe8b04e451bf26a0e066463433c7e031e2e75f4e679c311307865dd2b26",
+      "source": {
+        "asset_id": 847973678,
+        "asset_url": "https://github.com/bareboat-necessities/desk-topper/releases/download/v0.4.0/desk-topper-src_0.4.0%2Bdeb12u1%2B202612072357_all.deb",
+        "commit": "6d2abf1254d271e0aa4284cb3e8d1f8d15f86631",
+        "release_id": 473058999,
+        "repository": "https://github.com/bareboat-necessities/desk-topper",
+        "repository_id": 1487606069,
+        "tag": "v0.4.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "all",
+        "asset": "desk-topper-src_0.4.0+deb13u1+202612072357_all.deb",
+        "package": "desk-topper-src",
+        "sha256": "f9404f324ef3ec0bd24f991100bbf99480c9b759ee55982c47066b4244e296cc",
+        "size": 314412,
+        "suite": "trixie",
+        "version": "0.4.0+deb13u1+202612072357"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 847987157,
+          "name": "desk-topper-src_0.4.0+deb13u1+202612072357_all.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/desk-topper-src_0.4.0%2Bdeb13u1%2B202612072357_all.deb"
+        }
+      },
+      "imported_at": "2026-12-08T00:20:03+00:00",
+      "registry_revision": "5a57afe8b04e451bf26a0e066463433c7e031e2e75f4e679c311307865dd2b26",
+      "source": {
+        "asset_id": 847973757,
+        "asset_url": "https://github.com/bareboat-necessities/desk-topper/releases/download/v0.4.0/desk-topper-src_0.4.0%2Bdeb13u1%2B202612072357_all.deb",
+        "commit": "6d2abf1254d271e0aa4284cb3e8d1f8d15f86631",
+        "release_id": 473058999,
+        "repository": "https://github.com/bareboat-necessities/desk-topper",
+        "repository_id": 1487606069,
+        "tag": "v0.4.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "desk-topper_0.4.0+deb12u1+202612072357_amd64.deb",
+        "package": "desk-topper",
+        "sha256": "263aa588e7e5cd814a20ed2bb627ad3f1eed6d57930477c83f382e12f0103842",
+        "size": 343408,
+        "suite": "bookworm",
+        "version": "0.4.0+deb12u1+202612072357"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 847987228,
+          "name": "desk-topper_0.4.0+deb12u1+202612072357_amd64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/desk-topper_0.4.0%2Bdeb12u1%2B202612072357_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-08T00:20:03+00:00",
+      "registry_revision": "5a57afe8b04e451bf26a0e066463433c7e031e2e75f4e679c311307865dd2b26",
+      "source": {
+        "asset_id": 847974089,
+        "asset_url": "https://github.com/bareboat-necessities/desk-topper/releases/download/v0.4.0/desk-topper_0.4.0%2Bdeb12u1%2B202612072357_amd64.deb",
+        "commit": "6d2abf1254d271e0aa4284cb3e8d1f8d15f86631",
+        "release_id": 473058999,
+        "repository": "https://github.com/bareboat-necessities/desk-topper",
+        "repository_id": 1487606069,
+        "tag": "v0.4.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "desk-topper_0.4.0+deb12u1+202612072357_arm64.deb",
+        "package": "desk-topper",
+        "sha256": "e1a7ea8a6c3747814299deb28c2d7206a0191e40f947d5dbe6e551b4295fee4f",
+        "size": 334000,
+        "suite": "bookworm",
+        "version": "0.4.0+deb12u1+202612072357"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 847987344,
+          "name": "desk-topper_0.4.0+deb12u1+202612072357_arm64.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/desk-topper_0.4.0%2Bdeb12u1%2B202612072357_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-08T00:20:03+00:00",
+      "registry_revision": "5a57afe8b04e451bf26a0e066463433c7e031e2e75f4e679c311307865dd2b26",
+      "source": {
+        "asset_id": 847974226,
+        "asset_url": "https://github.com/bareboat-necessities/desk-topper/releases/download/v0.4.0/desk-topper_0.4.0%2Bdeb12u1%2B202612072357_arm64.deb",
+        "commit": "6d2abf1254d271e0aa4284cb3e8d1f8d15f86631",
+        "release_id": 473058999,
+        "repository": "https://github.com/bareboat-necessities/desk-topper",
+        "repository_id": 1487606069,
+        "tag": "v0.4.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "desk-topper_0.4.0+deb12u1+202612072357_armhf.deb",
+        "package": "desk-topper",
+        "sha256": "0a5bed6cd97003d10b524da4f6f3a5a21ebc83f40b780334503e6eece623c8ce",
+        "size": 330924,
+        "suite": "bookworm",
+        "version": "0.4.0+deb12u1+202612072357"
+      },
+      "destinations": {
+        "bookworm": {
+          "asset_id": 847987408,
+          "name": "desk-topper_0.4.0+deb12u1+202612072357_armhf.deb",
+          "release_id": 466761878,
+          "tag": "bookworm",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/bookworm/desk-topper_0.4.0%2Bdeb12u1%2B202612072357_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-08T00:20:03+00:00",
+      "registry_revision": "5a57afe8b04e451bf26a0e066463433c7e031e2e75f4e679c311307865dd2b26",
+      "source": {
+        "asset_id": 847974389,
+        "asset_url": "https://github.com/bareboat-necessities/desk-topper/releases/download/v0.4.0/desk-topper_0.4.0%2Bdeb12u1%2B202612072357_armhf.deb",
+        "commit": "6d2abf1254d271e0aa4284cb3e8d1f8d15f86631",
+        "release_id": 473058999,
+        "repository": "https://github.com/bareboat-necessities/desk-topper",
+        "repository_id": 1487606069,
+        "tag": "v0.4.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "amd64",
+        "asset": "desk-topper_0.4.0+deb13u1+202612072357_amd64.deb",
+        "package": "desk-topper",
+        "sha256": "e0e801c535c4bb2165abeb29c5b87eb451cf148a2e5092bb9d7c6965993ca2aa",
+        "size": 351996,
+        "suite": "trixie",
+        "version": "0.4.0+deb13u1+202612072357"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 847987472,
+          "name": "desk-topper_0.4.0+deb13u1+202612072357_amd64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/desk-topper_0.4.0%2Bdeb13u1%2B202612072357_amd64.deb"
+        }
+      },
+      "imported_at": "2026-12-08T00:20:03+00:00",
+      "registry_revision": "5a57afe8b04e451bf26a0e066463433c7e031e2e75f4e679c311307865dd2b26",
+      "source": {
+        "asset_id": 847974634,
+        "asset_url": "https://github.com/bareboat-necessities/desk-topper/releases/download/v0.4.0/desk-topper_0.4.0%2Bdeb13u1%2B202612072357_amd64.deb",
+        "commit": "6d2abf1254d271e0aa4284cb3e8d1f8d15f86631",
+        "release_id": 473058999,
+        "repository": "https://github.com/bareboat-necessities/desk-topper",
+        "repository_id": 1487606069,
+        "tag": "v0.4.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "arm64",
+        "asset": "desk-topper_0.4.0+deb13u1+202612072357_arm64.deb",
+        "package": "desk-topper",
+        "sha256": "83a30759b38a0226af5b00999488f8faaee323831f6df3885d5c235f0e4e6f80",
+        "size": 338856,
+        "suite": "trixie",
+        "version": "0.4.0+deb13u1+202612072357"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 847987535,
+          "name": "desk-topper_0.4.0+deb13u1+202612072357_arm64.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/desk-topper_0.4.0%2Bdeb13u1%2B202612072357_arm64.deb"
+        }
+      },
+      "imported_at": "2026-12-08T00:20:03+00:00",
+      "registry_revision": "5a57afe8b04e451bf26a0e066463433c7e031e2e75f4e679c311307865dd2b26",
+      "source": {
+        "asset_id": 847974801,
+        "asset_url": "https://github.com/bareboat-necessities/desk-topper/releases/download/v0.4.0/desk-topper_0.4.0%2Bdeb13u1%2B202612072357_arm64.deb",
+        "commit": "6d2abf1254d271e0aa4284cb3e8d1f8d15f86631",
+        "release_id": 473058999,
+        "repository": "https://github.com/bareboat-necessities/desk-topper",
+        "repository_id": 1487606069,
+        "tag": "v0.4.0"
+      }
+    },
+    {
+      "active": true,
+      "binary": {
+        "architecture": "armhf",
+        "asset": "desk-topper_0.4.0+deb13u1+202612072357_armhf.deb",
+        "package": "desk-topper",
+        "sha256": "b5775a77a5e6c9fc08555e21b9aa9526cae9e15778086d39890d6416039d1b08",
+        "size": 334868,
+        "suite": "trixie",
+        "version": "0.4.0+deb13u1+202612072357"
+      },
+      "destinations": {
+        "trixie": {
+          "asset_id": 847987620,
+          "name": "desk-topper_0.4.0+deb13u1+202612072357_armhf.deb",
+          "release_id": 466761949,
+          "tag": "trixie",
+          "url": "https://github.com/EmbarcOS/embarcos-repo-deb/releases/download/trixie/desk-topper_0.4.0%2Bdeb13u1%2B202612072357_armhf.deb"
+        }
+      },
+      "imported_at": "2026-12-08T00:20:03+00:00",
+      "registry_revision": "5a57afe8b04e451bf26a0e066463433c7e031e2e75f4e679c311307865dd2b26",
+      "source": {
+        "asset_id": 847975021,
+        "asset_url": "https://github.com/bareboat-necessities/desk-topper/releases/download/v0.4.0/desk-topper_0.4.0%2Bdeb13u1%2B202612072357_armhf.deb",
+        "commit": "6d2abf1254d271e0aa4284cb3e8d1f8d15f86631",
+        "release_id": 473058999,
+        "repository": "https://github.com/bareboat-necessities/desk-topper",
+        "repository_id": 1487606069,
+        "tag": "v0.4.0"
+      }
     }
   ],
   "owners": {
+    "desk-topper": 1487606069,
+    "desk-topper-src": 1487606069,
     "dist2land": 1139887281,
     "dist2land-src": 1139887281,
     "evdev-rce": 303191244,
@@ -4446,6 +4704,6 @@
     "xtide-nearest": 1140198004,
     "xtide-nearest-src": 1140198004
   },
-  "registry_revision": "ccd16ef084c83e66101261521c82f865aec446e1fb6cf470113c26fb34f71f50",
+  "registry_revision": "5a57afe8b04e451bf26a0e066463433c7e031e2e75f4e679c311307865dd2b26",
   "schema": 1
 }
