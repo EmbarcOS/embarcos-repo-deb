@@ -53,6 +53,10 @@
     "https://github.com/bareboat-necessities/noaa-apt": {
       "id": 321409029,
       "packages": ["noaa-apt", "noaa-apt-src"]
+    },
+    "https://github.com/bareboat-necessities/desk-topper": {
+      "id": 1487606069,
+      "packages": ["desk-topper", "desk-topper-src"]
     }
   },
   "ownership_transfers": {},
